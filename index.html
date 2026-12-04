@@ -1086,7 +1086,7 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
 .gantt .gnow{position:absolute;top:40px;bottom:28px;width:0;border-left:2px solid var(--bad);z-index:1;pointer-events:none}
 .gantt .gnow span{position:absolute;bottom:-18px;left:-2px;transform:translateX(-50%);font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--on-solid);background:var(--bad);padding:1px 6px;border-radius:4px}
 .eqt td,.eqt th{white-space:nowrap}
-.eqt .no{color:var(--muted)}.eqt th:nth-child(3),.eqt td:nth-child(3){display:none}
+.eqt .no{color:var(--muted)}.eqt tr.g1>td{border-top:2px solid var(--line,#cfd8dc)}.eqt td[rowspan]{vertical-align:middle}
 .regsel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .regsel button{font:700 14px var(--f-display);padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:var(--card)}
 .regsel button i{width:9px;height:9px;border-radius:2px;background:var(--c)}
@@ -1239,8 +1239,8 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
   <div class="tscroll"><table class="and prt"><thead><tr><th>Município</th><th>Prefeitura</th><th>Lixão confirmado</th><th>Passagens</th><th>Carro</th><th>Estadia</th><th>Entrevistas</th></tr></thead><tbody id="prTab"><tr><td colspan="7" class="empty">Carregando…</td></tr></tbody></table></div>
   <p class="fnote"><span class="mk s"></span> pronto · <span class="mk a"></span> em andamento · <span class="mk"></span> a fazer. Fonte: 07 Gestão do Projeto / 09. Acompanhamento de Campo (painel). Para atualizar, edite a planilha e peça para gerar o painel de novo.</p>
   <h3 class="mt">Quem vai para onde</h3>
-  <p class="cs sm">Primeiro nome de cada pesquisador, com a marca de quem pode dirigir. Clique no município para abrir a ficha de campo.</p>
-  <div class="tscroll"><table class="and eqt"><thead><tr><th>Pessoa</th><th>CNH</th><th>Piloto (cancelado)</th><th>Coleta · 11 a 29/01/2027</th></tr></thead><tbody id="eqTab"><tr><td colspan="4" class="empty">Carregando…</td></tr></tbody></table></div>
+  <p class="cs sm">Uma dupla por região, com o primeiro nome de cada pesquisador e a marca de quem pode dirigir. Clique no município para abrir a ficha de campo.</p>
+  <div class="tscroll"><table class="and eqt"><thead><tr><th>Região</th><th>Municípios · 11 a 29/01/2027</th><th>Pessoa</th><th>CNH</th></tr></thead><tbody id="eqTab"><tr><td colspan="4" class="empty">Carregando…</td></tr></tbody></table></div>
   <h3 class="mt">Roteiros por região</h3>
   <p class="cs sm">Trechos planejados (CNH = pode dirigir), com tempos e distâncias da planilha de viagens.</p>
   <div class="rtes">
@@ -2726,8 +2726,9 @@ function renderHoje(){
     Object.entries(EQ).forEach(([id,e])=>{if(!M[id])return;const pil=/^piloto/.test(e[0]);e[1].forEach(n=>{const k=n.replace("*","");const p=pes[k]||(pes[k]={cnh:false,pil:[],jan:[]});if(n.endsWith("*"))p.cnh=true;(pil?p.pil:p.jan).push(id);});});
     if(!pes.Isabella)pes.Isabella={cnh:null,pil:null,jan:[]};
     const bt=id=>`<button type="button" class="lk" data-fc="${id}">${esc(M[id].nome)}</button>`;
-    const eq=$("#eqTab");if(eq)eq.innerHTML=Object.keys(pes).sort((a,b)=>a.localeCompare(b,"pt")).map(k=>{const p=pes[k],j=p.jan.length?M[p.jan[0]]:null;
-      return `<tr><td><b>${esc(k)}</b></td><td>${p.cnh?'<i class="cnh" title="Tem CNH">CNH</i>':p.cnh===null?'<span class="no">–</span>':'<span class="no">não</span>'}</td><td>${p.pil===null?'<span class="no">na lista do piloto, sem município definido</span>':p.pil.length?p.pil.map(bt).join(", ")+' <span class="muted">MG</span>':'<span class="no">–</span>'}</td><td>${j?`<span class="mlink"><i style="--c:${REG[j.regiao].c}"></i>${esc(j.regiao)}</span> <span class="muted">· ${p.jan.map(bt).join(", ")}</span>`:'<span class="no">–</span>'}</td></tr>`;}).join("");}
+    const eq=$("#eqTab");if(eq){const G={};Object.keys(pes).sort((a,b)=>a.localeCompare(b,"pt")).forEach(k=>{const p=pes[k],j=p.jan.length?M[p.jan[0]]:null,r=j?j.regiao:"";(G[r]||(G[r]={ids:p.jan,ps:[]})).ps.push([k,p]);});
+      const ord=Object.keys(REG).filter(r=>G[r]).concat(G[""]?[""]:[]);
+      eq.innerHTML=ord.map(r=>{const g=G[r],n=g.ps.length;return g.ps.map(([k,p],i)=>`<tr${i?"":' class="g1"'}>${i?"":`<td rowspan="${n}">${r?`<span class="mlink"><i style="--c:${REG[r].c}"></i><b>${esc(r)}</b></span>`:'<span class="no">Sem região definida</span>'}</td><td rowspan="${n}">${r?g.ids.map(bt).join(", "):'<span class="no">–</span>'}</td>`}<td><b>${esc(k)}</b></td><td>${p.cnh?'<i class="cnh" title="Tem CNH">CNH</i>':p.cnh===null?'<span class="no">–</span>':'<span class="no">não</span>'}</td></tr>`).join("");}).join("");}}
   // busca
   const dl=$("#buscaL");if(dl&&!dl.children.length)dl.innerHTML=Object.values(M).sort((a,b)=>a.nome.localeCompare(b.nome,"pt")).map(m=>`<option value="${esc(m.nome)} · ${m.uf}">`).join("");
 }
