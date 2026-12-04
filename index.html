@@ -2688,7 +2688,7 @@ function gestao(){
   $("#eapTab").innerHTML=GES.eap.map(e=>`<tr${e.nv===1?"":' class="res"'}><td class="mono">${e.cod}</td><td>${e.nv===1?"<b>"+e2(e.nome)+"</b>":e2(e.nome)}</td><td>${e2(e.resp)}</td><td>${br(e.ini)}</td><td>${br(e.fim)}</td></tr>`).join("");
   $("#gesF").textContent=`Fonte: 07 Gestão do Projeto (01. Lista de Tarefas: abas Riscos e decisões e Produtos e prazos; 05. Planejamento de Viagens; 08. EAP), lidas em ${br(GES.lido_em)}. Para atualizar, edite as planilhas e gere o painel de novo.`;
   const es=$("#estTab");if(es){const cel=h=>`<td>${h?e2(h.hotel):'<span class="muted">a cotar</span>'}</td><td>${h?(e2(h.est)||"–"):""}</td><td>${h?(h.diaria?"R$ "+fmt(h.diaria):'<span class="muted">a cotar</span>'):""}</td>`;
-    const ids=typeof EQ!=="undefined"?Object.keys(EQ).filter(id=>M[id]):[];const com=[];
+    const ids=GES.campo.filter(c=>c.id&&M[c.id]&&/^Principal/i.test(c.lista||"Principal")).map(c=>c.id);const com=[];
     es.innerHTML=Object.keys(REG).map(r=>{const ms=ids.filter(id=>M[id].regiao===r).map(id=>[M[id],GES.estadias.filter(x=>x.mun===M[id].nome)]);if(!ms.length)return "";
       if(ms.some(x=>x[1].length))com.push(r);const tot=ms.reduce((n,x)=>n+Math.max(1,x[1].length),0);let first=true;
       return ms.map(([m,H])=>{const L=H.length?H:[null];return L.map((h,i)=>{const reg=first?`<td rowspan="${tot}"><span class="mlink"><i style="--c:${REG[r].c}"></i><b>${e2(r)}</b></span></td>`:"";const g=first;first=false;
