@@ -159,7 +159,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
       </div>
     </main>
   </div>
-  <div class="foot">Dados da planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Decolar, 04/12/2026 · FGV Projetos, uso interno da equipe</div>
+  <div class="foot">Dados da planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Decolar, 04/12/2026 · FGV Projetos</div>
 </div>
 
 <script>
@@ -213,7 +213,7 @@ const REG=[
   volta:{legs:{sp_pfb:1,pfb_sp:1,sp_cac:1,cac_sp:1,sp_mgf:1,mgf_sp:1},drop:0,txt:"1 ida e volta a cada cidade"}}
 ];
 const MODE={fica:"Ficam 3 semanas",volta:"Voltam toda semana",par:"3 equipes em paralelo"};
-const DEF={hotel:400,alim:120,carro:300,tarifa:"f",res:0,
+const DEF={hotel:400,alim:120,carro:300,tarifa:"f",res:10,
   D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15},par:{n:4,a:5,c:5}},
   R:Object.fromEntries(REG.map(r=>[r.k,{p:2,m:"fica"}]))};
 let S=JSON.parse(JSON.stringify(DEF)); let LP=JSON.parse(JSON.stringify(L0));
