@@ -2730,7 +2730,6 @@ function renderHoje(){
   // quem vai para onde
   if(typeof EQ!=="undefined"){const pes={};
     Object.entries(EQ).forEach(([id,e])=>{if(!M[id])return;const pil=/^piloto/.test(e[0]);e[1].forEach(n=>{const k=n.replace("*","");const p=pes[k]||(pes[k]={cnh:false,pil:[],jan:[]});if(n.endsWith("*"))p.cnh=true;(pil?p.pil:p.jan).push(id);});});
-    if(!pes.Isabella)pes.Isabella={cnh:null,pil:null,jan:[]};
     const bt=id=>`<button type="button" class="lk" data-fc="${id}">${esc(M[id].nome)}</button>`;
     const eq=$("#eqTab");if(eq){const G={};Object.keys(pes).sort((a,b)=>a.localeCompare(b,"pt")).forEach(k=>{const p=pes[k],j=p.jan.length?M[p.jan[0]]:null,r=j?j.regiao:"";(G[r]||(G[r]={ids:p.jan,ps:[]})).ps.push([k,p]);});
       const ord=Object.keys(REG).filter(r=>G[r]).concat(G[""]?[""]:[]);
