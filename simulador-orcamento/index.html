@@ -127,7 +127,6 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
         <div class="legend" id="legend"></div>
         <div class="chart" id="chart"></div>
         <div class="kpis" id="kpis"></div>
-        <div class="hl" id="insight"></div>
         <div class="share"><button class="btn" id="copy">Copiar link desta simulação</button><button class="btn" id="print">Imprimir ou salvar em PDF</button><span class="note" id="copied"></span></div>
       </div>
 
@@ -295,10 +294,6 @@ function renderSummary(){
   const sum=k=>res.reduce((s,x)=>s+x.o[k],0), ppl=sum("people");
   document.getElementById("kpis").innerHTML=[["Passagens",sum("pas")],["Hotel e alimentação",sum("hotel")+sum("alim")],["Carro e devolução",sum("carro")+sum("drop")],["Por pessoa (média)",tot/ppl]]
     .map(([a,v])=>`<div class="kpi"><div>${a}</div><b>${BRL(v)}</b></div>`).join("")+`<div class="kpi" style="grid-column:1/-1"><div>Pessoas em campo</div><b>${ppl}</b> <span class="note">· ${sum("teams")} carros</span></div>`;
-  // insight
-  const f2=regTotal(S,()=>({p:2,m:"fica"})), v2=regTotal(S,()=>({p:2,m:"volta"})), f3=regTotal(S,()=>({p:3,m:"fica"}));
-  const se=REG.find(r=>r.k==="SE"), sep=calc(se,2,"par").total, sev=calc(se,2,"volta").total;
-  document.getElementById("insight").innerHTML=`Com estes valores, <b>voltar toda semana ${v2<f2?"sai "+BRL(f2-v2)+" mais barato":"sai "+BRL(v2-f2)+" mais caro"}</b> que ficar no estado (duplas). Passar de duplas para trios soma <b>${BRL(f3-f2)}</b> (ficando). Em MG, 3 duplas em paralelo custam <b>${BRL(sep)}</b>, contra ${BRL(sev)} de 1 dupla voltando toda semana.`;
   document.querySelectorAll(".pre").forEach((b,i)=>{const [p,m]=PRE[i];b.querySelector(".pv").textContent=K(regTotal(S,()=>({p,m})));
     b.classList.toggle("on",REG.every(r=>S.R[r.k].p===p&&S.R[r.k].m===m))});
 }
