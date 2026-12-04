@@ -1086,7 +1086,7 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
 .gantt .gnow{position:absolute;top:40px;bottom:28px;width:0;border-left:2px solid var(--bad);z-index:1;pointer-events:none}
 .gantt .gnow span{position:absolute;bottom:-18px;left:-2px;transform:translateX(-50%);font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--on-solid);background:var(--bad);padding:1px 6px;border-radius:4px}
 .eqt td,.eqt th{white-space:nowrap}
-.eqt .no{color:var(--muted)}
+.eqt .no{color:var(--muted)}.eqt th:nth-child(3),.eqt td:nth-child(3){display:none}
 .regsel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .regsel button{font:700 14px var(--f-display);padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:var(--card)}
 .regsel button i{width:9px;height:9px;border-radius:2px;background:var(--c)}
@@ -1531,7 +1531,7 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
 </main>
 
 <footer><div class="in">
-  <span><b>Painel interno da equipe</b> · v139 · atualizado em 04/12/2026 · seleção com dados de 11/11/2026 · situação das prefeituras, prontidão, estadias e roteiros lidos das planilhas da equipe em 04/12/2026</span>
+  <span><b>Painel interno da equipe</b> · v140 · atualizado em 04/12/2026 · seleção com dados de 11/11/2026 · situação das prefeituras, prontidão, estadias e roteiros lidos das planilhas da equipe em 04/12/2026</span>
   <span><b>Método:</b> IPT-TIL (FGV Projetos, 2026); Proposta Técnica FGV nº 128/2026; TdR PNUD BRA/18/024, Anexos B e C. A lista final é pactuada com a SNDCA.</span>
 </div></footer>
 
@@ -2630,7 +2630,7 @@ function dobra(els,titulo,nota,id,antes){els=els.filter(Boolean);if(!els.length)
 // ---------- datas ----------
 const hoje=new Date();hoje.setHours(0,0,0,0);
 const dt=d=>new Date(d+"T00:00:00"),dd=d=>Math.round((dt(d)-hoje)/864e5);
-const hd=$("#hojeData");if(hd)hd.textContent=hoje.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · painel interno da equipe · v138";
+const hd=$("#hojeData");if(hd)hd.textContent=hoje.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · painel interno da equipe · v140";
 // fases: [nome, início, fim, descrição]
 const F=[["Seleção dos municípios","2026-10-20","2026-11-26","Produto 1 em 11/11 · lista em 26/11"],
          ["Articulação com as prefeituras","2026-11-30","2026-12-13","desde 30/11 · e-mails, ligações, reuniões"],
