@@ -1182,7 +1182,7 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
 <header class="top" id="topo"><div class="in">
   <a class="brand" href="#hoje"><b>Trabalho infantil em lixões</b><small>PNUD BRA/18/024 · SNDCA · FGV Projetos</small></a>
   <nav class="tabs" aria-label="Áreas do painel">
-    <a href="#hoje" data-t="hoje">Hoje</a><a href="#campo" data-t="campo">Campo</a><a href="#mapa" data-t="mapa">Mapa</a><a href="#municipios" data-t="municipios">Municípios</a><a href="#metodo" data-t="metodo">Método</a><a href="#glossario" data-t="glossario">Glossário</a><a href="simulador-orcamento/" title="Simulador de orçamento das viagens de janeiro">Orçamento ↗</a>
+    <a href="#hoje" data-t="hoje">Hoje</a><a href="#campo" data-t="campo">Campo</a><a href="#mapa" data-t="mapa">Mapa</a><a href="#municipios" data-t="municipios">Municípios</a><a href="#metodo" data-t="metodo">Método</a><a href="#glossario" data-t="glossario">Glossário</a><a href="#orcamento" data-t="orcamento">Orçamento</a>
   </nav>
   <div class="tools">
     <input type="search" id="busca" class="field" list="buscaL" placeholder="Buscar município" aria-label="Buscar município" autocomplete="off"><datalist id="buscaL"></datalist>
@@ -1521,6 +1521,11 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
   </dl>
 </div></section>
 
+<section class="band" id="orcamento" data-v="orcamento" hidden><div class="in">
+  <iframe id="orcFrame" src="simulador-orcamento/" title="Simulador de orçamento das viagens de janeiro" loading="lazy" style="width:100%;height:2400px;border:0;display:block;background:transparent"></iframe>
+  <p style="font-size:13px;margin-top:8px"><a href="simulador-orcamento/" target="_blank" rel="noopener">Abrir o simulador em tela cheia ↗</a></p>
+  <script>(function(){var f=document.getElementById("orcFrame");f.addEventListener("load",function(){try{var d=f.contentDocument,fit=function(){f.style.height=(d.documentElement.scrollHeight+20)+"px"};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}})})();</script>
+</div></section>
 </main>
 
 <footer><div class="in">
@@ -2581,7 +2586,7 @@ tt.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-re
 /* v138: abas, quadro da articulação, calendário de campo, equipes, ficha de campo e busca */
 (function(){
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
-const VIEWS=["hoje","campo","gestao","mapa","municipios","metodo","glossario"];
+const VIEWS=["hoje","campo","gestao","mapa","municipios","metodo","glossario","orcamento"];
 const ALIAS={gestao:"hoje",riscos:"hoje",eap:"hoje",andamento:"hoje",topo:"hoje",resumo:"metodo",siglas:"glossario"};
 const secs=$$("main>section[data-v]"),tabs=$$(".tabs a");
 let cur=null;
