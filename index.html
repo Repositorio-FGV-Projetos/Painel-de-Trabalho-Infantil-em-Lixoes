@@ -1182,7 +1182,7 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
 <header class="top" id="topo"><div class="in">
   <a class="brand" href="#hoje"><b>Trabalho infantil em lixões</b><small>PNUD BRA/18/024 · SNDCA · FGV Projetos</small></a>
   <nav class="tabs" aria-label="Áreas do painel">
-    <a href="#hoje" data-t="hoje">Hoje</a><a href="#campo" data-t="campo">Campo</a><a href="#mapa" data-t="mapa">Mapa</a><a href="#municipios" data-t="municipios">Municípios</a><a href="#metodo" data-t="metodo">Método</a><a href="#glossario" data-t="glossario">Glossário</a><a href="#orcamento" data-t="orcamento">Orçamento</a>
+    <a href="#hoje" data-t="hoje">Hoje</a><a href="#campo" data-t="campo">Campo</a><a href="#mapa" data-t="mapa">Mapa</a><a href="#metodo" data-t="metodo">Método</a><a href="#orcamento" data-t="orcamento">Orçamento</a>
   </nav>
   <div class="tools">
     <input type="search" id="busca" class="field" list="buscaL" placeholder="Buscar município" aria-label="Buscar município" autocomplete="off"><datalist id="buscaL"></datalist>
@@ -2588,7 +2588,7 @@ tt.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-re
 (function(){
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const VIEWS=["hoje","campo","gestao","mapa","municipios","metodo","glossario","orcamento"];
-const ALIAS={gestao:"hoje",riscos:"hoje",eap:"hoje",andamento:"hoje",topo:"hoje",resumo:"metodo",siglas:"glossario"};
+const ALIAS={gestao:"hoje",riscos:"hoje",eap:"hoje",andamento:"hoje",topo:"hoje",resumo:"metodo",siglas:"hoje",glossario:"hoje"};
 const secs=$$("main>section[data-v]"),tabs=$$(".tabs a");
 let cur=null;
 function show(v,keep){
