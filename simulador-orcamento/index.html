@@ -16,6 +16,7 @@ h1{font-size:30px;margin:4px 0 6px;letter-spacing:-.01em}
 h2{font-size:18px;margin:0 0 12px}
 .sub{color:var(--mute);margin:0}
 .grid{display:grid;grid-template-columns:320px 1fr;gap:22px;margin-top:22px;align-items:start}
+.grid>*{min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
 .lbl{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
@@ -87,7 +88,7 @@ table{width:100%;border-collapse:collapse}
 .link{background:none;border:0;color:var(--blue);padding:0;font-size:13px;text-decoration:underline}
 details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 .hl{background:#fff4d6;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
-@media (max-width:900px){.grid{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.chart .r{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b"}.chart .r>div:first-child{grid-area:n}.chart .r .bar{grid-area:b}.chart .r .v{grid-area:v;font-size:20px}.wrap{padding:18px 14px 40px}h1{font-size:24px}}
+@media (max-width:900px){.regs{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.chart .r{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b"}.chart .r>div:first-child{grid-area:n}.chart .r .bar{grid-area:b}.chart .r .v{grid-area:v;font-size:20px}.wrap{padding:18px 14px 40px}h1{font-size:24px}}
 </style>
 </head>
 <body>
@@ -152,6 +153,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
           <li><b>Voltam toda semana:</b> três idas e voltas (segunda a sexta), sem hotel nem alimentação nos fins de semana.</li>
           <li><b>MG com 3 equipes em paralelo:</b> uma equipe por município, todas na mesma semana; cada equipe tem seu carro.</li>
           <li>Total da região = passagens × pessoas + hotel × noites × pessoas + alimentação × dias × pessoas + carro × dias + devolução do carro.</li>
+          <li>Hotel a R$ 400 por noite é um valor conservador. As cotações já feitas em MG ficaram entre R$ 205 e R$ 309 (planilha 06).</li>
           <li>Carro e taxa de devolução são estimativas. Não inclui seguro viagem, EPI nem diárias de pessoal.</li>
         </ul>
       </div>
@@ -215,9 +217,8 @@ const DEF={hotel:400,alim:120,carro:300,tarifa:"f",res:0,
   D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15},par:{n:4,a:5,c:5}},
   R:Object.fromEntries(REG.map(r=>[r.k,{p:2,m:"fica"}]))};
 let S=JSON.parse(JSON.stringify(DEF)); let LP=JSON.parse(JSON.stringify(L0));
-try{const s=localStorage.getItem("pnud_sim_v1");if(s){const o=JSON.parse(s);S=Object.assign(S,o.S);LP=Object.assign(LP,o.LP);}}catch(e){}
 try{const h=location.hash.slice(1);if(h.startsWith("s=")){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(2)))));S=Object.assign(JSON.parse(JSON.stringify(DEF)),o.S);LP=Object.assign(JSON.parse(JSON.stringify(L0)),o.LP||{});}}catch(e){}
-const save=()=>{try{localStorage.setItem("pnud_sim_v1",JSON.stringify({S,LP}))}catch(e){}};
+const save=()=>{};  // sem memória local: todo mundo abre com os valores da v3
 function shareURL(){const d={};for(const id in LP)if(LP[id].b!==L0[id].b||LP[id].f!==L0[id].f)d[id]=LP[id];
   return location.href.split("#")[0]+"#s="+btoa(unescape(encodeURIComponent(JSON.stringify({S,LP:d}))))}
 document.getElementById("copy").onclick=async()=>{const u=shareURL(),m=document.getElementById("copied");
