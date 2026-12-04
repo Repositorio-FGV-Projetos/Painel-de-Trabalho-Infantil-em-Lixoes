@@ -1180,9 +1180,9 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
 </style>
 
 <header class="top" id="topo"><div class="in">
-  <a class="brand" href="#hoje"><b>Trabalho infantil em lixões</b><small>PNUD BRA/18/024 · SNDCA · FGV Projetos</small></a>
+  <a class="brand" href="#projeto"><b>Trabalho infantil em lixões</b><small>PNUD BRA/18/024 · SNDCA · FGV Projetos</small></a>
   <nav class="tabs" aria-label="Áreas do painel">
-    <a href="#hoje" data-t="hoje">1. Hoje</a><a href="#campo" data-t="campo">2. Campo</a><a href="#mapa" data-t="mapa">3. Mapa</a><a href="#metodo" data-t="metodo">4. Método</a><a href="#orcamento" data-t="orcamento">5. Orçamento</a>
+    <a href="#projeto" data-t="projeto">1. O Projeto</a><a href="#metodo" data-t="metodo">2. Metodologia</a><a href="#mapa" data-t="mapa">3. Mapa de Atuação</a><a href="#campo" data-t="campo">4. Equipe de Campo</a><a href="#orcamento" data-t="orcamento">5. Orçamento</a><a href="#hoje" data-t="hoje">6. Status do Projeto</a>
   </nav>
   <div class="tools">
     <input type="search" id="busca" class="field" list="buscaL" placeholder="Buscar município" aria-label="Buscar município" autocomplete="off"><datalist id="buscaL"></datalist>
@@ -1192,7 +1192,68 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
 </div></header>
 
 <main>
-<section class="band" id="hoje" data-v="hoje"><div class="in">
+<section class="band" id="projeto" data-v="projeto"><div class="in">
+  <style>
+  .pj-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+  .pj-n div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--card)}
+  .pj-n b{display:block;font-size:30px;line-height:1.1;font-family:var(--f-display)}
+  .pj-n span{font-size:13.5px;color:var(--muted)}
+  .pj-g{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+  @media (max-width:860px){.pj-g{grid-template-columns:1fr}}
+  .pj-p{list-style:none;margin:0;padding:0}
+  .pj-p li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+  .pj-p li:first-child{border-top:0}
+  .pj-p .n{width:28px;height:28px;border-radius:50%;background:var(--top);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .pj-p .n.ok{background:#2f7d4f}
+  .pj-p small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .pj-p .d{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap;color:var(--muted);padding-top:4px}
+  .pj-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--card);margin-bottom:14px}
+  .pj-box h3{margin-top:0}
+  .pj-nav{list-style:none;margin:0;padding:0}
+  .pj-nav li{padding:7px 0;border-top:1px dashed var(--line);font-size:14.5px}
+  .pj-nav li:first-child{border-top:0}
+  .pj-nav a{font-weight:700;color:var(--top)}
+  </style>
+  <div class="vh"><p class="eyebrow">PNUD BRA/18/024 · SNDCA/MDHC · FGV Projetos · contrato de 14/10/2026 a 01/06/2027</p>
+    <h2>O Projeto: trabalho infantil em lixões</h2>
+    <p class="cs">Crianças e adolescentes trabalham em lixões no Brasil, mas nenhuma base oficial diz onde. Por isso a Secretaria Nacional dos Direitos da Criança e do Adolescente (SNDCA) contratou, via PNUD, a FGV Projetos para fazer uma pesquisa de campo em 15 municípios, um diagnóstico nacional e regional e, com a rede de proteção, propor fluxos e protocolos de atendimento.</p></div>
+  <div class="pj-n">
+    <div><b>85</b><span>municípios pré-selecionados pelo ministério</span></div>
+    <div><b>15</b><span>municípios vão a campo, 3 por região</span></div>
+    <div><b>5</b><span>regiões, com coleta simultânea de 11 a 29/01/2027</span></div>
+    <div><b>180</b><span>entrevistas previstas, 12 por município</span></div>
+    <div><b>15</b><span>oficinas regionais com a rede de proteção</span></div>
+    <div><b>6</b><span>produtos até maio de 2027</span></div>
+  </div>
+  <div class="pj-g">
+    <div class="pj-box">
+      <h3>O que será entregue</h3>
+      <ol class="pj-p" id="pjProd"><li class="muted">Carregando…</li></ol>
+    </div>
+    <div>
+      <div class="pj-box">
+        <h3>Como o projeto acontece</h3>
+        <p class="cs sm"><b>1. Seleção.</b> Dos 85 municípios indicados pelo ministério, a metodologia escolheu 15, três por região.<br>
+        <b>2. Campo.</b> Cinco duplas de pesquisadores vão aos municípios em janeiro de 2027. A ida depende da aprovação do Comitê de Ética da FGV.<br>
+        <b>3. Oficinas e diagnóstico.</b> Os resultados são discutidos em oficinas regionais e reunidos num diagnóstico nacional.<br>
+        <b>4. Seminário e base de dados.</b> Um seminário em Brasília valida as propostas, e a base de dados anonimizada fica aberta.</p>
+      </div>
+      <div class="pj-box">
+        <h3>Como ler este painel</h3>
+        <ul class="pj-nav">
+          <li><a href="#metodo">2. Metodologia</a>: como os 15 municípios foram escolhidos entre os 85.</li>
+          <li><a href="#mapa">3. Mapa de Atuação</a>: onde ficam os municípios e os aeroportos mais próximos.</li>
+          <li><a href="#campo">4. Equipe de Campo</a>: datas, duplas, roteiros e estadias.</li>
+          <li><a href="#orcamento">5. Orçamento</a>: simulador do custo das viagens de janeiro.</li>
+          <li><a href="#hoje">6. Status do Projeto</a>: onde o projeto está hoje e o que precisa de atenção.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script>addEventListener("load",function(){try{var d=function(x){var p=String(x||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:""},h=new Date().toISOString().slice(0,10),e=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+    document.getElementById("pjProd").innerHTML=GES.produtos.map(function(p){var ok=/^Entregue/i.test(p.sit||"");return '<li><span class="n'+(ok?" ok":"")+'">'+e(p.n)+'</span><span><b>'+e(p.nome)+'</b><small>'+e(p.desc)+'</small></span><span class="d">'+(ok?"entregue em ":"")+d(p.data)+'</span></li>'}).join("")}catch(x){}});</script>
+</div></section>
+<section class="band" id="hoje" data-v="hoje" hidden><div class="in">
   <div class="vh"><p class="eyebrow" id="hojeData">Painel de trabalho</p>
     <h2>Onde o projeto está agora</h2>
     <p class="cs">Produto 1 entregue em 11/11/2026. A equipe articula a pesquisa com as prefeituras; o piloto de dezembro foi cancelado (04/12) e a coleta nas cinco regiões é simultânea, de 11 a 29/01/2027, com uma dupla por região. O campo depende da aprovação ética.</p></div>
@@ -2587,7 +2648,7 @@ tt.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-re
 /* v138: abas, quadro da articulação, calendário de campo, equipes, ficha de campo e busca */
 (function(){
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
-const VIEWS=["hoje","campo","gestao","mapa","municipios","metodo","glossario","orcamento"];
+const VIEWS=["projeto","hoje","campo","gestao","mapa","municipios","metodo","glossario","orcamento"];
 const ALIAS={gestao:"hoje",riscos:"hoje",eap:"hoje",andamento:"hoje",topo:"hoje",resumo:"metodo",siglas:"hoje",glossario:"hoje"};
 const secs=$$("main>section[data-v]"),tabs=$$(".tabs a");
 let cur=null;
@@ -2604,7 +2665,7 @@ const siv=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(...a){const v=viewOf(this);if(v)show(v,true);return siv.apply(this,a);};
 function go(hash){
   let h=String(hash||"").replace(/^#/,"");h=ALIAS[h]||h;
-  if(!h){show("hoje");return;}
+  if(!h){show("projeto");return;}
   if(/^campo-/.test(h)){show("campo",true);if(window.__setReg)window.__setReg(h.slice(6),true);else window.__reg0=h.slice(6);return;}
   if(h==="campo"&&window.__setReg)window.__setReg("",true);
   if(VIEWS.includes(h)){show(h);return;}
@@ -2615,7 +2676,7 @@ function go(hash){
 }
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();go(a.getAttribute("href"));},true);
 addEventListener("hashchange",()=>go(location.hash));
-go(location.hash||"#hoje");
+go(location.hash||"#projeto");
 
 // ---------- técnico recolhido (v138) ----------
 function dobra(els,titulo,nota,id,antes){els=els.filter(Boolean);if(!els.length)return;const d=document.createElement("details");d.className="fold";if(id)d.id=id;
