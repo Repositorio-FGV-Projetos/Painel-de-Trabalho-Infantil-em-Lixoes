@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Simulador de orçamento: viagens de campo jan/2027</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d2b3a;--mute:#5b6675;--line:#e3e0d9;--blue:#1f5f8b;--blue2:#dcebf5;--acc:#b4531a;--ok:#2f7d4f;
+--c1:#1f5f8b;--c2:#5b9bc8;--c3:#e0a040;--c4:#7a8a99;--c5:#b4531a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 28px 60px}
+.kick{color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:30px;margin:4px 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:22px;margin-top:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.lbl{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{font:inherit;cursor:pointer}
+.pre{border:1px solid var(--line);background:#fafaf8;border-radius:9px;padding:8px 6px;font-size:13px;text-align:left;line-height:1.25}
+.pre b{display:block;font-size:13px}
+.pre span{color:var(--mute);font-size:12px}
+.pre.on{border-color:var(--blue);background:var(--blue2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.row label{font-size:14px}
+.num{display:flex;align-items:center;gap:4px}
+.num input{width:80px;text-align:right;font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:#fffdf4}
+.num small{color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fafaf8}
+.seg button{border:0;background:none;padding:5px 10px;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--blue);color:#fff}
+.total{font-size:40px;font-weight:700;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
+.delta{font-size:13px;color:var(--mute);margin-top:4px}
+.delta b.up{color:var(--acc)} .delta b.dn{color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.kpi{background:#fafaf8;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi div{font-size:12px;color:var(--mute)} .kpi b{font-size:17px}
+.regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.reg h3{margin:0;font-size:16px}
+.reg .city{color:var(--mute);font-size:13px;margin-bottom:10px}
+.reg .ctrls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.reg .rt{font-size:24px;font-weight:700;color:var(--ink)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#eee;margin:8px 0 10px}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse}
+.items td{padding:4px 0;font-size:13px;border-top:1px dashed var(--line);vertical-align:top}
+.items td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.items .q{color:var(--mute);font-size:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.chart .r{display:grid;grid-template-columns:150px 1fr 150px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.chart .r .bar{height:34px;margin:0;border-radius:6px}
+.chart .r .bar i{display:block;text-align:center;line-height:34px;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.chart .r .bar i.lt{color:var(--ink)}
+.chart .r .v{text-align:right;font-weight:700;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.chart .r.totr{border-top:2px solid var(--ink);padding-top:10px}
+.chart .r.totr .v{color:var(--blue);font-size:26px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
+.btn:hover{background:var(--blue2)}
+.foot{margin-top:26px;font-size:12px;color:var(--mute);text-align:center}
+@media print{.side .presets,.side input[type=range],.side details,.share,#reset,.lg a{display:none}.grid{grid-template-columns:1fr}.side{position:static}body{background:#fff}.card{break-inside:avoid}}
+.mx th,.mx td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.mx th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.mx td.cur{background:var(--blue2);font-weight:600}
+.mx td.min{color:var(--ok)}
+.lg th,.lg td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px;text-align:left}
+.lg th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.lg input{width:78px;text-align:right;font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px}
+.lg input.chg{border-color:var(--acc);background:#fff4ec}
+.lg tr.off{opacity:.45}
+.lg a{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
+.lg a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;background:#f3e6da;color:var(--acc);margin-left:6px}
+.uses{color:var(--mute);font-size:12px}
+.sec{margin-top:22px}
+.note{font-size:13px;color:var(--mute)}
+.note li{margin:3px 0}
+.link{background:none;border:0;color:var(--blue);padding:0;font-size:13px;text-decoration:underline}
+details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
+.hl{background:#fff4d6;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.chart .r{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b"}.chart .r>div:first-child{grid-area:n}.chart .r .bar{grid-area:b}.chart .r .v{grid-area:v;font-size:20px}.wrap{padding:18px 14px 40px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Coleta simultânea · 5 regiões · 11 a 29/01/2027 · uso interno</div>
+  <h1>Simulador de orçamento das viagens de campo</h1>
+  <p class="sub">Escolha o tamanho da equipe e o formato da viagem em cada região, ajuste os valores de hotel, alimentação e carro, e veja o total mudar. Passagens com preços da Decolar (consulta em 04/12/2026), cada uma com link para ver no site.</p>
+
+  <div class="grid">
+    <aside class="side">
+      <div class="card">
+        <div class="lbl">Total da seleção</div>
+        <div class="total" id="tot">–</div>
+        <div class="delta" id="delta"></div>
+        <div class="lbl">Cenários prontos (todas as regiões)</div>
+        <div class="presets" id="presets"></div>
+        <div class="lbl">Valores por pessoa</div>
+        <div class="row"><label for="hotel">Hotel por noite</label><span class="num"><small>R$</small><input id="hotel" type="number" min="0" step="10"></span></div>
+        <input type="range" id="hotelR" min="150" max="600" step="10">
+        <div class="row"><label for="alim">Alimentação por dia</label><span class="num"><small>R$</small><input id="alim" type="number" min="0" step="5"></span></div>
+        <input type="range" id="alimR" min="50" max="250" step="5">
+        <div class="row"><label for="carro">Carro por dia, com combustível</label><span class="num"><small>R$</small><input id="carro" type="number" min="0" step="10"></span></div>
+        <input type="range" id="carroR" min="0" max="600" step="10">
+        <div class="lbl">Passagens</div>
+        <div class="row"><label>Tarifa</label><span class="seg" id="tarifa"><button data-v="f">Flexível</button><button data-v="b">Básica</button></span></div>
+        <div class="row"><label for="res">Reserva para imprevistos</label><span class="num"><input id="res" type="number" min="0" max="50" step="1" style="width:56px"><small>%</small></span></div>
+        <details><summary>Noites e dias por formato</summary>
+          <table class="mx" style="margin-top:8px"><thead><tr><th>Formato</th><th>Noites</th><th>Dias alim.</th><th>Dias carro</th></tr></thead><tbody id="dias"></tbody></table>
+        </details>
+        <div style="margin-top:12px"><button class="link" id="reset">Voltar aos valores da planilha v3</button></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="card">
+        <h2>Resumo da seleção</h2>
+        <div class="legend" id="legend"></div>
+        <div class="chart" id="chart"></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="hl" id="insight"></div>
+        <div class="share"><button class="btn" id="copy">Copiar link desta simulação</button><button class="btn" id="print">Imprimir ou salvar em PDF</button><span class="note" id="copied"></span></div>
+      </div>
+
+      <div class="sec"><h2>Regiões</h2><div class="regs" id="regs"></div></div>
+
+      <div class="sec card">
+        <h2>Comparação dos cenários</h2>
+        <p class="note" style="margin-top:-6px">Mesmos valores de hotel, alimentação, carro e tarifa escolhidos ao lado. Em verde, o menor de cada linha; em azul, o que está selecionado.</p>
+        <div style="overflow:auto"><table class="mx" id="mx"></table></div>
+      </div>
+
+      <div class="sec card">
+        <h2>Passagens por pessoa, trecho a trecho</h2>
+        <p class="note" style="margin-top:-6px">Só ida, 1 adulto, preço final com taxas, voo direto quando existe. Datas de referência: segunda 18/01 e sexta 22/01. Você pode mudar qualquer preço e o total recalcula. Os trechos mais claros não entram na seleção atual.</p>
+        <div style="overflow:auto"><table class="lg" id="legs"></table></div>
+      </div>
+
+      <div class="sec card note">
+        <h2 style="color:var(--ink)">Como o cálculo é feito</h2>
+        <ul>
+          <li>Todas as equipes saem de São Paulo. Cada pessoa tem as suas passagens; o carro é um por equipe.</li>
+          <li><b>Ficam no estado:</b> uma ida em 11/01 e uma volta em 29/01, com hotel e alimentação também nos fins de semana. Quando a equipe termina em outra cidade, entra a taxa de devolução do carro.</li>
+          <li><b>Voltam toda semana:</b> três idas e voltas (segunda a sexta), sem hotel nem alimentação nos fins de semana.</li>
+          <li><b>MG com 3 equipes em paralelo:</b> uma equipe por município, todas na mesma semana; cada equipe tem seu carro.</li>
+          <li>Total da região = passagens × pessoas + hotel × noites × pessoas + alimentação × dias × pessoas + carro × dias + devolução do carro.</li>
+          <li>Carro e taxa de devolução são estimativas. Não inclui seguro viagem, EPI nem diárias de pessoal.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+  <div class="foot">Dados da planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Decolar, 04/12/2026 · FGV Projetos, uso interno da equipe</div>
+</div>
+
+<script>
+const BRL=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+const K=v=>"R$ "+(v/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil";
+const M=v=>(v>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil":Math.round(v).toLocaleString("pt-BR"));
+const DEC=(o,d,dt)=>`https://www.decolar.com/shop/flights/results/oneway/${o}/${d}/${dt}/1/0/0`;
+
+const LEGS=[
+ ["sp_imp","SP → Imperatriz","SAO","IMP","2027-01-18",893,1054,""],
+ ["imp_sp","Imperatriz → SP","IMP","SAO","2027-01-22",1054,1370,"flexível estimada (básica + 30%)"],
+ ["sp_pmw","SP → Palmas","SAO","PMW","2027-01-18",530,689,"flexível estimada (básica + 30%)"],
+ ["pmw_sp","Palmas → SP","PMW","SAO","2027-01-22",476,619,"flexível estimada (básica + 30%)"],
+ ["imp_pmw","Imperatriz → Palmas","IMP","PMW","2027-01-23",1691,2198,"sem voo direto; flexível estimada (básica + 30%)"],
+ ["sp_pnz","SP → Petrolina","SAO","PNZ","2027-01-18",419,545,"flexível estimada (básica + 30%)"],
+ ["pnz_sp","Petrolina → SP","PNZ","SAO","2027-01-22",559,724,""],
+ ["sp_the","SP → Teresina","SAO","THE","2027-01-18",1090,1205,""],
+ ["the_sp","Teresina → SP","THE","SAO","2027-01-22",914,1114,""],
+ ["sp_gyn","SP → Goiânia","SAO","GYN","2027-01-18",521,647,""],
+ ["gyn_sp","Goiânia → SP","GYN","SAO","2027-01-22",470,818,""],
+ ["sp_cnf","SP → Confins (BH)","SAO","CNF","2027-01-18",387,527,""],
+ ["cnf_sp","Confins (BH) → SP","CNF","SAO","2027-01-22",365,475,"flexível estimada (básica + 30%)"],
+ ["sp_udi","SP → Uberlândia","SAO","UDI","2027-01-18",260,600,""],
+ ["udi_sp","Uberlândia → SP","UDI","SAO","2027-01-22",255,629,""],
+ ["sp_pfb","SP → Passo Fundo","SAO","PFB","2027-01-18",210,339,""],
+ ["pfb_sp","Passo Fundo → SP","PFB","SAO","2027-01-22",210,339,"site não carregou: usado o preço da ida"],
+ ["sp_cac","SP → Cascavel","SAO","CAC","2027-01-18",271,406,""],
+ ["cac_sp","Cascavel → SP","CAC","SAO","2027-01-22",271,406,"usado o preço da ida"],
+ ["sp_mgf","SP → Maringá","SAO","MGF","2027-01-18",307,443,"usado o preço da volta"],
+ ["mgf_sp","Maringá → SP","MGF","SAO","2027-01-22",307,443,""],
+ ["pfb_cac","Passo Fundo → Cascavel","PFB","CAC","2027-01-23",481,745,"sem voo direto: soma Passo Fundo→SP + SP→Cascavel"]
+].map(([id,n,o,d,dt,b,f,obs])=>({id,n,o,d,dt,b,f,obs}));
+const L0=Object.fromEntries(LEGS.map(l=>[l.id,{b:l.b,f:l.f}]));
+
+const REG=[
+ {k:"N",nome:"Norte",uf:"TO",city:"Imperatriz (MA) e Palmas (TO)",
+  fica:{legs:{sp_imp:1,imp_pmw:1,pmw_sp:1},drop:0,txt:"SP→Imperatriz, Imperatriz→Palmas, Palmas→SP"},
+  volta:{legs:{sp_imp:2,imp_sp:2,sp_pmw:1,pmw_sp:1},drop:0,txt:"2 idas e voltas a Imperatriz, 1 a Palmas"}},
+ {k:"NE",nome:"Nordeste",uf:"PI",city:"Petrolina (PE) e Teresina (PI)",
+  fica:{legs:{sp_pnz:1,the_sp:1},drop:1500,txt:"SP→Petrolina, Teresina→SP"},
+  volta:{legs:{sp_pnz:1,pnz_sp:1,sp_the:2,the_sp:2},drop:0,txt:"1 ida e volta a Petrolina, 2 a Teresina"}},
+ {k:"CO",nome:"Centro-Oeste",uf:"GO",city:"Goiânia (GO)",
+  fica:{legs:{sp_gyn:1,gyn_sp:1},drop:0,txt:"SP→Goiânia→SP"},
+  volta:{legs:{sp_gyn:3,gyn_sp:3},drop:0,txt:"3 idas e voltas a Goiânia"}},
+ {k:"SE",nome:"Sudeste",uf:"MG",city:"Uberlândia e região de BH (MG)",
+  fica:{legs:{sp_udi:1,cnf_sp:1},drop:400,txt:"SP→Uberlândia, Confins→SP"},
+  volta:{legs:{sp_udi:1,udi_sp:1,sp_cnf:2,cnf_sp:2},drop:0,txt:"1 ida e volta a Uberlândia, 2 a Confins"},
+  par:{teams:[{sp_udi:1,udi_sp:1},{sp_cnf:1,cnf_sp:1},{sp_cnf:1,cnf_sp:1}],drop:0,txt:"3 equipes na mesma semana: 1 em Uberlândia, 2 pela região de BH"}},
+ {k:"S",nome:"Sul",uf:"RS/PR",city:"Passo Fundo (RS), Cascavel e Maringá (PR)",
+  fica:{legs:{sp_pfb:1,pfb_cac:1,mgf_sp:1},drop:400,txt:"SP→Passo Fundo, Passo Fundo→Cascavel, Maringá→SP"},
+  volta:{legs:{sp_pfb:1,pfb_sp:1,sp_cac:1,cac_sp:1,sp_mgf:1,mgf_sp:1},drop:0,txt:"1 ida e volta a cada cidade"}}
+];
+const MODE={fica:"Ficam 3 semanas",volta:"Voltam toda semana",par:"3 equipes em paralelo"};
+const DEF={hotel:400,alim:120,carro:300,tarifa:"f",res:0,
+  D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15},par:{n:4,a:5,c:5}},
+  R:Object.fromEntries(REG.map(r=>[r.k,{p:2,m:"fica"}]))};
+let S=JSON.parse(JSON.stringify(DEF)); let LP=JSON.parse(JSON.stringify(L0));
+try{const s=localStorage.getItem("pnud_sim_v1");if(s){const o=JSON.parse(s);S=Object.assign(S,o.S);LP=Object.assign(LP,o.LP);}}catch(e){}
+try{const h=location.hash.slice(1);if(h.startsWith("s=")){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(2)))));S=Object.assign(JSON.parse(JSON.stringify(DEF)),o.S);LP=Object.assign(JSON.parse(JSON.stringify(L0)),o.LP||{});}}catch(e){}
+const save=()=>{try{localStorage.setItem("pnud_sim_v1",JSON.stringify({S,LP}))}catch(e){}};
+function shareURL(){const d={};for(const id in LP)if(LP[id].b!==L0[id].b||LP[id].f!==L0[id].f)d[id]=LP[id];
+  return location.href.split("#")[0]+"#s="+btoa(unescape(encodeURIComponent(JSON.stringify({S,LP:d}))))}
+document.getElementById("copy").onclick=async()=>{const u=shareURL(),m=document.getElementById("copied");
+  try{await navigator.clipboard.writeText(u);m.textContent="Link copiado. Quem abrir vê exatamente esta simulação."}catch(e){m.textContent=u}};
+document.getElementById("print").onclick=()=>window.print();
+
+const CAT=[["pas","Passagens","var(--c1)"],["hotel","Hotel","var(--c2)"],["alim","Alimentação","var(--c3)"],["carro","Carro","var(--c4)"],["drop","Devolução do carro","var(--c5)"]];
+const fare=(legs,t)=>Object.entries(legs).reduce((s,[id,q])=>s+q*LP[id][t],0);
+
+function calc(r,p,m,st=S){
+  const t=st.tarifa, D=st.D[m];
+  let teams, pasPer;
+  if(m==="par"){teams=r.par.teams.length; pasPer=r.par.teams.reduce((s,l)=>s+fare(l,t),0)}
+  else{teams=1; pasPer=fare(r[m].legs,t)}
+  const people=p*teams;
+  const o={pas:p*pasPer, hotel:people*D.n*st.hotel, alim:people*D.a*st.alim, carro:teams*D.c*st.carro, drop:(r[m]||{}).drop||0, people, teams};
+  o.base=o.pas+o.hotel+o.alim+o.carro+o.drop; o.total=o.base*(1+st.res/100); return o;
+}
+const regTotal=(st,ov)=>REG.reduce((s,r)=>{const x=ov?ov(r):st.R[r.k]; return s+calc(r,x.p,x.m,st).total},0);
+
+/* ---- controls ---- */
+const PRE=[[2,"fica","Duplas","ficam 3 semanas"],[2,"volta","Duplas","voltam toda semana"],[3,"fica","Trios","ficam 3 semanas"],[3,"volta","Trios","voltam toda semana"]];
+function bindNum(id){const a=document.getElementById(id),b=document.getElementById(id+"R");
+  const set=v=>{S[id]=Math.max(0,+v||0);upd()}; a.oninput=e=>set(e.target.value); if(b)b.oninput=e=>set(e.target.value)}
+["hotel","alim","carro","res"].forEach(bindNum);
+document.querySelectorAll("#tarifa button").forEach(b=>b.onclick=()=>{S.tarifa=b.dataset.v;upd()});
+document.getElementById("reset").onclick=()=>{S=JSON.parse(JSON.stringify(DEF));LP=JSON.parse(JSON.stringify(L0));upd()};
+document.getElementById("presets").innerHTML=PRE.map(([p,m,a,b],i)=>`<button class="pre" data-i="${i}"><b>${a}</b><span>${b}</span><br><span class="pv"></span></button>`).join("");
+document.querySelectorAll(".pre").forEach(b=>b.onclick=()=>{const [p,m]=PRE[b.dataset.i];REG.forEach(r=>S.R[r.k]={p,m});upd()});
+document.getElementById("legend").innerHTML=CAT.map(c=>`<span><i class="dot" style="background:${c[2]}"></i>${c[1]}</span>`).join("");
+
+function renderDias(){
+  document.getElementById("dias").innerHTML=Object.keys(MODE).map(m=>`<tr><td>${MODE[m]}</td>`+["n","a","c"].map(f=>`<td><input type="number" min="0" data-m="${m}" data-f="${f}" value="${S.D[m][f]}" style="width:52px;text-align:right;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 4px"></td>`).join("")+"</tr>").join("");
+  document.querySelectorAll("#dias input").forEach(i=>i.oninput=()=>{S.D[i.dataset.m][i.dataset.f]=Math.max(0,+i.value||0);upd(true)});
+}
+
+function renderRegs(){
+  document.getElementById("regs").innerHTML=REG.map(r=>{
+    const st=S.R[r.k], o=calc(r,st.p,st.m), modes=r.par?["fica","volta","par"]:["fica","volta"];
+    const pl=st.p===2?"duplas":"trios", D=S.D[st.m];
+    const who=st.m==="par"?`${o.teams} ${pl} (${o.people} pessoas)`:`${st.p} pessoas`;
+    const txt=(r[st.m]||{}).txt;
+    const items=[
+      ["pas",`Passagens · ${who}`,txt],
+      ["hotel",`Hotel · ${D.n} noites × ${o.people} pessoas`,`${BRL(S.hotel)} por noite`],
+      ["alim",`Alimentação · ${D.a} dias × ${o.people} pessoas`,`${BRL(S.alim)} por dia`],
+      ["carro",`Carro · ${D.c} dias${o.teams>1?" × "+o.teams+" carros":""}`,`${BRL(S.carro)} por dia`],
+      ["drop","Devolução do carro em outra cidade",""]].filter(x=>o[x[0]]>0);
+    const bar=CAT.map(c=>`<i style="width:${o.base?o[c[0]]/o.base*100:0}%;background:${c[2]}" title="${c[1]}: ${BRL(o[c[0]])}"></i>`).join("");
+    return `<div class="card reg"><h3>${r.nome} <span style="color:var(--mute);font-weight:500">(${r.uf})</span></h3><div class="city">${r.city}</div>
+      <div class="ctrls"><span class="seg" data-r="${r.k}" data-f="p"><button data-v="2" class="${st.p==2?"on":""}">Dupla</button><button data-v="3" class="${st.p==3?"on":""}">Trio</button></span>
+      <span class="seg" data-r="${r.k}" data-f="m">${modes.map(m=>`<button data-v="${m}" class="${st.m==m?"on":""}">${m==="fica"?"Ficam":m==="volta"?"Voltam":"3 em paralelo"}</button>`).join("")}</span></div>
+      <div class="rt">${BRL(o.total)}</div><div class="bar">${bar}</div>
+      <table class="items">${items.map(([k,a,b])=>`<tr><td><i class="dot" style="background:${CAT.find(c=>c[0]==k)[2]}"></i>${a}${b?`<div class="q">${b}</div>`:""}</td><td>${BRL(o[k])}</td></tr>`).join("")}
+      ${S.res?`<tr><td>Reserva de ${S.res}%</td><td>${BRL(o.total-o.base)}</td></tr>`:""}</table></div>`}).join("");
+  document.querySelectorAll("#regs .seg button").forEach(b=>b.onclick=()=>{const s=b.parentElement,k=s.dataset.r,f=s.dataset.f;S.R[k][f]=f==="p"?+b.dataset.v:b.dataset.v;upd()});
+}
+
+function fitLabels(){document.querySelectorAll("#chart .bar i span").forEach(s=>{s.style.visibility=s.offsetWidth>s.parentElement.clientWidth-8?"hidden":"visible"})}
+addEventListener("resize",fitLabels);
+function renderSummary(){
+  const res=REG.map(r=>({r,o:calc(r,S.R[r.k].p,S.R[r.k].m)}));
+  const tot=res.reduce((s,x)=>s+x.o.total,0), max=Math.max(...res.map(x=>x.o.total));
+  document.getElementById("tot").textContent=BRL(tot);
+  const ref=regTotal(S,()=>({p:2,m:"volta"})), d=tot-ref;
+  document.getElementById("delta").innerHTML=Math.abs(d)<1?"Igual ao cenário mais barato da planilha (duplas que voltam toda semana).":
+    `<b class="${d>0?"up":"dn"}">${d>0?"+":"−"}${BRL(Math.abs(d))}</b> em relação a duplas que voltam toda semana (${BRL(ref)}).`;
+  const seg=(o,scale)=>CAT.map(c=>{const sh=o.base?o[c[0]]/o.base:0, vis=sh>0;
+    return `<i class="${c[0]==="alim"?"lt":""}" style="width:${sh*100}%;background:${c[2]}" title="${c[1]}: ${BRL(o[c[0]])}">${vis?`<span>${M(o[c[0]])}</span>`:""}</i>`}).join("");
+  document.getElementById("chart").innerHTML=res.map(({r,o})=>`<div class="r"><div><b>${r.nome}</b><div class="q" style="color:var(--mute);font-size:12px">${o.people} pessoas · ${MODE[S.R[r.k].m].toLowerCase()}</div></div>
+    <div class="bar" style="width:${o.total/max*100}%">${seg(o,o.total/max)}</div><div class="v">${BRL(o.total)}</div></div>`).join("")+
+    `<div class="r totr"><div><b>Total</b><div class="q" style="color:var(--mute);font-size:12px">5 regiões${S.res?` · com ${S.res}% de reserva`:""}</div></div><div></div><div class="v">${BRL(tot)}</div></div>`;
+  fitLabels();
+  const sum=k=>res.reduce((s,x)=>s+x.o[k],0), ppl=sum("people");
+  document.getElementById("kpis").innerHTML=[["Passagens",sum("pas")],["Hotel e alimentação",sum("hotel")+sum("alim")],["Carro e devolução",sum("carro")+sum("drop")],["Por pessoa (média)",tot/ppl]]
+    .map(([a,v])=>`<div class="kpi"><div>${a}</div><b>${BRL(v)}</b></div>`).join("")+`<div class="kpi" style="grid-column:1/-1"><div>Pessoas em campo</div><b>${ppl}</b> <span class="note">· ${sum("teams")} carros</span></div>`;
+  // insight
+  const f2=regTotal(S,()=>({p:2,m:"fica"})), v2=regTotal(S,()=>({p:2,m:"volta"})), f3=regTotal(S,()=>({p:3,m:"fica"}));
+  const se=REG.find(r=>r.k==="SE"), sep=calc(se,2,"par").total, sev=calc(se,2,"volta").total;
+  document.getElementById("insight").innerHTML=`Com estes valores, <b>voltar toda semana ${v2<f2?"sai "+BRL(f2-v2)+" mais barato":"sai "+BRL(v2-f2)+" mais caro"}</b> que ficar no estado (duplas). Passar de duplas para trios soma <b>${BRL(f3-f2)}</b> (ficando). Em MG, 3 duplas em paralelo custam <b>${BRL(sep)}</b>, contra ${BRL(sev)} de 1 dupla voltando toda semana.`;
+  document.querySelectorAll(".pre").forEach((b,i)=>{const [p,m]=PRE[i];b.querySelector(".pv").textContent=K(regTotal(S,()=>({p,m})));
+    b.classList.toggle("on",REG.every(r=>S.R[r.k].p===p&&S.R[r.k].m===m))});
+}
+
+function renderMatrix(){
+  const cols=PRE.map(([p,m,a,b])=>({p,m,h:`${a}<br>${b}`}));
+  const cur=REG.map(r=>S.R[r.k]);
+  let h=`<thead><tr><th>Região</th>${cols.map(c=>`<th>${c.h}</th>`).join("")}<th>Sua seleção</th></tr></thead><tbody>`;
+  REG.forEach((r,i)=>{const v=cols.map(c=>calc(r,c.p,c.m).total), mn=Math.min(...v), s=cur[i];
+    h+=`<tr><td>${r.nome}</td>${v.map((x,j)=>`<td class="${x===mn?"min":""} ${cols[j].p===s.p&&cols[j].m===s.m?"cur":""}">${BRL(x)}</td>`).join("")}<td><b>${BRL(calc(r,s.p,s.m).total)}</b><div class="uses">${s.p===2?"dupla":"trio"}${s.m==="par"?"s":""} · ${MODE[s.m].toLowerCase()}</div></td></tr>`});
+  const t=cols.map(c=>regTotal(S,()=>({p:c.p,m:c.m}))), mn=Math.min(...t);
+  h+=`<tr class="tot"><td>Total 5 regiões</td>${t.map(x=>`<td class="${x===mn?"min":""}">${BRL(x)}</td>`).join("")}<td>${BRL(regTotal(S))}</td></tr></tbody>`;
+  document.getElementById("mx").innerHTML=h;
+}
+
+function renderLegs(){
+  const used={}; REG.forEach(r=>{const st=S.R[r.k];const ls=st.m==="par"?r.par.teams:[r[st.m].legs];ls.forEach(l=>Object.keys(l).forEach(id=>(used[id]=used[id]||new Set()).add(r.nome)))});
+  const all={}; REG.forEach(r=>["fica","volta","par"].forEach(m=>{if(!r[m])return;(m==="par"?r.par.teams:[r[m].legs]).forEach(l=>Object.keys(l).forEach(id=>(all[id]=all[id]||new Set()).add(r.nome)))}));
+  const fd=dt=>dt.slice(8)+"/"+dt.slice(5,7);
+  document.getElementById("legs").innerHTML=`<thead><tr><th>Trecho</th><th>Data</th><th>Básica</th><th>Flexível</th><th>Região</th><th>Decolar</th></tr></thead><tbody>`+
+   LEGS.map(l=>`<tr class="${used[l.id]?"":"off"}"><td>${l.n}${l.obs?`<span class="tag" title="${l.obs}">estimativa</span><div class="uses">${l.obs}</div>`:""}</td><td>${fd(l.dt)}</td>`+
+    ["b","f"].map(t=>`<td><input type="number" min="0" data-id="${l.id}" data-t="${t}" value="${LP[l.id][t]}" class="${LP[l.id][t]!==L0[l.id][t]?"chg":""}"></td>`).join("")+
+    `<td class="uses">${[...(all[l.id]||[])].join(", ")}</td><td><a href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">Ver no site da Decolar ↗</a></td></tr>`).join("")+"</tbody>";
+  document.querySelectorAll("#legs input").forEach(i=>i.onchange=()=>{LP[i.dataset.id][i.dataset.t]=Math.max(0,+i.value||0);upd()});
+}
+
+function upd(skipDias){
+  ["hotel","alim","carro","res"].forEach(id=>{const a=document.getElementById(id),b=document.getElementById(id+"R");if(document.activeElement!==a)a.value=S[id];if(b&&document.activeElement!==b)b.value=S[id]});
+  document.querySelectorAll("#tarifa button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tarifa));
+  if(!skipDias)renderDias(); renderSummary(); renderRegs(); renderMatrix(); renderLegs(); save();
+}
+upd();
+</script>
+</body>
+</html>
