@@ -3306,13 +3306,17 @@ section.band h2,section.band h3,section.band summary{scroll-margin-top:180px}
   var sec=[].filter.call(document.querySelectorAll("section.band"),function(s){return !s.hidden&&vis(s)})[0];
   itens=[];toc.innerHTML="";
   if(!sec){document.body.classList.remove("toc-ok");return}
-  var n=0;
-  sec.querySelectorAll("h2,h3,details>summary").forEach(function(e){
-   if(e.closest("#toc,.mapbox,dialog,.ficha,#ficha,[hidden]"))return;
-   if(e.tagName!=="SUMMARY"&&!vis(e))return;
-   if(e.tagName==="SUMMARY"&&!vis(e))return;
-   var t=e.tagName==="SUMMARY"?(e.childNodes[0]&&e.childNodes[0].textContent||e.textContent):e.textContent;t=limpa(t);
+  var n=0,k=0,ABA={projeto:1,metodo:2,resumo:2,mapa:3,campo:4,orcamento:5,hoje:6,siglas:7,glossario:7};
+  var nab=ABA[sec.id]||ABA[sec.dataset.v]||"";
+  var ok=function(e){return !e.closest("#toc,.mapbox,dialog,.ficha,#ficha,[hidden],details")&&vis(e)};
+  var h2=[].filter.call(sec.querySelectorAll("h2"),ok);
+  var nivel=h2.length>1?"h2":"h3,details>summary";
+  sec.querySelectorAll(nivel).forEach(function(e){
+   var sm=e.tagName==="SUMMARY";
+   if(sm?(e.closest("#toc,.mapbox,dialog,[hidden]")||e.parentNode.parentNode.closest("details")||!vis(e)):!ok(e))return;
+   var t=limpa(sm?(e.childNodes[0]&&e.childNodes[0].textContent||e.textContent):e.textContent);
    if(!t||/\$\{/.test(t))return;
+   t=t.replace(/^\d+(\.\d+)*[.)]?\s+/,"");k++;t=(nab?nab+"."+k+"  ":"")+t;
    if(!e.id)e.id="t147-"+sec.id+"-"+(n++);
    var a=document.createElement("a");a.href="#";a.textContent=t;a.className=e.tagName==="H2"?"n2":"n3";
    a.onclick=function(ev){ev.preventDefault();var d=e.closest("details");if(e.tagName==="SUMMARY"){d=e.parentNode;d.open=true}else if(d)d.open=true;
@@ -3323,7 +3327,7 @@ section.band h2,section.band h3,section.band summary{scroll-margin-top:180px}
   var b=document.createElement("b");b.textContent="Nesta aba";toc.insertBefore(b,toc.firstChild);
   document.body.classList.add("toc-ok");ativo();
  }
- function ativo(){var on=null;itens.forEach(function(x){if(x[0].getBoundingClientRect().top<160)on=x});
+ function ativo(){var on=null;itens.forEach(function(x){if(x[0].getBoundingClientRect().top<210)on=x});
   itens.forEach(function(x){x[1].classList.toggle("on",x===on)})}
  var tm;function agenda(){clearTimeout(tm);tm=setTimeout(function(){mapaOrdem();monta()},250)}
  window.addEventListener("hashchange",agenda);window.addEventListener("resize",agenda);
@@ -3333,3 +3337,5 @@ section.band h2,section.band h3,section.band summary{scroll-margin-top:180px}
  setTimeout(agenda,400);setTimeout(agenda,1500);
 })();
 </script>
+
+<style id="v148css">#toc a{padding-left:8px!important;font-size:13px!important;color:#223!important}</style>
