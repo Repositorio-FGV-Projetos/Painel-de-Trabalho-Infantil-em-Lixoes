@@ -2650,8 +2650,9 @@ function munTipBody(id,m,sc,sg){const p=num(m.populacao);return `População: ${
 function mapStatic(){const svg=$("#mapsvg");if(svg.dataset.ok)return;svg.dataset.ok="1";
   svg.innerHTML=`<g><path class="mrest" d="${GEO.rest}"/></g><g id="m-own"></g><g>${GEO.regs.map(([r,d])=>`<path class="rgt" d="${d}" fill="${REG[r]?.c}"/>`).join("")}</g><g id="m-dim"></g><g>${GEO.paths.map(([uf,d])=>`<path class="ufb" d="${d}"/>`).join("")}</g><g>${GEO.regs.map(([r,d])=>`<path class="rgb" d="${d}"/>`).join("")}</g><g id="m-lab"></g><g id="m-air"></g><g id="m-uf"></g><g id="m-top"></g>`;}
 function mapView(){const svg=$("#mapsvg");svg.style.touchAction=mapZ.w>=GEO.W?"pan-y":"none";svg.setAttribute("viewBox",`${mapZ.x} ${mapZ.y} ${mapZ.w} ${mapZ.h}`);}
+function mapSug(){const sg=sugMap(),ufs=new Set(Object.entries(M).filter(([id])=>sg[id]==="Lista principal").map(([,m])=>m.uf));Object.entries(M).forEach(([id,m])=>{if(!sg[id]&&ufs.has(m.uf)&&passaCorte(m)&&!cenOut(id,m)&&!inviavel(m))sg[id]="Reserva";});return sg;}
 function renderMap(){const svg=$("#mapsvg");if(!svg||!Object.keys(M).length)return;mapStatic();
-  const R=rankMaps(),sg=sugMap(),L=Object.entries(M).filter(([id,m])=>inMapSet(id,m,sg)),k=mapZ.k;
+  const R=rankMaps(),sg=mapSug(),L=Object.entries(M).filter(([id,m])=>inMapSet(id,m,sg)),k=mapZ.k;
   {const b=MAPSETS.find(x=>x[0]===(mHas("85")?"85":mHas("47")?"47":mHas("pri")&&mHas("sup")?"ps":mHas("pri")?"pri":"sup"))||["","","Os {n} municípios da lista principal e das reservas"],hi=mapHi();$("#map-h").innerHTML=esc(b[2]).replace("{n}",`<span id="map-n">${L.length}</span>`)+(hi.length?`<span class="hsub">Com destaque para ${esc(eJoin(hi.map(v=>HILAB[v])))}</span>`:"");}
   const own=Object.entries(M).map(([id,m])=>{const d=GEO.own[String(m.ibge)];if(!d)return "";const on=inMapSet(id,m,sg);
     const hi=mapHi(),only85=on&&hi.length&&!hi.some(v=>inMapSet(id,m,sg,v));
@@ -2737,7 +2738,7 @@ function renderMapList(){const el=$("#mapinfo");if(!el||!Object.keys(M).length)r
   const tabs=`<div class="mtabs" role="group" aria-label="O que mostrar"><button type="button" class="btn small${mapTab==="mun"?" primary":""}" data-mtab="mun" aria-pressed="${mapTab==="mun"}">Municípios</button><button type="button" class="btn small${mapTab==="uf"?" primary":""}" data-mtab="uf" aria-pressed="${mapTab==="uf"}">Ranking de estados</button></div>`;
   el.style.setProperty("--c","var(--accent)");
   if(mapTab==="uf"){el.innerHTML=tabs+(mapUF?ufDetailHTML(mapUF):ufListHTML());return;}
-  const R=rankMaps(),O=cenOrd(R),sg=sugMap(),hi=mapHi(),L=Object.entries(M).filter(([id,m])=>inMapList(id,m,sg)).map(([id,m])=>({id,m,pop:num(m.populacao),ipt:score(m,R).total,rk:O[id]?.x.ord??null,out:O[id]?.x.out||"",fix:O[id]?.x.fix}));
+  const R=rankMaps(),O=cenOrd(R),sg=mapSug(),hi=mapHi(),L=Object.entries(M).filter(([id,m])=>inMapList(id,m,sg)).map(([id,m])=>({id,m,pop:num(m.populacao),ipt:score(m,R).total,rk:O[id]?.x.ord??null,out:O[id]?.x.out||"",fix:O[id]?.x.fix}));
   const {k,d}=mapSort;L.sort((a,b)=>k==="nome"?d*a.m.nome.localeCompare(b.m.nome,"pt"):k==="rk"?((a.rk??999)-(b.rk??999))*d||a.m.nome.localeCompare(b.m.nome,"pt"):((a[k]??-1)-(b[k]??-1))*d||a.m.nome.localeCompare(b.m.nome,"pt"));
   const sel=hi.length?"Destaque: "+eJoin(hi.map(v=>HILAB[v])):MAPSETS.find(x=>x[0]===(mHas("85")?"85":"47"))[2].replace("{n}",L.length),ar=c=>k===c?(d>0?" ▲":" ▼"):"";
   const th=(c,l,cls)=>`<th class="${cls||""}"><button type="button" data-msort="${c}" aria-sort="${k===c?(d>0?"ascending":"descending"):"none"}">${l}${ar(c)}</button></th>`;
@@ -2852,7 +2853,7 @@ function mapZoom(r){if(!r){mapZ={x:0,y:0,w:GEO.W,h:GEO.H,k:1,r:""};renderMap();r
   const pad=60;x0-=pad;x1+=pad;y0-=pad;y1+=pad;let w=x1-x0,h=y1-y0;const ar=GEO.W/GEO.H;
   if(w/h>ar){const nh=w/ar;y0-=(nh-h)/2;h=nh;}else{const nw=h*ar;x0-=(nw-w)/2;w=nw;}
   mapZ={x:x0,y:y0,w,h,k:GEO.W/w,r};renderMap();}
-function renderMapInfo(id){const m=M[id],el=$("#mapinfo");if(!m||!el)return;const R=rankMaps(),sc=score(m,R),sg=sugMap()[id],cut=!passaCorte(m);
+function renderMapInfo(id){const m=M[id],el=$("#mapinfo");if(!m||!el)return;const R=rankMaps(),sc=score(m,R),sg=mapSug()[id],cut=!passaCorte(m);
   const g=sugestao(m.regiao,R),pos=g.rk.findIndex(x=>x.id===id)+1;const f2=v=>v==null?"–":v.toFixed(2).replace(".",",");
   const nw=newsOf(id);
   el.style.setProperty("--c",REG[m.regiao]?.c||"var(--accent)");
