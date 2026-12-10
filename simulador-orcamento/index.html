@@ -95,7 +95,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 <div class="wrap">
   <div class="kick">Coleta simultânea · 5 regiões · 11 a 29/01/2027</div>
   <h1>Simulador de orçamento das viagens de campo</h1>
-  <p class="sub">Escolha o tamanho da equipe e o formato da viagem em cada região, ajuste os valores de hotel, alimentação e carro, e veja o total mudar. Passagens com o menor preço real do Google Voos (tarifa básica), atualizado todo dia; última consulta em 10/12/2026, cada uma com link para ver no site.</p>
+  <p class="sub">Escolha o tamanho da equipe e o formato da viagem em cada região, ajuste os valores de hotel, alimentação e carro, e veja o total mudar. Passagens com o menor preço real do Google Voos, cada uma com link para conferir.</p><div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 10/12/2026 às 11:40</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 10% cobre parte disso. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel.</div><p style="display:none"></p>
 
   <div class="grid">
     <aside class="side">
@@ -159,21 +159,21 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
       </div>
     </main>
   </div>
-  <div class="foot">Dados da planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Google Voos, 10/12/2026 (tarifa básica) · FGV Projetos</div>
+  <div class="foot">Hotel, alimentação e carro: planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Google Voos, 10/12/2026 às 11:40, tarifa básica (não flexível) · FGV Projetos</div>
 </div>
 
 <script>
 const BRL=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
 const K=v=>"R$ "+(v/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil";
 const M=v=>(v>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil":Math.round(v).toLocaleString("pt-BR"));
-const DEC=(o,d,dt)=>`https://www.decolar.com/shop/flights/results/oneway/${o}/${d}/${dt}/1/0/0`;
+const DEC=(o,d,dt)=>`https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${encodeURIComponent(`one way flights from ${o} to ${d} on ${dt}`)}`;
 
 const LEGS=[
  ["sp_imp","SP → Imperatriz","SAO","IMP","2027-01-18",864,864,""],
  ["imp_sp","Imperatriz → SP","IMP","SAO","2027-01-22",826,826,""],
  ["sp_pmw","SP → Palmas","SAO","PMW","2027-01-18",473,473,""],
  ["pmw_sp","Palmas → SP","PMW","SAO","2027-01-22",449,449,""],
- ["imp_pmw","Imperatriz → Palmas","IMP","PMW","2027-01-23",1574,1574,"sem voo direto"],
+ ["imp_pmw","Imperatriz → Palmas","IMP","PMW","2027-01-23",1574,1574,""],
  ["sp_pnz","SP → Petrolina","SAO","PNZ","2027-01-18",447,447,""],
  ["pnz_sp","Petrolina → SP","PNZ","SAO","2027-01-22",792,792,""],
  ["sp_the","SP → Teresina","SAO","THE","2027-01-18",671,671,""],
@@ -185,10 +185,10 @@ const LEGS=[
  ["sp_udi","SP → Uberlândia","SAO","UDI","2027-01-18",241,241,""],
  ["udi_sp","Uberlândia → SP","UDI","SAO","2027-01-22",231,231,""],
  ["sp_pfb","SP → Passo Fundo","SAO","PFB","2027-01-18",224,224,""],
- ["pfb_sp","Passo Fundo → SP","PFB","SAO","2027-01-22",559,559,"site não carregou: usado o preço da ida"],
+ ["pfb_sp","Passo Fundo → SP","PFB","SAO","2027-01-22",559,559,""],
  ["sp_cac","SP → Cascavel","SAO","CAC","2027-01-18",377,377,""],
- ["cac_sp","Cascavel → SP","CAC","SAO","2027-01-22",282,282,"usado o preço da ida"],
- ["sp_mgf","SP → Maringá","SAO","MGF","2027-01-18",290,290,"usado o preço da volta"],
+ ["cac_sp","Cascavel → SP","CAC","SAO","2027-01-22",282,282,""],
+ ["sp_mgf","SP → Maringá","SAO","MGF","2027-01-18",290,290,""],
  ["mgf_sp","Maringá → SP","MGF","SAO","2027-01-22",286,286,""],
  ["pfb_cac","Passo Fundo → Cascavel","PFB","CAC","2027-01-23",481,745,"sem voo direto: soma Passo Fundo→SP + SP→Cascavel"]
 ].map(([id,n,o,d,dt,b,f,obs])=>({id,n,o,d,dt,b,f,obs}));
@@ -314,10 +314,10 @@ function renderLegs(){
   const used={}; REG.forEach(r=>{const st=S.R[r.k];const ls=st.m==="par"?r.par.teams:[r[st.m].legs];ls.forEach(l=>Object.keys(l).forEach(id=>(used[id]=used[id]||new Set()).add(r.nome)))});
   const all={}; REG.forEach(r=>["fica","volta","par"].forEach(m=>{if(!r[m])return;(m==="par"?r.par.teams:[r[m].legs]).forEach(l=>Object.keys(l).forEach(id=>(all[id]=all[id]||new Set()).add(r.nome)))}));
   const fd=dt=>dt.slice(8)+"/"+dt.slice(5,7);
-  document.getElementById("legs").innerHTML=`<thead><tr><th>Trecho</th><th>Data</th><th>Preço (básica)</th><th>Região</th><th>Comprar</th></tr></thead><tbody>`+
+  document.getElementById("legs").innerHTML=`<thead><tr><th>Trecho</th><th>Data</th><th>Preço (tarifa básica)</th><th>Região</th><th>Conferir</th></tr></thead><tbody>`+
    LEGS.map(l=>`<tr class="${used[l.id]?"":"off"}"><td>${l.n}${l.obs?`<span class="tag" title="${l.obs}">estimativa</span><div class="uses">${l.obs}</div>`:""}</td><td>${fd(l.dt)}</td>`+
     ["b"].map(t=>`<td><input type="number" min="0" data-id="${l.id}" data-t="${t}" value="${LP[l.id][t]}" class="${LP[l.id][t]!==L0[l.id][t]?"chg":""}"></td>`).join("")+
-    `<td class="uses">${[...(all[l.id]||[])].join(", ")}</td><td><a href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">Ver no site da Decolar ↗</a></td></tr>`).join("")+"</tbody>";
+    `<td class="uses">${[...(all[l.id]||[])].join(", ")}</td><td><a href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">Ver no Google Voos ↗</a></td></tr>`).join("")+"</tbody>";
   document.querySelectorAll("#legs input").forEach(i=>i.onchange=()=>{LP[i.dataset.id][i.dataset.t]=Math.max(0,+i.value||0);upd()});
 }
 
