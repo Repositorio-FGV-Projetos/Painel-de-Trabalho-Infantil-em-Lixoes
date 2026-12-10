@@ -190,7 +190,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 
       <div class="sec card note">
         <h2 style="color:var(--ink)">Como o cálculo é feito</h2>
-        <div class="prem"><div><i>🏠</i><b>Ponto de partida</b>Todas as equipes saem de São Paulo. Cada pessoa tem as suas passagens; o carro é um por equipe.</div><div><i>🧳</i><b>Ficam no estado</b>uma ida em 11/01 e uma volta em 29/01, com hotel e alimentação também nos fins de semana. Quando a equipe termina em outra cidade, entra a taxa de devolução do carro.</div><div><i>🔁</i><b>Voltam toda semana</b>três idas e voltas (segunda a sexta), sem hotel nem alimentação nos fins de semana.</div><div><i>👥</i><b>MG em paralelo</b>uma equipe por município, todas na mesma semana; cada equipe tem seu carro.</div><div><i>🧮</i><b>Como soma</b>Total da região = passagens × pessoas + hotel × noites × pessoas + alimentação × dias × pessoas + carro × dias + devolução do carro.</div><div><i>🏨</i><b>Hotel</b>R$ 400 por noite é um valor conservador. As 3 diárias já cotadas (planilha 06) vão de R$ 205 a R$ 309; use o botão ao lado do hotel para simular com a média (R$ 240).</div><div><i>🚗</i><b>Carro e o que não entra</b>Carro e taxa de devolução são estimativas. Não inclui seguro viagem, EPI nem diárias de pessoal.</div></div>
+        <div class="prem"><div><i>🏠</i><b>Ponto de partida</b>Todas as equipes saem de São Paulo. Cada pessoa tem as suas passagens; o carro é um por equipe.</div><div><i>🧳</i><b>Ficam no estado</b>uma ida em 11/01 e uma volta em 29/01, com hotel e alimentação também nos fins de semana. Quando a equipe termina em outra cidade, entra a taxa de devolução do carro.</div><div><i>🔁</i><b>Voltam toda semana</b>três idas e voltas (segunda a sexta), sem hotel nem alimentação nos fins de semana.</div><div><i>👥</i><b>MG sem piloto</b>sem piloto, uma única dupla ou trio faz os 3 municípios em sequência, 1 por semana, com um carro.</div><div><i>🧮</i><b>Como soma</b>Total da região = passagens × pessoas + hotel × noites × pessoas + alimentação × dias × pessoas + carro × dias + devolução do carro.</div><div><i>🏨</i><b>Hotel</b>R$ 400 por noite é um valor conservador. As 3 diárias já cotadas (planilha 06) vão de R$ 205 a R$ 309; use o botão ao lado do hotel para simular com a média (R$ 240).</div><div><i>🚗</i><b>Carro e o que não entra</b>Carro e taxa de devolução são estimativas. Não inclui seguro viagem, EPI nem diárias de pessoal.</div></div>
       </div>
     </main>
   </div>
@@ -241,18 +241,17 @@ const REG=[
   volta:{legs:{sp_gyn:3,gyn_sp:3},drop:0,txt:"3 idas e voltas a Goiânia"}},
  {k:"SE",nome:"Sudeste",uf:"MG",city:"Uberlândia e região de BH (MG)",
   fica:{legs:{sp_udi:1,cnf_sp:1},drop:400,txt:"SP→Uberlândia, Confins→SP"},
-  volta:{legs:{sp_udi:1,udi_sp:1,sp_cnf:2,cnf_sp:2},drop:0,txt:"1 ida e volta a Uberlândia, 2 a Confins"},
-  par:{teams:[{sp_udi:1,udi_sp:1},{sp_cnf:1,cnf_sp:1},{sp_cnf:1,cnf_sp:1}],drop:0,txt:"3 equipes na mesma semana: 1 em Uberlândia, 2 pela região de BH"}},
+  volta:{legs:{sp_udi:1,udi_sp:1,sp_cnf:2,cnf_sp:2},drop:0,txt:"1 ida e volta a Uberlândia, 2 a Confins"}},
  {k:"S",nome:"Sul",uf:"RS/PR",city:"Passo Fundo (RS), Cascavel e Maringá (PR)",
   fica:{legs:{sp_pfb:1,pfb_cac:1,mgf_sp:1},drop:400,txt:"SP→Passo Fundo, Passo Fundo→Cascavel, Maringá→SP"},
   volta:{legs:{sp_pfb:1,pfb_sp:1,sp_cac:1,cac_sp:1,sp_mgf:1,mgf_sp:1},drop:0,txt:"1 ida e volta a cada cidade"}}
 ];
-const MODE={fica:"Ficam 3 semanas",volta:"Voltam toda semana",par:"3 equipes em paralelo"};
+const MODE={fica:"Ficam 3 semanas",volta:"Voltam toda semana"};
 const DEF={hotel:400,alim:120,carro:300,tarifa:"b",res:10,
-  D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15},par:{n:4,a:5,c:5}},
+  D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15}},
   R:Object.fromEntries(REG.map(r=>[r.k,{p:2,m:"fica"}]))};
 let S=JSON.parse(JSON.stringify(DEF)); let LP=JSON.parse(JSON.stringify(L0));
-try{const h=location.hash.slice(1);if(h.startsWith("s=")){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(2)))));S=Object.assign(JSON.parse(JSON.stringify(DEF)),o.S);LP=Object.assign(JSON.parse(JSON.stringify(L0)),o.LP||{});}}catch(e){}
+try{const h=location.hash.slice(1);if(h.startsWith("s=")){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(2)))));S=Object.assign(JSON.parse(JSON.stringify(DEF)),o.S);LP=Object.assign(JSON.parse(JSON.stringify(L0)),o.LP||{});for(const k in S.R)if(S.R[k].m==="par")S.R[k].m="fica";delete S.D.par;}}catch(e){}  // 10/12: MG sem "3 em paralelo"
 const save=()=>{};  // sem memória local: todo mundo abre com os valores da v3
 function shareURL(){const d={};for(const id in LP)if(LP[id].b!==L0[id].b||LP[id].f!==L0[id].f)d[id]=LP[id];
   return location.href.split("#")[0]+"#s="+btoa(unescape(encodeURIComponent(JSON.stringify({S,LP:d}))))}
