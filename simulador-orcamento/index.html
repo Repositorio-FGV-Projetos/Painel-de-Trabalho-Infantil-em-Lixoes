@@ -112,8 +112,8 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
         <input type="range" id="alimR" min="50" max="250" step="5">
         <div class="row"><label for="carro">Carro por dia, com combustível</label><span class="num"><small>R$</small><input id="carro" type="number" min="0" step="10"></span></div>
         <input type="range" id="carroR" min="0" max="600" step="10">
-        <div class="lbl">Passagens</div>
-        <div class="row" hidden><label>Tarifa</label><span class="seg" id="tarifa"><button data-v="f">Flexível</button><button data-v="b">Básica</button></span></div>
+        <div class="lbl">Reserva</div>
+        <div class="row" style="display:none"><label>Tarifa</label><span class="seg" id="tarifa"><button data-v="f">Flexível</button><button data-v="b">Básica</button></span></div>
         <div class="row"><label for="res">Reserva para imprevistos</label><span class="num"><input id="res" type="number" min="0" max="50" step="1" style="width:56px"><small>%</small></span></div>
         <details><summary>Noites e dias por formato</summary>
           <table class="mx" style="margin-top:8px"><thead><tr><th>Formato</th><th>Noites</th><th>Dias alim.</th><th>Dias carro</th></tr></thead><tbody id="dias"></tbody></table>

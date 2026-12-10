@@ -3354,7 +3354,18 @@ section.band h2,section.band h3,section.band summary{scroll-margin-top:180px}
  function ativo(){if(!its.length||!sec())return;var ft=document.getElementById("orcFrame").getBoundingClientRect().top,on=null;
   its.forEach(function(x){if(ft+x[0].getBoundingClientRect().top<210)on=x});
   its.forEach(function(x){x[1].classList.toggle("on",x===on)})}
- function ag(){clearTimeout(tm);tm=setTimeout(monta,700)}
+ // controles do simulador acompanham a página toda: o iframe não rola sozinho (tem a altura do conteúdo), então o
+ // "sticky" de dentro dele não funciona; aqui o cartão de controles desce junto com a rolagem da página.
+ function gruda(){var f=document.getElementById("orcFrame"),d;try{d=f&&f.contentDocument}catch(e){}
+  var c=d&&d.querySelector("aside.side>.card"),m=d&&d.querySelector(".grid>main");if(!c||!m)return;
+  var side=c.parentNode,g=side.parentNode,sr=side.getBoundingClientRect();
+  if(!sec()||m.getBoundingClientRect().left<sr.right){c.style.transform="";c.style.maxHeight="";c.style.overflow="";return}
+  var h=document.getElementById("topo"),hb=h?Math.max(0,h.getBoundingClientRect().bottom):0,top=hb+12,ft=f.getBoundingClientRect().top;
+  c.style.maxHeight=(innerHeight-top-12)+"px";c.style.overflow="auto";
+  var y=Math.min(Math.max(0,top-(ft+sr.top)),Math.max(0,g.getBoundingClientRect().height-c.offsetHeight));
+  c.style.transform=y?"translateY("+Math.round(y)+"px)":""}
+ window.addEventListener("scroll",gruda,{passive:true});window.addEventListener("resize",gruda);
+ function ag(){clearTimeout(tm);tm=setTimeout(function(){monta();gruda()},700)}
  window.addEventListener("hashchange",ag);window.addEventListener("resize",ag);
  window.addEventListener("scroll",ativo,{passive:true});
  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".tabs a"))ag()});
