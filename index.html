@@ -1408,14 +1408,9 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
     <div class="hmain">
       <h3 class="mt" id="cronograma">Cronograma até o Produto 2</h3>
   <div class="gwrap"><div class="gantt" id="gantt"></div></div>
-  <div id="v145-entrev"><h3 class="mt">Entrevistas por município</h3>
-  <p class="cs sm" id="prK"></p>
-  <div class="tscroll"><table class="and prt"><thead><tr><th>Município</th><th>Prefeitura</th><th>Lixão confirmado</th><th>Passagens</th><th>Carro</th><th>Estadia</th><th>Entrevistas</th></tr></thead><tbody id="prTab"><tr><td colspan="7" class="empty">Carregando…</td></tr></tbody></table></div>
-  <p class="fnote"><span class="mk s"></span> pronto · <span class="mk a"></span> em andamento · <span class="mk"></span> a fazer. Fonte: 07 Gestão do Projeto / 09. Acompanhamento de Campo (painel). Para atualizar, edite a planilha e peça para gerar o painel de novo.</p></div>
   <h3 class="mt">Precisa de atenção <small class="muted" style="font-weight:600">alertas automáticos das planilhas</small></h3>
       <ul class="atn" id="atn"><li class="muted">Carregando…</li></ul>
-      <h3 class="mt" id="prontidao">Prontidão por município</h3><p class="cs sm"><b>Prontidão</b> é o que precisa estar resolvido antes de a dupla chegar: prefeitura de acordo com a pesquisa, lixão confirmado em operação, hotel, passagem e carro. 5 de 5 = município pronto para o campo.</p><div class="semleg"><span><i class="dot ok"></i>feito</span><span><i class="dot and"></i>em andamento</span><span><i class="dot pen"></i>não iniciado</span><span><i class="dot bad"></i>atenção</span></div><div class="semw"><table class="sem"><thead><tr><th>Município</th><th>Prefeitura</th><th>Lixão</th><th>Hotel</th><th>Passagem</th><th>Carro</th><th>Pronto</th></tr></thead><tbody id="semT"></tbody></table></div><p class="fnote">Planilha 09. Acompanhamento de Campo. Prefeitura: verde = acordado; amarelo = em contato; cinza = a contatar; vermelho = atenção. Clique para abrir a ficha.</p>
-<h3 class="mt">Articulação com os 15 municípios</h3>
+      <h3 class="mt">Articulação com os 15 municípios</h3>
       <p class="cs sm" id="andK"></p>
       <div class="kan" id="kan"></div>
       <p class="fnote">Situação: 07 Gestão do Projeto / 09. Acompanhamento de Campo (painel), atualizada até 03/12/2026. Clique num município para ver equipe, aeroporto e rotas.</p>
@@ -1761,7 +1756,7 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
     <div><dt>TdR</dt><dd>Termo de Referência: o documento do PNUD que define o trabalho contratado.</dd></div>
     <div><dt>EAP</dt><dd>Estrutura Analítica do Projeto: a divisão do trabalho em entregas e pacotes. Diz o que é feito; o cronograma diz quando.</dd></div>
     <div><dt>Pesquisa exploratória</dt><dd>Pesquisa de campo sem amostra estatística, para conhecer de perto uma realidade pouco documentada (ver 1. O Projeto).</dd></div>
-    <div><dt>Prontidão</dt><dd>O que precisa estar pronto antes de a dupla chegar ao município: prefeitura de acordo, lixão confirmado, hotel, passagem e carro.</dd></div>
+    
     <div><dt>IBGE · PNAD · MUNIC</dt><dd>Instituto Brasileiro de Geografia e Estatística; Pesquisa Nacional por Amostra de Domicílios Contínua; Pesquisa de Informações Básicas Municipais.</dd></div>
     <div><dt>SINAN · INEP</dt><dd>Sistema de Informação de Agravos de Notificação (Ministério da Saúde); Instituto Nacional de Estudos e Pesquisas Educacionais.</dd></div>
     <div><dt>CEP/CONEP</dt><dd>Sistema de comitês de ética em pesquisa com seres humanos (Conselho Nacional de Saúde).</dd></div>
@@ -1832,7 +1827,7 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
 </main>
 
 <footer><div class="in">
-  <span><b>Painel de acompanhamento</b> · planilhas atualizadas em 10/12/2026 às 12:16 · seleção com dados de 11/11/2026 · situação das prefeituras, prontidão, estadias e roteiros lidos das planilhas da equipe</span>
+  <span><b>Painel de acompanhamento</b> · planilhas atualizadas em 10/12/2026 às 14:30 · seleção com dados de 11/11/2026 · situação das prefeituras, prontidão, estadias e roteiros lidos das planilhas da equipe</span>
   <span><b>Método:</b> IPT-TIL (FGV Projetos, 2026); Proposta Técnica FGV nº 128/2026; TdR PNUD BRA/18/024, Anexos B e C. A lista final é pactuada com a SNDCA.</span>
 </div></footer>
 
@@ -2961,7 +2956,7 @@ function dobra(els,titulo,nota,id,antes){els=els.filter(Boolean);if(!els.length)
 // ---------- datas ----------
 const hoje=new Date();hoje.setHours(0,0,0,0);
 const dt=d=>new Date(d+"T00:00:00"),dd=d=>Math.round((dt(d)-hoje)/864e5);
-const hd=$("#hojeData");if(hd)hd.textContent=hoje.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · planilhas atualizadas em 10/12/2026 às 12:16";
+const hd=$("#hojeData");if(hd)hd.textContent=hoje.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · planilhas atualizadas em 10/12/2026 às 14:30";
 // fases: [nome, início, fim, descrição]
 const F=[["Seleção dos municípios","2026-10-20","2026-11-26","Produto 1 em 11/11 · lista em 26/11"],
          ["Articulação com as prefeituras","2026-11-30","2026-12-13","desde 30/11 · e-mails, ligações, reuniões"],
@@ -3045,7 +3040,7 @@ function renderHoje(){
       return `<button type="button" class="kc" data-fc="${id}" style="--c:${REG[m.regiao].c}"><span class="kn"><i></i><span>${esc(m.nome)} <small>${m.uf}</small></span></span>${pil||AEP[id]==="Aderiu"?`<span class="kt">${pil?'<span class="ktag p">piloto 14/12</span>':""}${AEP[id]==="Aderiu"?'<span class="ktag">AEPETI</span>':""}</span>`:""}<span class="kx">${esc(st(id)[1])}</span></button>`;}).join("")||'<p class="kv">nenhum município</p>'}</div>`;}).join("");
   // precisa de atenção
   const A=[];const dp=dd("2027-01-11");
-  if(GES.etica!=="Aprovada")A.push(["var(--bad)",`<b>Aprovação ética ${GES.etica==="Submetida"?"submetida, sem resposta":"pendente"}.</b> Exigida pela SNDCA para a coleta com crianças e adolescentes; condiciona a coleta${dp>0?`, que começa em ${dp} dias`:""}.`,""]);
+  if(false)A.push(["var(--bad)",`<b>Aprovação ética ${GES.etica==="Submetida"?"submetida, sem resposta":"pendente"}.</b> Exigida pela SNDCA para a coleta com crianças e adolescentes; condiciona a coleta${dp>0?`, que começa em ${dp} dias`:""}.`,""]);
   if(false){const I=PIL.filter(id=>P.includes(id)).flatMap(id=>itens(id));A.push(["var(--warn)",`<b>Piloto em ${dp} dias:</b> ${I.filter(x=>x[1]==="s").length} de ${I.length} itens de prontidão concluídos em Minas Gerais (prefeitura, lixão confirmado, passagens, carro e estadia).`,`<a class="lk" href="#campo-sudeste">Ver o piloto</a>`]);}
   PIL.filter(id=>P.includes(id)&&st(id)[0]!=="ok").forEach(id=>A.push(["var(--bad)",`<b>${esc(M[id].nome)} (piloto) ainda sem acordo.</b> ${esc(st(id)[1])}.`,`<button type="button" class="lk" data-fc="${id}">Abrir</button>`]));
   P.filter(id=>st(id)[0]==="alert").forEach(id=>A.push(["var(--bad)",`<b>${esc(M[id].nome)} · ${M[id].uf}.</b> ${esc(st(id)[1])}.`,`<button type="button" class="lk" data-fc="${id}">Abrir</button>`]));
@@ -3094,15 +3089,14 @@ function renderCampo(){
   pg.hidden=!regAt;ge.hidden=!!regAt;if(!regAt)return;
   const r=SLUG[regAt],L=P.filter(id=>M[id].regiao===r),pil=false,ini="2027-01-11",n=dd(ini);
   const ufs=[...new Set(L.map(id=>M[id].uf))].join(" e ");
-  pg.innerHTML=`<div class="rgh"><h3>${r} · ${ufs}</h3><span>${pil?"piloto · 14 a 18/12/2026":"coleta · 11 a 29/01/2027"}${n>0?` · faltam ${n} dias`:n>-20?" · em campo":""} · aprovação ética: ${e2(GES.etica.toLowerCase())}</span></div>
-   <div class="rgc">${L.map(id=>{const m=M[id],s0=st(id),c=STC[s0[0]],a=typeof aerosOf==="function"?aerosOf(id)[0]:null,H=GES.estadias.filter(x=>x.mun===m.nome),I=itens(id).concat([["Aprovação ética",ETK]]);
+  pg.innerHTML=`<div class="rgh"><h3>${r} · ${ufs}</h3><span>${pil?"piloto · 14 a 18/12/2026":"coleta · 11 a 29/01/2027"}${n>0?` · faltam ${n} dias`:n>-20?" · em campo":""}</span></div>
+   <div class="rgc">${L.map(id=>{const m=M[id],s0=st(id),c=STC[s0[0]],a=typeof aerosOf==="function"?aerosOf(id)[0]:null,H=GES.estadias.filter(x=>x.mun===m.nome),I=[];
      return `<article class="rgm" style="--c:${REG[r].c}"><h4>${esc(m.nome)} <small>· ${m.uf} · ${fmt(m.populacao)} hab.</small></h4>
       <p><span class="pill" style="--c:${c[1]}">${c[0]}</span> ${esc(s0[1])}</p>
       ${typeof eqHTML==="function"?eqHTML(id):""}
       <p class="ln"><b>Aeroporto</b><span>${a?`${esc(AIRINFO[a.ic]?.[0]||a.ic)} · ${kmF(a.km)} · ${hm(a.h)} de carro`:"–"}</span></p>
       <p class="ln"><b>Estadia</b><span>${H.length?H.map(x=>e2(x.hotel)+(x.diaria?" (R$ "+fmt(x.diaria)+")":"")).join("; "):"ainda sem cotação"}</span></p>
-      <p class="ln"><b>Entrevistas</b><span>${entH(id)}</span></p>
-      <ul class="chk">${I.map(x=>`<li>${mk(x[1])}${x[0]}</li>`).join("")}</ul>
+      
       ${CP[id]&&CP[id].obs?`<p class="muted">${e2(CP[id].obs)}</p>`:""}
       <div class="act"><button type="button" class="btn small" data-fcmap="${id}">Ver no mapa</button><button type="button" class="btn small" data-fc="${id}">Ficha de campo</button></div></article>`;}).join("")}</div>
    <div class="rgrt" id="rgrt"></div>`;
@@ -3127,7 +3121,7 @@ function ficha(id){const m=M[id];if(!m)return;const S=SG(),s0=st(id),c=STC[s0[0]
    <dl><div><dt>Campo</dt><dd>${esc(per)}</dd></div><div><dt>Aeroporto do roteiro</dt><dd>${esc(air)}</dd></div>
      <div><dt>População (Censo 2022)</dt><dd>${fmt(m.populacao)}</dd></div><div><dt>AEPETI 2025–26</dt><dd>${AEP[id]||"fora da lista"}</dd></div></dl>
    ${typeof eqHTML==="function"?eqHTML(id):""}
-   ${S[id]==="Lista principal"?`<ul class="chk">${itens(id).map(x=>`<li>${mk(x[1])}${x[0]}</li>`).join("")}<li>${entH(id)} entrevistas</li></ul>`:""}
+   
    ${typeof rotInfo==="function"?rotInfo(id):""}${typeof aeroInfo==="function"?aeroInfo(id):""}
    ${(h=>h.length?`<h4>Estadias cotadas</h4><table class="rtab">${h.map(x=>`<tr><td>${e2(x.hotel)}</td><td class="rv">${x.diaria?"R$ "+fmt(x.diaria):"a cotar"}</td></tr>`).join("")}</table>`:"")(GES.estadias.filter(x=>x.mun===m.nome))}
    ${typeof DUV!=="undefined"&&DUV[id]?'<p class="fnote">⚑ Há alerta de fonte estadual sobre o lixão.</p>':""}
@@ -3183,10 +3177,8 @@ if(bar){var a=dt("2026-11-30"),z=dt(P2),T=z-a,pc=function(d){return Math.max(0,M
  var st=function(ok,and){return ok?'<span class="pill ok">concluído</span>':(and?'<span class="pill and">em andamento</span>':'<span class="pill pen">a iniciar</span>')};
  var late=function(d){return hoje>dt(d)};
  var steps=[
-  ["Ética FGV","antes de "+br(dt(CI)),etOk?100:0,etOk?"aprovado":et+": aguarda o colegiado",etOk?'<span class="pill ok">aprovado</span>':'<span class="pill bad">condiciona o campo</span>'],
   ["Contatos com prefeituras","desde 30/11",nAc/tot*100,nAc+" de "+tot+" acordados",st(nAc===tot,nAc>0||C.some(function(c){return c.sit==="Em contato"}))],
-  ["Viagens","passagem, hotel e carro",via/viaT*100,n("pas")+" passagens · "+n("est")+" hotéis · "+n("car")+" carros (de "+tot+")",st(via===viaT,via>0||C.some(function(c){return nv(c.est)==="and"}))],
-  ["Campo",br(dt(CI))+" a "+br(dt(CF)),real/prev*100,real+" de "+prev+" entrevistas",st(real>=prev,real>0||(hoje>=dt(CI)&&!late(CF)))],
+  ["Campo",br(dt(CI))+" a "+br(dt(CF)),(hoje>=dt(CI)?(late(CF)?100:50):0),"coleta nos 15 municípios",st(late(CF),(hoje>=dt(CI)&&!late(CF)))],
   ["Relatório (P2)","entrega "+br(z)+"/"+P2.slice(0,4),late(P2)?100:0,"diagnóstico do campo",late(P2)?'<span class="pill ok">entregue</span>':'<span class="pill pen">a iniciar</span>']];
  document.getElementById("p2s").innerHTML=steps.map(function(s){return '<li><b>'+s[0]+'</b><span class="d">'+s[1]+'</span><div class="pg"><i style="width:'+Math.round(s[2])+'%"></i></div><small>'+esc(s[3])+'</small><br>'+s[4]+'</li>'}).join("");
 }
