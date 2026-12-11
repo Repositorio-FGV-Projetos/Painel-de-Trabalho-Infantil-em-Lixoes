@@ -3989,33 +3989,47 @@ a.gl-ref::after{content:none!important}
 body.toc-ok main,body.toc-ok footer{padding-left:0!important}
 #toc,#tocBtn,body.toc-ok #toc,body.toc-ok #tocBtn{display:none!important}
 section.band h2,section.band h3,section.band summary{scroll-margin-top:130px!important}
-/* identidade visual clara, a mesma do simulador */
-html:root{--bg:#f6f5f2;--band:#efede8;--surface:#fff;--line:#e3e0d9;--line-strong:#cfcabf;--dot:transparent;
- --top:#1f5f8b;--top-ink:#ffffff;--top-muted:#cfe0ec;--tint:#fbfaf7;--card:0 1px 2px rgba(29,43,58,.04);
- --ink:#1d2b3a;--muted:#5b6675;--accent:#1f5f8b;--accent-ink:#fff;
+/* identidade visual (11/12, 2a versão): azul-marinho do ícone + dourado, página cinza-azulada, alto contraste */
+html:root{--bg:#dde5ec;--band:#e8eef3;--surface:#fff;--line:#c3d0da;--line-strong:#9fb2c1;--dot:transparent;
+ --top:#123f5e;--top-ink:#ffffff;--top-muted:#b9cfdf;--tint:#f4f7fa;--card:0 2px 6px rgba(11,47,71,.10);
+ --ink:#0f2233;--muted:#44586a;--accent:#f2c230;--accent-ink:#0b2f47;
  --f-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-display:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color-scheme:light}
-html,body{background-color:#f6f5f2!important;background-image:none!important;color:#1d2b3a}
+html,body{background-color:#dde5ec!important;background-image:none!important;color:#0f2233}
+body{font-size:16px}
 body::before,body::after{background-image:none!important}
 section.alt,.band{background:transparent!important}
-.band{padding-block:26px!important}
-header.top{background:#fff!important;border-bottom:1px solid #e3e0d9!important;box-shadow:0 1px 0 rgba(29,43,58,.03)}
-header.top .brand b{color:#1d2b3a!important;font-size:19px;font-weight:700}
-header.top .brand small{color:#b4531a!important;font-family:inherit!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px}
-header.top .tabs{gap:4px}
-header.top .tabs a{color:#5b6675!important;background:transparent;border-radius:0!important;font-weight:600;font-size:14.5px;min-height:40px;margin:0!important;padding:0 12px;border-bottom:3px solid transparent}
-header.top .tabs a:hover{color:#1f5f8b!important;background:#f3f7fa!important}
-header.top .tabs a.on{color:#1f5f8b!important;background:transparent!important;border-bottom-color:#1f5f8b}
-header.top .tools .field{background:#f6f5f2!important;color:#1d2b3a!important;border:1px solid #e3e0d9!important}
-header.top .tools .field::placeholder{color:#7a8a99}
-header.top .btn,header.top .btn.small{background:#fff!important;color:#1f5f8b!important;border:1px solid #1f5f8b!important}
-header.top .sync{color:#5b6675!important}
-.card,.vh,details,.kpi{border-width:1px!important;border-color:#e3e0d9!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(29,43,58,.04)!important}
-.card{background:#fff!important}
-.vh{background:#fff!important;border-left:4px solid #1f5f8b!important}
+.band{padding-block:28px!important}
+/* topo azul-marinho */
+header.top{background:linear-gradient(120deg,#0b2f47 0%,#15476b 60%,#1d5a85 100%)!important;border-bottom:3px solid #f2c230!important;box-shadow:0 3px 10px rgba(11,47,71,.25)}
+header.top .brand b{color:#fff!important;font-size:20px;font-weight:800}
+header.top .brand small{color:#f2c230!important;font-family:inherit!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px}
+header.top .tabs{gap:2px}
+header.top .tabs a{color:#c9dbe8!important;background:transparent!important;border-radius:0!important;font-weight:600;font-size:15px;min-height:44px;margin:0!important;padding:0 14px;border-bottom:4px solid transparent}
+header.top .tabs a:hover{color:#fff!important;background:rgba(255,255,255,.07)!important}
+header.top .tabs a.on{color:#fff!important;font-weight:800;border-bottom-color:#f2c230}
+header.top .tools .field{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
+header.top .tools .field::placeholder{color:#b9cfdf}
+header.top .btn,header.top .btn.small{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+header.top #btnApp{background:#f2c230!important;color:#0b2f47!important;border-color:#f2c230!important;font-weight:800}
+header.top .sync{color:#b9cfdf!important}
+/* abertura de cada aba: faixa escura com título grande */
+.vh{background:linear-gradient(120deg,#0f3a57 0%,#1a557f 100%)!important;color:#fff!important;border:0!important;border-left:6px solid #f2c230!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(11,47,71,.22)!important;padding:26px 30px!important}
+.vh h2,.vh h1,.vh h3{color:#fff!important}
+.vh p,.vh .cs,.vh li{color:#e3edf5!important}
+.vh a{color:#ffd45a!important}
+.vh .eyebrow{color:#f2c230!important;font-weight:700}
+.vh .pj-sel li{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+.vh abbr,.vh dfn{color:inherit}
+/* cartões brancos destacados do fundo */
+.card,details,.kpi{background:#fff!important;border:1px solid #c3d0da!important;border-radius:14px!important;box-shadow:0 2px 6px rgba(11,47,71,.10)!important}
+.card>h2,.card>h3,.card .ct,section.band h2:not(.vh h2){color:#0b2f47}
+.card>h2,.card>h3,.card .ct{border-left:4px solid #f2c230;padding-left:10px}
 h1,h2,h3,h4{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif!important;letter-spacing:-.01em}
-a{color:#1f5f8b}
-footer{background:#fff!important;color:#5b6675!important;border-top:1px solid #e3e0d9}
-footer b{color:#1d2b3a}
+a{color:#15629a}
+footer{background:#0b2f47!important;color:#c9dbe8!important;border-top:3px solid #f2c230}
+footer b{color:#fff}
+footer a{color:#ffd45a}
+.v153nav a{background:#fff!important;border:1px solid #c3d0da!important}
 /* Orçamento: simulador ocupa a coluna toda, sem moldura extra */
 #orcamento{padding-block:0!important}
 #orcamento>.in{padding-left:0!important;padding-right:0!important}
