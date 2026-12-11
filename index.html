@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f5f8b"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lixões">
 <title>Trabalho infantil em lixões</title>
 <meta name="description" content="Painel de acompanhamento da pesquisa SNDCA/PNUD/FGV: projeto, metodologia, mapa, equipe de campo, orçamento e status.">
 
@@ -1290,7 +1291,7 @@ button.lk,a.lk{background:none;border:0;padding:0;color:var(--link);cursor:point
   <div class="tools">
     <input type="search" id="busca" class="field" list="buscaL" placeholder="Buscar município" aria-label="Buscar município" autocomplete="off"><datalist id="buscaL"></datalist>
     <span class="sync" id="sync">Conectando…</span>
-    <button class="btn small" id="btnExport" type="button">Baixar planilha</button><button class="btn small" id="btnPrint" type="button" title="Imprime ou salva em PDF só a aba aberta">Imprimir / PDF</button>
+    <button class="btn small" id="btnApp" type="button" title="Instala o painel como aplicativo no celular ou no computador">📲 Instalar app</button><button class="btn small" id="btnExport" type="button">Baixar planilha</button><button class="btn small" id="btnPrint" type="button" title="Imprime ou salva em PDF só a aba aberta">Imprimir / PDF</button>
   </div>
 </div></header>
 <div id="stale" hidden role="status"><div class="in"></div></div>
@@ -4037,3 +4038,19 @@ body #toc a.on{background:#fff!important;box-shadow:inset 0 -2px 0 #1f5f8b!impor
  .in{padding-left:16px!important;padding-right:16px!important}}
 @media print{#toc{display:none!important}body.toc-ok main{padding-top:0}}
 </style>
+<!--PWA-v1-->
+<style>#appDica{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;background:#1d2b3a;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}#appDica button{float:right;background:#fff;color:#1d2b3a;border:0;border-radius:8px;padding:4px 10px;font-weight:700;margin-left:10px}</style>
+<script>(function(){
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+ var b=document.getElementById("btnApp"),ev=null;if(!b)return;
+ var instalado=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(instalado){b.hidden=true;return}
+ addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e});
+ addEventListener("appinstalled",function(){b.hidden=true});
+ function dica(t){var d=document.getElementById("appDica");if(d)d.remove();d=document.createElement("div");d.id="appDica";d.innerHTML='<button type="button">OK</button>'+t;d.querySelector("button").onclick=function(){d.remove()};document.body.appendChild(d)}
+ b.onclick=function(){
+  if(ev){ev.prompt();ev.userChoice.then(function(){ev=null});return}
+  var ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua))dica('No iPhone: abra no <b>Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta) e depois em <b>Adicionar à Tela de Início</b>.');
+  else dica('No Android (Chrome): toque nos <b>3 pontinhos</b> e em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>. No computador, use o ícone de instalar na barra de endereço.');
+ };
+})();</script>
