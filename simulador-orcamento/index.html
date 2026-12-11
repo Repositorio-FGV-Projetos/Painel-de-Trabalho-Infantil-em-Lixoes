@@ -190,6 +190,12 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
         <div style="overflow:auto"><table class="lg" id="legs"></table></div>
       </div>
 
+      <div class="sec card" id="sec-onibus">
+        <h2>Passagens de ônibus, trecho a trecho</h2>
+        <p class="note" style="margin-top:-6px">Só ida, 1 adulto. Preço médio publicado pela Buson para cada rota, consulta em 11/12/2026; o valor do dia muda com a data e a antecedência, por isso cada trecho tem link para conferir. Os trechos mais claros são de regiões que estão de carro na seleção atual.</p>
+        <div style="overflow:auto"><table class="lg" id="busl"></table></div>
+      </div>
+
       <div class="sec card note">
         <h2 style="color:var(--ink)">Como o cálculo é feito</h2>
         <div class="prem"><div><i>🏠</i><b>Ponto de partida</b>Todas as equipes saem de São Paulo. Cada pessoa tem as suas passagens; o carro é um por equipe.</div><div><i>🧳</i><b>Ficam no estado</b>uma ida em 11/01 e uma volta em 29/01, com hotel e alimentação também nos fins de semana. Quando a equipe termina em outra cidade, entra a taxa de devolução do carro.</div><div><i>🔁</i><b>Voltam toda semana</b>três idas e voltas (segunda a sexta), sem hotel nem alimentação nos fins de semana.</div><div><i>🧮</i><b>Como soma</b>Total da região = passagens × pessoas + hotel × noites × pessoas + alimentação × dias × pessoas + carro × dias + devolução do carro.</div><div><i>🏨</i><b>Hotel</b>R$ 400 por noite é um valor conservador. As 3 diárias já cotadas (planilha 06) vão de R$ 205 a R$ 309; use o botão ao lado do hotel para simular com a média (R$ 240).</div><div><i>🚗</i><b>Carro e o que não entra</b>Carro e taxa de devolução são estimativas. Não inclui seguro viagem, EPI nem diárias de pessoal.</div></div>
@@ -366,7 +372,40 @@ function renderMatrix(){
   document.getElementById("mx").innerHTML=h;
 }
 
-function renderLegs(){
+
+/*ONIBUS-LINKS-v1*/
+const BL=[ /* região, trecho, origem, destino (slug cidade-uf), preço médio R$, tempo, obs */
+ ["N","Imperatriz → Augustinópolis","imperatriz-ma","augustinopolis-to","25","1h15",""],
+ ["N","Imperatriz → Palmas","imperatriz-ma","palmas-to","194–350","12h20","troca o voo Imperatriz→Palmas"],
+ ["N","Palmas → Dianópolis","palmas-to","dianopolis-to","100–120","6h",""],
+ ["N","Dianópolis → Palmas","dianopolis-to","palmas-to","100–120","6h",""],
+ ["N","Augustinópolis → São Miguel do Tocantins","augustinopolis-to","sao-miguel-do-tocantins-to","–","–","sem linha encontrada: táxi"],
+ ["NE","Petrolina → Patos do Piauí (rumo a São João do Piauí)","petrolina-pe","patos-do-piaui-pi","109–181","3h50","sem linha direta até São João do Piauí"],
+ ["NE","São João do Piauí → Oeiras","sao-joao-do-piaui-pi","oeiras-pi","55–69","2h40–3h30",""],
+ ["NE","Oeiras → Elesbão Veloso","oeiras-pi","elesbao-veloso-pi","55–85","3h",""],
+ ["NE","Elesbão Veloso → Teresina","elesbao-veloso-pi","teresina-pi","70–120","2h30",""],
+ ["NE","Teresina → Oeiras","teresina-pi","oeiras-pi","125–175","5h30","quem volta toda semana"],
+ ["CO","Goiânia → Porangatu","goiania-go","porangatu-go","170–216","8h50",""],
+ ["CO","Porangatu → Campinorte","porangatu-go","campinorte-go","73","2h15",""],
+ ["CO","Campinorte → Goiânia","campinorte-go","goiania-go","155–200","6h55",""],
+ ["CO","Goiânia → Britânia","goiania-go","britania-go","145","6h25",""],
+ ["CO","Britânia → Goiânia","britania-go","goiania-go","139","7h35",""],
+ ["SE","Uberlândia → Coromandel","uberlandia-mg","coromandel-mg","63","3h15",""],
+ ["SE","Coromandel → Paineiras","coromandel-mg","paineiras-mg","–","–","sem linha encontrada"],
+ ["SE","Paineiras → Belo Horizonte","paineiras-mg","belo-horizonte-mg","141–160","5h–6h15",""],
+ ["SE","Belo Horizonte → Paineiras","belo-horizonte-mg","paineiras-mg","148–160","5h40","quem volta toda semana"],
+ ["SE","Belo Horizonte → Ferros","belo-horizonte-mg","ferros-mg","94","4h15",""],
+ ["SE","Ferros → Belo Horizonte","ferros-mg","belo-horizonte-mg","80–87","4h15",""],
+ ["S","Passo Fundo → Cruz Alta (rumo a Fortaleza dos Valos)","passo-fundo-rs","cruz-alta-rs","86–112","3h05","sem linha até Fortaleza dos Valos"],
+ ["S","Cascavel → Formosa do Oeste","cascavel-pr","formosa-do-oeste-pr","?","–","rota na Buser, sem preço visível"],
+ ["S","Maringá → Guaraci","maringa-pr","guaraci-pr","62","2h55","1 saída por dia (15h30)"]
+];
+function renderBus(){const el=document.getElementById("busl");if(!el)return;
+ el.innerHTML=`<thead><tr><th>Trecho</th><th>Preço médio (R$/pessoa)</th><th>Tempo</th><th>Região</th><th>Conferir</th></tr></thead><tbody>`+
+ BL.map(([k,n,o,d,p,h,obs])=>{const r=REG.find(x=>x.k===k), on=(S.R[k]||{}).t==="onibus";
+  return `<tr class="${on?"":"off"}"><td>${n}${obs?`<div class="uses">${obs}</div>`:""}</td><td>${p}</td><td>${h}</td><td class="uses">${r?r.nome:k}</td>`+
+  `<td style="white-space:nowrap"><a href="https://www.buson.com.br/passagem-de-onibus/${o}/${d}" target="_blank" rel="noopener">Buson ↗</a> · <a href="https://www.buser.com.br/onibus/${o}/${d}" target="_blank" rel="noopener">Buser ↗</a></td></tr>`}).join("")+"</tbody>";}
+function renderLegs(){renderBus();
   const used={}; REG.forEach(r=>{const st=S.R[r.k];const ls=st.m==="par"?r.par.teams:[r[st.m].legs];ls.forEach(l=>Object.keys(l).forEach(id=>(used[id]=used[id]||new Set()).add(r.nome)))});
   const all={}; REG.forEach(r=>["fica","volta","par"].forEach(m=>{if(!r[m])return;(m==="par"?r.par.teams:[r[m].legs]).forEach(l=>Object.keys(l).forEach(id=>(all[id]=all[id]||new Set()).add(r.nome)))}));
   const fd=dt=>dt.slice(8)+"/"+dt.slice(5,7);
@@ -421,7 +460,7 @@ function renderEx(){
      passo("🚗","4. Deslocar em campo",(o.tr==="onibus"?`ônibus + ${D.c} dias de táxi local`:`${D.c} dias de carro${o.drop?" + devolução":""}`),(o.carro+o.drop+o.onib+o.local),o.tr==="onibus"?"onib":"carro"),
      passo("🛟","5. Reservar",`${S.res}% para imprevistos`,o.total-o.base,"res")].join("")+`</div>`+wk+`<div style="height:14px"></div>`;
   document.getElementById("exVis").innerHTML=flowH+
-    `<div class="kpis" style="margin:0 0 12px">${tile("Total da viagem",BRL(o.total),`${S.res}% de reserva incluída`)}${tile("Por pessoa",BRL(o.total/o.people),`${o.people} pessoas`)}${tile("Por dia de campo",BRL(o.total/dias),`${dias} dias`)}${tile("Equipe",`${o.people} pessoas`,`${eq} carro${eq>1?"s":""} · ${D.n} noites`)}</div>`+
+    `<div class="kpis" style="margin:0 0 12px">${tile("Total da viagem",BRL(o.total),`${S.res}% de reserva incluída`)}${tile("Por pessoa",BRL(o.total/o.people),`${o.people} pessoas`)}${tile("Por dia de campo",BRL(o.total/dias),`${dias} dias`)}${tile("Equipe",`${o.people} pessoas`,`${o.tr==="onibus"?"ônibus":eq+" carro"+(eq>1?"s":"")} · ${D.n} noites`)}</div>`+
     `<div style="display:flex;height:30px;border-radius:8px;overflow:hidden;background:#eee">${cats.map(c=>{const pc=c[2]/o.total*100;return `<i title="${c[0]}: ${BRL(c[2])}" style="display:flex;align-items:center;justify-content:center;width:${pc}%;background:${c[1]};color:#fff;font:600 12px system-ui,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden">${pc>=8?Math.round(pc)+"%":""}</i>`}).join("")}</div>`+
     `<div class="legend" style="margin:8px 0 14px;flex-wrap:wrap">${cats.map(c=>`<span><i class="dot" style="background:${c[1]}"></i>${c[0]} <b>${BRL(c[2])}</b> <span style="color:var(--mute)">(${Math.round(c[2]/o.total*100)}%)</span></span>`).join("")}</div>`;
   const fmt=st.m==="fica"?"fica as 3 semanas direto no estado (11 a 29/01)":st.m==="volta"?"volta para São Paulo toda semana":"trabalha em 3 equipes na mesma semana";
