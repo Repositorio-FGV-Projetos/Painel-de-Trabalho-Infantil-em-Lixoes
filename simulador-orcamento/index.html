@@ -140,6 +140,8 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
         <input type="range" id="alimR" min="50" max="250" step="5">
         <div class="row"><label for="carro">Carro por dia, com combustível</label><span class="num"><small>R$</small><input id="carro" type="number" min="0" step="10"></span></div>
         <input type="range" id="carroR" min="0" max="600" step="10">
+        <div class="row"><label for="local">Táxi local por dia (opção ônibus)</label><span class="num"><small>R$</small><input id="local" type="number" min="0" step="10"></span></div>
+        <input type="range" id="localR" min="0" max="400" step="10">
         <div class="lbl">Reserva</div>
         <div class="row" style="display:none"><label>Tarifa</label><span class="seg" id="tarifa"><button data-v="f">Flexível</button><button data-v="b">Básica</button></span></div>
         <div class="row"><label for="res">Reserva para imprevistos</label><span class="num"><input id="res" type="number" min="0" max="50" step="1" style="width:56px"><small>%</small></span></div>
@@ -246,8 +248,23 @@ const REG=[
   fica:{legs:{sp_pfb:1,pfb_cac:1,mgf_sp:1},drop:400,txt:"SP→Passo Fundo, Passo Fundo→Cascavel, Maringá→SP"},
   volta:{legs:{sp_pfb:1,pfb_sp:1,sp_cac:1,cac_sp:1,sp_mgf:1,mgf_sp:1},drop:0,txt:"1 ida e volta a cada cidade"}}
 ];
+
+/*ONIBUS-v1*/ /* Ônibus rodoviário: preço médio por pessoa, só ida, Buson (buson.com.br), consulta 11/12/2026. Conferir na compra. */
+const BUS_FONTE="Buson (médias por rota), consulta em 11/12/2026";
+const BUS={
+ N:{fica:{v:445,rm:["imp_pmw"],txt:"Imperatriz→Augustinópolis R$ 25 (1h15) · Imperatriz→Palmas R$ 200 (12h20, troca o voo) · Palmas⇄Dianópolis R$ 110 cada (6h)",gap:"Augustinópolis→São Miguel do Tocantins e São Miguel→Imperatriz (18 km): sem linha, táxi"},
+    volta:{v:270,txt:"Imperatriz⇄Augustinópolis R$ 25 cada · Palmas⇄Dianópolis R$ 110 cada",gap:"Imperatriz⇄São Miguel do Tocantins (18 km): sem linha, táxi"}},
+ NE:{fica:{v:365,drop0:1,txt:"Petrolina→São João do Piauí ~R$ 145 via Patos do Piauí · S. João→Oeiras R$ 62 (2h40–3h30) · Oeiras→Elesbão Veloso R$ 70 (3h) · Elesbão→Teresina R$ 88 (2h30)",gap:"Petrolina→São João do Piauí: sem linha direta (baldeação em Patos do Piauí, tempo incerto)"},
+     volta:{v:743,txt:"Petrolina⇄S. João do Piauí ~R$ 145 cada · Teresina⇄Oeiras R$ 157/120 (5h30) · Teresina⇄Elesbão R$ 88 cada",gap:"Petrolina⇄São João do Piauí: sem linha direta"}},
+ CO:{fica:{v:728,txt:"Goiânia→Porangatu R$ 193 (8h50) · Porangatu→Campinorte R$ 73 (2h15) · Campinorte→Goiânia R$ 178 (6h55) · Goiânia⇄Britânia R$ 145/139 (6h25–7h35)",gap:"Britânia não tem linha para Porangatu/Campinorte: passa por Goiânia"},
+     volta:{v:1033,txt:"Goiânia⇄Porangatu R$ 193/200 · Goiânia⇄Campinorte R$ 178 cada · Goiânia⇄Britânia R$ 145/139",gap:""}},
+ SE:{fica:{v:390,drop0:1,txt:"Uberlândia→Coromandel R$ 63 (3h15) · Paineiras→BH R$ 150 (5h–6h) · BH⇄Ferros R$ 94/83 (4h15)",gap:"Coromandel→Paineiras: sem linha encontrada (de carro 5h40); traslado não incluído"},
+     volta:{v:600,txt:"Uberlândia⇄Coromandel R$ 63 cada · BH⇄Paineiras R$ 150/147 · BH⇄Ferros R$ 94/83",gap:"Confins⇄rodoviária de BH não incluído"}},
+ S:null /* Sul: Passo Fundo→Fortaleza dos Valos, Cascavel→Formosa do Oeste e Formosa→Guaraci sem linha/preço: fica carro */
+};
+const TR={carro:"Carro",onibus:"Ônibus + táxi"};
 const MODE={fica:"Ficam 3 semanas",volta:"Voltam toda semana"};
-const DEF={hotel:400,alim:120,carro:300,tarifa:"b",res:10,
+const DEF={hotel:400,alim:120,carro:300,local:100,tarifa:"b",res:10,
   D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15}},
   R:Object.fromEntries(REG.map(r=>[r.k,{p:2,m:"fica"}]))};
 let S=JSON.parse(JSON.stringify(DEF)); let LP=JSON.parse(JSON.stringify(L0));
@@ -259,7 +276,7 @@ document.getElementById("copy").onclick=async()=>{const u=shareURL(),m=document.
   try{await navigator.clipboard.writeText(u);m.textContent="Link copiado. Quem abrir vê exatamente esta simulação."}catch(e){m.textContent=u}};
 document.getElementById("print").onclick=()=>window.print();
 
-const CAT=[["pas","Passagens","var(--c1)"],["hotel","Hotel","var(--c2)"],["alim","Alimentação","var(--c3)"],["carro","Carro","var(--c4)"],["drop","Devolução do carro","var(--c5)"]];
+const CAT=[["pas","Passagens","var(--c1)"],["hotel","Hotel","var(--c2)"],["alim","Alimentação","var(--c3)"],["carro","Carro","var(--c4)"],["drop","Devolução do carro","var(--c5)"],["onib","Ônibus rodoviário","#2f7d4f"],["local","Táxi local","#8a6fb0"]];
 const fare=(legs,t)=>Object.entries(legs).reduce((s,[id,q])=>s+q*LP[id][t],0);
 
 function calc(r,p,m,st=S){
@@ -267,9 +284,12 @@ function calc(r,p,m,st=S){
   let teams, pasPer;
   if(m==="par"){teams=r.par.teams.length; pasPer=r.par.teams.reduce((s,l)=>s+fare(l,t),0)}
   else{teams=1; pasPer=fare(r[m].legs,t)}
+  const tr=((st.R||{})[r.k]||{}).t||"carro", bu=tr==="onibus"&&BUS[r.k]&&BUS[r.k][m];
+  if(bu&&bu.rm)bu.rm.forEach(id=>{pasPer-=(r[m].legs[id]||0)*LP[id][t]});
   const people=p*teams;
   const o={pas:p*pasPer, hotel:people*D.n*st.hotel, alim:people*D.a*st.alim, carro:teams*D.c*st.carro, drop:(r[m]||{}).drop||0, people, teams};
-  o.base=o.pas+o.hotel+o.alim+o.carro+o.drop; o.total=o.base*(1+st.res/100); return o;
+  o.onib=0;o.local=0;o.tr=bu?"onibus":"carro";if(bu){o.carro=0;o.drop=0;o.onib=people*bu.v;o.local=teams*D.c*st.local;}
+  o.base=o.pas+o.hotel+o.alim+o.carro+o.drop+o.onib+o.local; o.total=o.base*(1+st.res/100); return o;
 }
 const regTotal=(st,ov)=>REG.reduce((s,r)=>{const x=ov?ov(r):st.R[r.k]; return s+calc(r,x.p,x.m,st).total},0);
 
@@ -277,7 +297,7 @@ const regTotal=(st,ov)=>REG.reduce((s,r)=>{const x=ov?ov(r):st.R[r.k]; return s+
 const PRE=[[2,"fica","Duplas","ficam 3 semanas"],[2,"volta","Duplas","voltam toda semana"],[3,"fica","Trios","ficam 3 semanas"],[3,"volta","Trios","voltam toda semana"]];
 function bindNum(id){const a=document.getElementById(id),b=document.getElementById(id+"R");
   const set=v=>{S[id]=Math.max(0,+v||0);upd()}; a.oninput=e=>set(e.target.value); if(b)b.oninput=e=>set(e.target.value)}
-["hotel","alim","carro","res"].forEach(bindNum);
+["hotel","alim","carro","local","res"].forEach(bindNum);
 document.querySelectorAll("#tarifa button").forEach(b=>b.onclick=()=>{S.tarifa=b.dataset.v;upd()});
 document.getElementById("reset").onclick=()=>{S=JSON.parse(JSON.stringify(DEF));LP=JSON.parse(JSON.stringify(L0));upd()};
 document.getElementById("presets").innerHTML=PRE.map(([p,m,a,b],i)=>`<button class="pre" data-i="${i}"><b>${a}</b><span>${b}</span><br><span class="pv"></span></button>`).join("");
@@ -294,20 +314,23 @@ function renderRegs(){
     const st=S.R[r.k], o=calc(r,st.p,st.m), modes=r.par?["fica","volta","par"]:["fica","volta"];
     const pl=st.p===2?"duplas":"trios", D=S.D[st.m];
     const who=st.m==="par"?`${o.teams} ${pl} (${o.people} pessoas)`:`${st.p} pessoas`;
-    const txt=(r[st.m]||{}).txt;
+    const txt=(r[st.m]||{}).txt, bu0=BUS[r.k]&&BUS[r.k][st.m];
     const items=[
       ["pas",`Passagens · ${who}`,txt],
       ["hotel",`Hotel · ${D.n} noites × ${o.people} pessoas`,`${BRL(S.hotel)} por noite`],
       ["alim",`Alimentação · ${D.a} dias × ${o.people} pessoas`,`${BRL(S.alim)} por dia`],
       ["carro",`Carro · ${D.c} dias${o.teams>1?" × "+o.teams+" carros":""}`,`${BRL(S.carro)} por dia`],
-      ["drop","Devolução do carro em outra cidade",""]].filter(x=>o[x[0]]>0);
+      ["drop","Devolução do carro em outra cidade",""],
+      ["onib",`Ônibus rodoviário · ${o.people} pessoas`,bu0?bu0.txt:""],
+      ["local",`Táxi local · ${D.c} dias${o.teams>1?" × "+o.teams+" equipes":""}`,`${BRL(S.local)} por dia (estimativa)`]].filter(x=>o[x[0]]>0);
     const bar=CAT.map(c=>`<i style="width:${o.base?o[c[0]]/o.base*100:0}%;background:${c[2]}" title="${c[1]}: ${BRL(o[c[0]])}"></i>`).join("");
     return `<div class="card reg"><h3>${r.nome} <span style="color:var(--mute);font-weight:500">(${r.uf})</span></h3><div class="city">${r.city}</div>
       <div class="ctrls"><span class="seg" data-r="${r.k}" data-f="p"><button data-v="2" class="${st.p==2?"on":""}">Dupla</button><button data-v="3" class="${st.p==3?"on":""}">Trio</button></span>
+      <span class="seg" data-r="${r.k}" data-f="t">${BUS[r.k]?Object.keys(TR).map(t=>`<button data-v="${t}" class="${(st.t||"carro")==t?"on":""}">${TR[t]}</button>`).join(""):`<span class="q" title="Sem linha de ônibus nos trechos entre os municípios">Só carro</span>`}</span>
       <span class="seg" data-r="${r.k}" data-f="m">${modes.map(m=>`<button data-v="${m}" class="${st.m==m?"on":""}">${m==="fica"?"Ficam":m==="volta"?"Voltam":"3 em paralelo"}</button>`).join("")}</span></div>
       <div class="rt">${BRL(o.total)}</div><div class="bar">${bar}</div>
       <table class="items">${items.map(([k,a,b])=>`<tr><td><i class="dot" style="background:${CAT.find(c=>c[0]==k)[2]}"></i>${a}${b?`<div class="q">${b}</div>`:""}</td><td>${BRL(o[k])}</td></tr>`).join("")}
-      ${S.res?`<tr><td>Reserva de ${S.res}%</td><td>${BRL(o.total-o.base)}</td></tr>`:""}</table></div>`}).join("");
+      ${o.tr==="onibus"&&bu0&&bu0.gap?`<tr><td colspan="2" style="white-space:normal;text-align:left"><div class="q" style="color:var(--acc)">⚠ ${bu0.gap}</div></td></tr>`:""}${o.tr==="onibus"?`<tr><td colspan="2" style="white-space:normal;text-align:left"><div class="q">Fonte: ${BUS_FONTE}. Ônibus leva 30% a 70% mais tempo que o carro.</div></td></tr>`:""}${S.res?`<tr><td>Reserva de ${S.res}%</td><td>${BRL(o.total-o.base)}</td></tr>`:""}</table></div>`}).join("");
   document.querySelectorAll("#regs .seg button").forEach(b=>b.onclick=()=>{const s=b.parentElement,k=s.dataset.r,f=s.dataset.f;S.R[k][f]=f==="p"?+b.dataset.v:b.dataset.v;upd()});
 }
 
@@ -326,8 +349,8 @@ function renderSummary(){
     `<div class="r totr"><div><b>Total</b><div class="q" style="color:var(--mute);font-size:12px">5 regiões${S.res?` · com ${S.res}% de reserva`:""}</div></div><div></div><div class="v">${BRL(tot)}</div></div>`;
   fitLabels();
   const sum=k=>res.reduce((s,x)=>s+x.o[k],0), ppl=sum("people");
-  document.getElementById("kpis").innerHTML=[["Passagens",sum("pas")],["Hotel e alimentação",sum("hotel")+sum("alim")],["Carro e devolução",sum("carro")+sum("drop")],["Por pessoa (média)",tot/ppl]]
-    .map(([a,v])=>`<div class="kpi"><div>${a}</div><b>${BRL(v)}</b></div>`).join("")+`<div class="kpi" style="grid-column:1/-1"><div>Pessoas em campo</div><b>${ppl}</b> <span class="note">· ${sum("teams")} carros</span></div>`;
+  document.getElementById("kpis").innerHTML=[["Passagens",sum("pas")],["Hotel e alimentação",sum("hotel")+sum("alim")],["Transporte terrestre",sum("carro")+sum("drop")+sum("onib")+sum("local")],["Por pessoa (média)",tot/ppl]]
+    .map(([a,v])=>`<div class="kpi"><div>${a}</div><b>${BRL(v)}</b></div>`).join("")+`<div class="kpi" style="grid-column:1/-1"><div>Pessoas em campo</div><b>${ppl}</b> <span class="note">· ${sum("teams")} equipes</span></div>`;
   document.querySelectorAll(".pre").forEach((b,i)=>{const [p,m]=PRE[i];b.querySelector(".pv").textContent=K(regTotal(S,()=>({p,m})));
     b.classList.toggle("on",REG.every(r=>S.R[r.k].p===p&&S.R[r.k].m===m))});
 }
@@ -363,7 +386,7 @@ function renderEx(){
   document.querySelectorAll("#regs .card.reg").forEach((c,i)=>{const k=REG[i].k;c.classList.toggle("exon",k===r.k);
     if(!c.querySelector(".exgo")){const b=document.createElement("button");b.className="btn exgo";b.type="button";b.textContent="Ver a viagem passo a passo ↓";
       b.onclick=()=>{S.ex=k;upd(true);document.getElementById("exCard").scrollIntoView({behavior:"smooth",block:"start"})};c.appendChild(b)}});
-  const IC={pas:"✈️",hotel:"🏨",alim:"🍽️",carro:"🚗",drop:"🔁"};
+  const IC={pas:"✈️",hotel:"🏨",alim:"🍽️",carro:"🚗",drop:"🔁",onib:"🚌",local:"🚕"};
   const RES="#9aa5ad", COR=k=>(CAT.find(c=>c[0]===k)||[0,0,RES])[2];
   const PLAN="planilha 07, v3", ALT="valor alterado no simulador", QUANDO="11/12/2026 às 01:05";
   const q={}; (st.m==="par"?r.par.teams:[r[st.m].legs]).forEach(l=>Object.entries(l).forEach(([id,n])=>q[id]=(q[id]||0)+n));
@@ -373,8 +396,10 @@ function renderEx(){
       LP[id][t]!==L0[id][t]?ALT:"Google Voos, "+QUANDO, n*pp*v,"pas"]});
   rows.push(["Hotel",`${D.n} noites × ${o.people} pessoas × ${BRL(S.hotel)} por noite`,S.hotel!==DEF.hotel?(S.hotel===HOT.m?`média das cotações (planilha 06)`:ALT):PLAN,o.hotel,"hotel"]);
   rows.push(["Alimentação (diária)",`${D.a} dias × ${o.people} pessoas × ${BRL(S.alim)} por dia`,S.alim!==DEF.alim?ALT:PLAN,o.alim,"alim"]);
-  rows.push(["Carro alugado, com combustível",`${D.c} dias × ${eq} carro${eq>1?"s":""} × ${BRL(S.carro)} por dia`,S.carro!==DEF.carro?ALT:PLAN,o.carro,"carro"]);
+  if(o.carro>0)rows.push(["Carro alugado, com combustível",`${D.c} dias × ${eq} carro${eq>1?"s":""} × ${BRL(S.carro)} por dia`,S.carro!==DEF.carro?ALT:PLAN,o.carro,"carro"]);
   if(o.drop>0)rows.push(["Devolução do carro em outra cidade","taxa única",PLAN+" (estimativa)",o.drop,"drop"]);
+  if(o.onib>0)rows.push(["Ônibus rodoviário entre municípios",`${o.people} pessoas`,BUS_FONTE,o.onib,"onib"]);
+  if(o.local>0)rows.push(["Táxi local",`${D.c} dias × ${BRL(S.local)}`,"estimativa",o.local,"local"]);
   const td="padding:7px 8px;border-top:1px solid var(--line)", R="text-align:right;white-space:nowrap";
   let h=`<thead><tr style="text-align:left"><th style="padding:7px 8px">Item e cálculo</th><th style="padding:7px 8px">Fonte do valor</th><th style="padding:7px 8px;${R}">Valor</th></tr></thead><tbody>`+
     rows.map(([a,b,f,v,k])=>`<tr><td style="${td}"><b><i class="dot" style="background:${COR(k)}"></i>${IC[k]||""} ${a}</b><div class="q" style="font-size:12.5px;color:var(--mute)">${b}</div></td><td style="${td};font-size:12.5px;color:var(--mute)">${f}</td><td style="${td};${R}">${BRL(v)}<div style="height:5px;border-radius:3px;background:#eee;margin-top:4px;width:90px;margin-left:auto"><i style="display:block;height:100%;border-radius:3px;width:${o.total?Math.round(v/o.total*100):0}%;background:${COR(k)}"></i></div></td></tr>`).join("")+
@@ -393,7 +418,7 @@ function renderEx(){
     [passo("✈️","1. Viajar",`${Object.values(q).reduce((a,b)=>a+b,0)} trechos de avião por pessoa`,o.pas,"pas"),
      passo("🏨","2. Hospedar",`${D.n} noites em hotel`,o.hotel,"hotel"),
      passo("🍽️","3. Comer",`${D.a} dias de alimentação`,o.alim,"alim"),
-     passo("🚗","4. Deslocar em campo",`${D.c} dias de carro${o.drop?" + devolução":""}`,o.carro+o.drop,"carro"),
+     passo("🚗","4. Deslocar em campo",(o.tr==="onibus"?`ônibus + ${D.c} dias de táxi local`:`${D.c} dias de carro${o.drop?" + devolução":""}`),(o.carro+o.drop+o.onib+o.local),o.tr==="onibus"?"onib":"carro"),
      passo("🛟","5. Reservar",`${S.res}% para imprevistos`,o.total-o.base,"res")].join("")+`</div>`+wk+`<div style="height:14px"></div>`;
   document.getElementById("exVis").innerHTML=flowH+
     `<div class="kpis" style="margin:0 0 12px">${tile("Total da viagem",BRL(o.total),`${S.res}% de reserva incluída`)}${tile("Por pessoa",BRL(o.total/o.people),`${o.people} pessoas`)}${tile("Por dia de campo",BRL(o.total/dias),`${dias} dias`)}${tile("Equipe",`${o.people} pessoas`,`${eq} carro${eq>1?"s":""} · ${D.n} noites`)}</div>`+
@@ -421,7 +446,7 @@ document.querySelectorAll(".hbtn button").forEach(b=>b.onclick=()=>{S.hotel=+b.d
 document.querySelectorAll(".guia a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=a.dataset.go==="ex"?document.getElementById("exCard"):document.querySelector("aside.side");t.scrollIntoView({behavior:"smooth",block:"start"})});
 (function(){const g=document.getElementById("mgo");if(g)g.onclick=()=>document.querySelector("aside.side").scrollIntoView({behavior:"smooth"})})();
 function upd(skipDias){
-  ["hotel","alim","carro","res"].forEach(id=>{const a=document.getElementById(id),b=document.getElementById(id+"R");if(document.activeElement!==a)a.value=S[id];if(b&&document.activeElement!==b)b.value=S[id]});
+  ["hotel","alim","carro","local","res"].forEach(id=>{const a=document.getElementById(id),b=document.getElementById(id+"R");if(document.activeElement!==a)a.value=S[id];if(b&&document.activeElement!==b)b.value=S[id]});
   document.querySelectorAll("#tarifa button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tarifa));
   if(!skipDias)renderDias(); renderSummary(); renderRegs(); renderMatrix(); renderLegs(); renderEx(); renderCmp(); renderHot(); {const t=document.getElementById("mtot");if(t)t.textContent=document.getElementById("tot").textContent} save();
 }
