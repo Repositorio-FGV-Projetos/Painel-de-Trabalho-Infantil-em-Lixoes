@@ -122,7 +122,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 <div class="wrap">
   <div class="kick">Coleta simultânea · 5 regiões · 11 a 29/01/2027</div>
   <h1>Simulador de orçamento das viagens de campo</h1>
-  <p class="sub">Escolha o tamanho da equipe e o formato da viagem em cada região, ajuste os valores de hotel, alimentação e carro, e veja o total mudar. Passagens com o menor preço real do Google Voos, cada uma com link para conferir.</p><div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 10/12/2026 às 15:02</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 10% cobre parte disso. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel.</div><p style="display:none"></p>
+  <p class="sub">Escolha o tamanho da equipe e o formato da viagem em cada região, ajuste os valores de hotel, alimentação e carro, e veja o total mudar. Passagens com o menor preço real do Google Voos, cada uma com link para conferir.</p><div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 11/12/2026 às 01:05</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 10% cobre parte disso. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel.</div><p style="display:none"></p>
 
   <div class="grid">
     <aside class="side">
@@ -194,7 +194,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
       </div>
     </main>
   </div>
-  <div class="foot">Hotel, alimentação e carro: planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Google Voos, 10/12/2026 às 15:02, tarifa básica (não flexível) · FGV Projetos</div>
+  <div class="foot">Hotel, alimentação e carro: planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Google Voos, 11/12/2026 às 01:05, tarifa básica (não flexível) · FGV Projetos</div>
 </div>
 
 <script>
@@ -206,24 +206,24 @@ const DEC=(o,d,dt)=>`https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=$
 const LEGS=[
  ["sp_imp","SP → Imperatriz","SAO","IMP","2027-01-11",1124,1124,""],
  ["imp_sp","Imperatriz → SP","IMP","SAO","2027-01-29",601,601,""],
- ["sp_pmw","SP → Palmas","SAO","PMW","2027-01-11",473,473,""],
+ ["sp_pmw","SP → Palmas","SAO","PMW","2027-01-11",615,615,""],
  ["pmw_sp","Palmas → SP","PMW","SAO","2027-01-29",449,449,""],
  ["imp_pmw","Imperatriz → Palmas","IMP","PMW","2027-01-23",1574,1574,""],
- ["sp_pnz","SP → Petrolina","SAO","PNZ","2027-01-11",675,675,""],
+ ["sp_pnz","SP → Petrolina","SAO","PNZ","2027-01-11",510,510,""],
  ["pnz_sp","Petrolina → SP","PNZ","SAO","2027-01-29",896,896,""],
- ["sp_the","SP → Teresina","SAO","THE","2027-01-11",796,796,""],
+ ["sp_the","SP → Teresina","SAO","THE","2027-01-11",977,977,""],
  ["the_sp","Teresina → SP","THE","SAO","2027-01-29",892,892,""],
  ["sp_gyn","SP → Goiânia","SAO","GYN","2027-01-11",607,607,""],
- ["gyn_sp","Goiânia → SP","GYN","SAO","2027-01-29",487,487,""],
- ["sp_cnf","SP → Confins (BH)","SAO","CNF","2027-01-11",346,346,""],
- ["cnf_sp","Confins (BH) → SP","CNF","SAO","2027-01-29",317,317,""],
- ["sp_udi","SP → Uberlândia","SAO","UDI","2027-01-11",254,254,""],
+ ["gyn_sp","Goiânia → SP","GYN","SAO","2027-01-29",408,408,""],
+ ["sp_cnf","SP → Confins (BH)","SAO","CNF","2027-01-11",385,385,""],
+ ["cnf_sp","Confins (BH) → SP","CNF","SAO","2027-01-29",356,356,""],
+ ["sp_udi","SP → Uberlândia","SAO","UDI","2027-01-11",293,293,""],
  ["udi_sp","Uberlândia → SP","UDI","SAO","2027-01-29",231,231,""],
  ["sp_pfb","SP → Passo Fundo","SAO","PFB","2027-01-11",191,191,""],
- ["pfb_sp","Passo Fundo → SP","PFB","SAO","2027-01-29",247,247,""],
+ ["pfb_sp","Passo Fundo → SP","PFB","SAO","2027-01-29",348,348,""],
  ["sp_cac","SP → Cascavel","SAO","CAC","2027-01-11",377,377,""],
- ["cac_sp","Cascavel → SP","CAC","SAO","2027-01-29",282,282,""],
- ["sp_mgf","SP → Maringá","SAO","MGF","2027-01-11",292,292,""],
+ ["cac_sp","Cascavel → SP","CAC","SAO","2027-01-29",386,386,""],
+ ["sp_mgf","SP → Maringá","SAO","MGF","2027-01-11",559,559,""],
  ["mgf_sp","Maringá → SP","MGF","SAO","2027-01-29",286,286,""],
  ["pfb_cac","Passo Fundo → Cascavel","PFB","CAC","2027-01-23",481,745,"sem voo direto: soma Passo Fundo→SP + SP→Cascavel"]
 ].map(([id,n,o,d,dt,b,f,obs])=>({id,n,o,d,dt,b,f,obs}));
@@ -365,7 +365,7 @@ function renderEx(){
       b.onclick=()=>{S.ex=k;upd(true);document.getElementById("exCard").scrollIntoView({behavior:"smooth",block:"start"})};c.appendChild(b)}});
   const IC={pas:"✈️",hotel:"🏨",alim:"🍽️",carro:"🚗",drop:"🔁"};
   const RES="#9aa5ad", COR=k=>(CAT.find(c=>c[0]===k)||[0,0,RES])[2];
-  const PLAN="planilha 07, v3", ALT="valor alterado no simulador", QUANDO="10/12/2026 às 15:02";
+  const PLAN="planilha 07, v3", ALT="valor alterado no simulador", QUANDO="11/12/2026 às 01:05";
   const q={}; (st.m==="par"?r.par.teams:[r[st.m].legs]).forEach(l=>Object.entries(l).forEach(([id,n])=>q[id]=(q[id]||0)+n));
   const pp=st.p, eq=o.teams, quem=st.p===2?"dupla":"trio";
   const rows=Object.entries(q).map(([id,n])=>{const l=LEGS.find(x=>x.id===id), v=LP[id][t];
@@ -411,7 +411,7 @@ function renderCmp(){
     (cur?"":`<div class="r cur"><div>Sua seleção (região por região)</div><div class="b" style="width:${Math.min(100,sel/mx*100)}%"></div><div class="v">${BRL(sel)}</div></div>`);
 }
 function renderHot(){document.querySelectorAll(".hbtn button").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.hotel))}
-const HOT={"m": 240, "min": 205, "max": 309, "n": 3}, HIST={"imp_pmw": [["2026-12-10", 1574]], "sp_imp": [["2026-12-10", 1124]], "imp_sp": [["2026-12-10", 601]], "sp_pmw": [["2026-12-10", 473]], "pmw_sp": [["2026-12-10", 449]], "sp_pnz": [["2026-12-10", 675]], "pnz_sp": [["2026-12-10", 896]], "sp_the": [["2026-12-10", 796]], "the_sp": [["2026-12-10", 892]], "sp_gyn": [["2026-12-10", 607]], "gyn_sp": [["2026-12-10", 487]], "sp_cnf": [["2026-12-10", 346]], "cnf_sp": [["2026-12-10", 317]], "sp_udi": [["2026-12-10", 254]], "udi_sp": [["2026-12-10", 231]], "sp_pfb": [["2026-12-10", 191]], "pfb_sp": [["2026-12-10", 247]], "sp_cac": [["2026-12-10", 377]], "cac_sp": [["2026-12-10", 282]], "sp_mgf": [["2026-12-10", 292]], "mgf_sp": [["2026-12-10", 286]]};
+const HOT={"m": 240, "min": 205, "max": 309, "n": 3}, HIST={"imp_pmw": [["2026-12-10", 1574], ["2026-12-11", 1574]], "sp_imp": [["2026-12-10", 1124], ["2026-12-11", 1124]], "imp_sp": [["2026-12-10", 601], ["2026-12-11", 601]], "sp_pmw": [["2026-12-10", 473], ["2026-12-11", 615]], "pmw_sp": [["2026-12-10", 449], ["2026-12-11", 449]], "sp_pnz": [["2026-12-10", 675], ["2026-12-11", 510]], "pnz_sp": [["2026-12-10", 896], ["2026-12-11", 896]], "sp_the": [["2026-12-10", 796], ["2026-12-11", 977]], "the_sp": [["2026-12-10", 892], ["2026-12-11", 892]], "sp_gyn": [["2026-12-10", 607], ["2026-12-11", 607]], "gyn_sp": [["2026-12-10", 487], ["2026-12-11", 408]], "sp_cnf": [["2026-12-10", 346], ["2026-12-11", 385]], "cnf_sp": [["2026-12-10", 317], ["2026-12-11", 356]], "sp_udi": [["2026-12-10", 254], ["2026-12-11", 293]], "udi_sp": [["2026-12-10", 231], ["2026-12-11", 231]], "sp_pfb": [["2026-12-10", 191], ["2026-12-11", 191]], "pfb_sp": [["2026-12-10", 247], ["2026-12-11", 348]], "sp_cac": [["2026-12-10", 377], ["2026-12-11", 377]], "cac_sp": [["2026-12-10", 282], ["2026-12-11", 386]], "sp_mgf": [["2026-12-10", 292], ["2026-12-11", 559]], "mgf_sp": [["2026-12-10", 286], ["2026-12-11", 286]]};
 function spark(id){const h=HIST[id]||[];if(h.length<2)return `<span class="spk">${h.length?"desde "+DMY(h[0][0]):"—"}</span>`;
   const v=h.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v),W=70,H=20,P=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(b===a?H/2:H-(y-a)/(b-a)*H).toFixed(1)}`).join(" ");
   const ult=v[v.length-1],ant=v[v.length-2],s=ult>ant?"▲":ult<ant?"▼":"=";
