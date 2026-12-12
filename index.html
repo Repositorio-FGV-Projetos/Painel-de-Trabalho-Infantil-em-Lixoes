@@ -4052,3 +4052,17 @@ footer a{color:#ffd45a}
   else dica('No Android (Chrome): toque nos <b>3 pontinhos</b> e em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>. No computador, use o ícone de instalar na barra de endereço.');
  };
 })();</script>
+<!--ORC-JANELA-v1-->
+<style id="orc-janela">
+#orcamento #orcFrame{height:calc(100vh - var(--toc-top,110px) + 12px)!important;min-height:520px}
+</style>
+<script id="orc-janela-js">(function(){
+ function fix(){var f=document.getElementById("orcFrame"),d;try{d=f&&f.contentDocument}catch(e){}
+  if(!d||!d.head)return;
+  if(!d.getElementById("orcJanela")){var s=d.createElement("style");s.id="orcJanela";
+   s.textContent="aside.side>.card{transform:none!important;max-height:none!important;overflow:visible!important}html{scroll-behavior:smooth}";d.head.appendChild(s)}
+  var c=d.querySelector("aside.side>.card");if(c){c.style.transform="";c.style.maxHeight="";c.style.overflow=""}}
+ function liga(){var f=document.getElementById("orcFrame");if(!f)return;fix();f.addEventListener("load",function(){fix();setTimeout(fix,300)});
+  addEventListener("scroll",fix,{passive:true})}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",liga);else liga();
+})();</script>

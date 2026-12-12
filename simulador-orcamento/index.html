@@ -77,7 +77,7 @@ table{width:100%;border-collapse:collapse}
 .lg th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
 .lg input{width:78px;text-align:right;font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px}
 .lg input.chg{border-color:var(--acc);background:#fff4ec}
-.lg tr.off{opacity:.45}
+.lg tr.off{opacity:1}/*TRECHOS-STATUS-v1*/.st{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;vertical-align:1px;white-space:nowrap}.st.in{background:#e3f1e8;color:#1f6b3f;border:1px solid #9fd0b2}.st.alt{background:#eef2f5;color:#44586a;border:1px dashed #9fb2c1}
 .lg a{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
 .lg a:hover{text-decoration:underline}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;background:#f3e6da;color:var(--acc);margin-left:6px}
@@ -186,13 +186,13 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 
       <div class="sec card">
         <h2>Passagens por pessoa, trecho a trecho</h2>
-        <p class="note" style="margin-top:-6px">Só ida, 1 adulto, preço final com taxas, voo direto quando existe. Datas reais: ida na segunda 11/01 e volta na sexta 29/01 (início e fim da coleta); quem volta toda semana usa esses preços nas três semanas. Você pode mudar qualquer preço e o total recalcula. Os trechos mais claros não entram na seleção atual.</p>
+        <p class="note" style="margin-top:-6px">Só ida, 1 adulto, preço final com taxas, voo direto quando existe. Datas reais: ida na segunda 11/01 e volta na sexta 29/01 (início e fim da coleta); quem volta toda semana usa esses preços nas três semanas. Você pode mudar qualquer preço e o total recalcula. Etiqueta <b>no cálculo</b>: o trecho entra no total da seleção atual. <b>Alternativa</b>: trecho de outro formato de viagem (por exemplo, voltar toda semana), fora do total agora.</p>
         <div style="overflow:auto"><table class="lg" id="legs"></table></div>
       </div>
 
       <div class="sec card" id="sec-onibus">
         <h2>Passagens de ônibus, trecho a trecho</h2>
-        <p class="note" style="margin-top:-6px">Só ida, 1 adulto. Preço médio publicado pela Buson para cada rota, consulta em 11/12/2026; o valor do dia muda com a data e a antecedência, por isso cada trecho tem link para conferir. Os trechos mais claros são de regiões que estão de carro na seleção atual.</p>
+        <p class="note" style="margin-top:-6px">Só ida, 1 adulto. Preço médio publicado pela Buson para cada rota, consulta em 11/12/2026; o valor do dia muda com a data e a antecedência, por isso cada trecho tem link para conferir. Etiqueta <b>no cálculo</b>: a região está marcada como ônibus e o trecho entra no total. <b>Alternativa</b>: a região está de carro; marque “Ônibus + táxi” no cartão da região para usar o trecho.</p>
         <div style="overflow:auto"><table class="lg" id="busl"></table></div>
       </div>
 
@@ -402,15 +402,15 @@ const BL=[ /* região, trecho, origem, destino (slug cidade-uf), preço médio R
 ];
 function renderBus(){const el=document.getElementById("busl");if(!el)return;
  el.innerHTML=`<thead><tr><th>Trecho</th><th>Preço médio (R$/pessoa)</th><th>Tempo</th><th>Região</th><th>Conferir</th></tr></thead><tbody>`+
- BL.map(([k,n,o,d,p,h,obs])=>{const r=REG.find(x=>x.k===k), on=(S.R[k]||{}).t==="onibus";
-  return `<tr class="${on?"":"off"}"><td>${n}${obs?`<div class="uses">${obs}</div>`:""}</td><td>${p}</td><td>${h}</td><td class="uses">${r?r.nome:k}</td>`+
+ [...BL].sort((a,b)=>(((S.R[b[0]]||{}).t==="onibus")?1:0)-(((S.R[a[0]]||{}).t==="onibus")?1:0)).map(([k,n,o,d,p,h,obs])=>{const r=REG.find(x=>x.k===k), on=(S.R[k]||{}).t==="onibus";
+  return `<tr class="${on?"":"off"}"><td>${n}${on?'<span class="st in">no cálculo</span>':'<span class="st alt">alternativa</span>'}${obs?`<div class="uses">${obs}</div>`:""}</td><td>${p}</td><td>${h}</td><td class="uses">${r?r.nome:k}</td>`+
   `<td style="white-space:nowrap"><a href="https://www.buson.com.br/passagem-de-onibus/${o}/${d}" target="_blank" rel="noopener">Buson ↗</a> · <a href="https://www.buser.com.br/onibus/${o}/${d}" target="_blank" rel="noopener">Buser ↗</a></td></tr>`}).join("")+"</tbody>";}
 function renderLegs(){renderBus();
-  const used={}; REG.forEach(r=>{const st=S.R[r.k];const ls=st.m==="par"?r.par.teams:[r[st.m].legs];ls.forEach(l=>Object.keys(l).forEach(id=>(used[id]=used[id]||new Set()).add(r.nome)))});
+  const used={}; REG.forEach(r=>{const st=S.R[r.k];const ls=st.m==="par"?r.par.teams:[r[st.m].legs];ls.forEach(l=>Object.keys(l).forEach(id=>{const bu=st.t==="onibus"&&BUS[r.k]&&BUS[r.k][st.m];if(bu&&(bu.rm||[]).includes(id))return;(used[id]=used[id]||new Set()).add(r.nome)}))});
   const all={}; REG.forEach(r=>["fica","volta","par"].forEach(m=>{if(!r[m])return;(m==="par"?r.par.teams:[r[m].legs]).forEach(l=>Object.keys(l).forEach(id=>(all[id]=all[id]||new Set()).add(r.nome)))}));
   const fd=dt=>dt.slice(8)+"/"+dt.slice(5,7);
   document.getElementById("legs").innerHTML=`<thead><tr><th>Trecho</th><th>Data</th><th>Preço (tarifa básica)</th><th>Região</th><th>Variação diária</th><th>Conferir</th></tr></thead><tbody>`+
-   LEGS.map(l=>`<tr class="${used[l.id]?"":"off"}"><td>${l.n}${l.obs?`<span class="tag" title="${l.obs}">estimativa</span><div class="uses">${l.obs}</div>`:""}</td><td>${fd(l.dt)}</td>`+
+   [...LEGS].sort((a,b)=>(used[b.id]?1:0)-(used[a.id]?1:0)).map(l=>`<tr class="${used[l.id]?"":"off"}"><td>${l.n}${used[l.id]?'<span class="st in">no cálculo</span>':'<span class="st alt">alternativa</span>'}${l.obs?`<span class="tag" title="${l.obs}">estimativa</span><div class="uses">${l.obs}</div>`:""}</td><td>${fd(l.dt)}</td>`+
     ["b"].map(t=>`<td><input type="number" min="0" data-id="${l.id}" data-t="${t}" value="${LP[l.id][t]}" class="${LP[l.id][t]!==L0[l.id][t]?"chg":""}"></td>`).join("")+
     `<td class="uses">${[...(all[l.id]||[])].join(", ")}</td><td>${spark(l.id)}</td><td><a href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">Ver no Google Voos ↗</a></td></tr>`).join("")+"</tbody>";
   document.querySelectorAll("#legs input").forEach(i=>i.onchange=()=>{LP[i.dataset.id][i.dataset.t]=Math.max(0,+i.value||0);upd()});
