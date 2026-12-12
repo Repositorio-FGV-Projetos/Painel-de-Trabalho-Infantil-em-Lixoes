@@ -3996,6 +3996,20 @@ html:root{--bg:#dde5ec;--band:#e8eef3;--surface:#fff;--line:#c3d0da;--line-stron
  --f-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-display:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color-scheme:light}
 html,body{background-color:#dde5ec!important;background-image:none!important;color:#0f2233}
 body{font-size:16px}
+/* tipografia arejada (12/12, pedido do Gabriel) */
+html{font-kerning:normal;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1,"liga" 1}
+body{line-height:1.6!important;letter-spacing:.006em}
+p,li,dd,td,.cs,.note,summary{line-height:1.6}
+p{margin-block:0 .75em}
+p:last-child{margin-bottom:0}
+small,.uses,.q,.sub,.note small,figcaption{line-height:1.5;letter-spacing:.01em}
+h1,h2,h3,h4{line-height:1.25!important;letter-spacing:-.005em!important}
+h2{margin-bottom:.45em}
+h3,h4{margin-bottom:.35em}
+.eyebrow,.kick,.lbl,th{letter-spacing:.07em!important}
+.card{gap:18px}
+li+li{margin-top:.3em}
+main :not(h1,h2,h3,h4,svg,svg *,b.big,.num){line-height:1.58!important}
 body::before,body::after{background-image:none!important}
 section.alt,.band{background:transparent!important}
 .band{padding-block:28px!important}
@@ -4024,7 +4038,7 @@ header.top .sync{color:#b9cfdf!important}
 .card,details,.kpi{background:#fff!important;border:1px solid #c3d0da!important;border-radius:14px!important;box-shadow:0 2px 6px rgba(11,47,71,.10)!important}
 .card>h2,.card>h3,.card .ct,section.band h2:not(.vh h2){color:#0b2f47}
 .card>h2,.card>h3,.card .ct{border-left:4px solid #f2c230;padding-left:10px}
-h1,h2,h3,h4{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif!important;letter-spacing:-.01em}
+h1,h2,h3,h4{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif!important}
 a{color:#15629a}
 footer{background:#0b2f47!important;color:#c9dbe8!important;border-top:3px solid #f2c230}
 footer b{color:#fff}
