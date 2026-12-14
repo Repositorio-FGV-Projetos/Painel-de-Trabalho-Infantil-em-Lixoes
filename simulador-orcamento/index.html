@@ -245,13 +245,13 @@ details.mais>summary{font-size:16px;padding:12px 16px}
         <h2>Qual curso de ação seguir</h2>
         <p class="note" style="margin-top:-6px">Custo total das viagens de janeiro nas 5 regiões, sempre em duplas, com reserva de <span class="dRes"></span>. Os valores mudam junto com o painel de ajustes.</p>
         <div class="dg">
-          <div class="dc" data-m="fica" data-t="carro"><p class="dk">A</p><h3>Ficam 3 semanas, de carro</h3><div class="dv"></div><div class="dd"></div>
+          <div class="dc" data-m="fica" data-t="carro"><p class="dk">A</p><h3>Ficam 3 semanas e se deslocam de carro entre os municípios</h3><div class="dv"></div><div class="dd"></div>
             <p class="pcl ok">A favor</p><ul><li>Semana inteira em campo: segunda e sexta não se perdem em aeroporto.</li><li>Só 2 voos por pessoa: menos risco de atraso ou cancelamento.</li><li>Continuidade com os municípios para remarcar visitas.</li></ul>
             <p class="pcl bad">Contra</p><ul><li class="dcusto"></li><li>18 noites fora de casa: cansaço e mais risco para a dupla.</li><li>Paga hotel e alimentação também nos fins de semana.</li></ul></div>
-          <div class="dc rec" data-m="volta" data-t="carro"><p class="dk">B <span class="badge">Recomendado</span></p><h3>Voltam toda semana, de carro</h3><div class="dv"></div><div class="dd"></div>
+          <div class="dc rec" data-m="volta" data-t="carro"><p class="dk">B <span class="badge">Recomendado</span></p><h3>Voltam toda semana e se deslocam de carro entre os municípios</h3><div class="dv"></div><div class="dd"></div>
             <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Descanso em casa no fim de semana; dá para trocar ou reforçar uma dupla.</li><li>Carro chega a todos os municípios.</li></ul>
             <p class="pcl bad">Contra</p><ul><li>6 voos por pessoa: um atraso na segunda ou sexta derruba uma visita.</li><li>Segunda e sexta em parte gastas no deslocamento.</li><li>Passagens das 3 semanas calculadas com o preço de 11 e 29/01.</li></ul></div>
-          <div class="dc" data-m="volta" data-t="onibus"><p class="dk">C</p><h3>Voltam toda semana, de ônibus onde há linha</h3><div class="dv"></div><div class="dd"></div>
+          <div class="dc" data-m="volta" data-t="onibus"><p class="dk">C</p><h3>Voltam toda semana e se deslocam de ônibus entre os municípios</h3><div class="dv"></div><div class="dd"></div>
             <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Ninguém da dupla precisa dirigir.</li></ul>
             <p class="pcl bad">Contra</p><ul><li><b>Valor subestimado:</b> táxi nos trechos sem linha e traslados não entram.</li><li>30% a 70% mais tempo de estrada; várias linhas com 1 saída por dia.</li><li>Sul não tem linha: lá continua de carro.</li></ul></div>
         </div>
@@ -639,7 +639,7 @@ upd();
       return `<button type="button" data-k="${r.k}" class="${r.k===cur?"on":""}"><span>${r.nome}</span><b>${K(o2.total)}</b><i>cenário ${l}</i></button>`}).join("")+`<div class="exTot"><span>Total</span><b>${K(tt)}</b></div>`;
      sp.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.ex=b.dataset.k;sel.value=b.dataset.k;upd(true)})}
     if(!bx){bx=document.createElement("div");bx.id="exCen";bx.className="exCen";const anc=document.getElementById("exTxt");anc.parentNode.insertBefore(bx,anc);
-     bx.innerHTML='<span>Cenário desta região:</span>'+[["A","fica","carro","ficam 3 semanas no estado, de carro"],["B","volta","carro","voltam a SP toda semana, de carro"],["C","volta","onibus","voltam a SP toda semana, de ônibus"]].map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}"><b>${l}</b> ${n}</button>`).join("")+'<div class="exCenH">São os mesmos cenários A, B e C do quadro acima. Clicar só muda a região mostrada aqui e o total da seleção.</div>';
+     bx.innerHTML='<span>Cenário desta região:</span>'+[["A","fica","carro","ficam 3 semanas no estado e se deslocam de carro entre os municípios"],["B","volta","carro","voltam a SP toda semana e se deslocam de carro entre os municípios"],["C","volta","onibus","voltam a SP toda semana e se deslocam de ônibus entre os municípios"]].map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}"><b>${l}</b> ${n}</button>`).join("")+'<div class="exCenH">São os mesmos cenários A, B e C do quadro acima. Clicar só muda a região mostrada aqui e o total da seleção.</div>';
      bx.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=sel.value;S.R[k]=Object.assign({},S.R[k],{p:2,m:b.dataset.m,t:BUS[k]?b.dataset.t:"carro"});upd(true)})}
     const st=S.R[sel.value]||{};bx.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",st.m===b.dataset.m&&((st.t||"carro")===b.dataset.t||(!BUS[sel.value]&&b.dataset.t==="onibus"&&false)));
      b.disabled=b.dataset.t==="onibus"&&!BUS[sel.value];b.title=b.disabled?"Sem linha de ônibus nesta região: só carro":""})}}
