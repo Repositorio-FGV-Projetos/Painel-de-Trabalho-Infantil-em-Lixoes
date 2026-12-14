@@ -277,7 +277,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
         </div>
       </div>
       <details class="mais"><summary>Ver detalhes: total por região, ajustes, passagens e premissas</summary>
-      <div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 14/12/2026 às 07:03</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 5% cobre parte disso. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel, Passo Fundo → Maringá.</div><p style="display:none"></p>
+      <div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 14/12/2026 às 07:03</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 5% cobre parte disso. Só voos de Guarulhos (GRU) e Congonhas (CGH); Viracopos não é considerado. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel, Passo Fundo → Maringá.</div><p style="display:none"></p>
       <div class="guia" aria-label="Como usar">
         <a href="#presets" data-go="aside"><b class="n">1</b><b>Escolha o cenário</b><span>Sempre em duplas: ficam 3 semanas ou voltam toda semana. Vale para todas as regiões, ou região por região nos cards.</span></a>
         <a href="#hotel" data-go="aside"><b class="n">2</b><b>Ajuste os valores</b><span>Hotel, alimentação, carro, reserva e o preço de cada passagem. Tudo recalcula na hora.</span></a>
@@ -335,7 +335,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
 const BRL=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
 const K=v=>"R$ "+(v/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil";
 const M=v=>(v>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil":Math.round(v).toLocaleString("pt-BR"));
-const DEC=(o,d,dt)=>`https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${encodeURIComponent(`one way flights from ${o} to ${d} on ${dt}`)}`;
+const DEC=(o,d,dt)=>`https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${encodeURIComponent(`one way flights from ${o==='SAO'?'GRU or CGH':o} to ${d==='SAO'?'GRU or CGH':d} on ${dt}`)}`;
 
 const LEGS=[
  ["sp_imp","SP → Imperatriz","SAO","IMP","2027-01-11",949,949,""],
