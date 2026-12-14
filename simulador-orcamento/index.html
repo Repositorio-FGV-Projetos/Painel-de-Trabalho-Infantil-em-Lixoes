@@ -130,11 +130,16 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 .pcl{margin:6px 0 0;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .pcl.ok{color:#0E6B3A}.pcl.bad{color:#A3231C}
 .drec{margin:12px 0 0;padding:10px 14px;border-left:4px solid #0E6B3A;background:#EEF7F1;border-radius:8px;font-size:14px;line-height:1.5}
+.obq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.obq>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:12.5px;line-height:1.4}.obq b{display:block;font-size:13px;margin-bottom:2px}
+#obTab td.dn{color:#0E6B3A;font-weight:700}#obTab td.up{color:#A3231C;font-weight:700}
+@media (max-width:900px){.obq{grid-template-columns:1fr 1fr}}
 details.mais{margin-top:16px}
 details.mais>summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
 details.mais[open]>summary{margin-bottom:12px}
 @media (max-width:900px){.dg{grid-template-columns:1fr}}
-@media print{details.mais:not([open]){display:none}}
+details.sub{margin:8px 0}details.sub>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fafbfc}
+details.sub[open]>summary{margin-bottom:8px}
+@media print{details.mais:not([open]),details.sub:not([open]){display:none}}
 </style>
 </head>
 <body>
@@ -191,8 +196,19 @@ details.mais[open]>summary{margin-bottom:12px}
         <p class="drec" id="dRec"></p>
         <p class="note" id="dBase" style="margin:6px 0 0"></p>
       </div>
-      <details class="mais"><summary>Ver detalhes: regiões, roteiros, passagens, ônibus e premissas</summary>
-      <div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 14/12/2026 às 07:03</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 10% cobre parte disso. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel.</div><p style="display:none"></p>
+      <div class="card" id="onibusCarro">
+        <h2>Ônibus × carro alugado</h2>
+        <p class="note" style="margin-top:-6px">No cenário em que as duplas voltam toda semana (B × C), região por região.</p>
+        <div style="overflow:auto"><table class="mx" id="obTab"></table></div>
+        <div class="obq">
+          <div><b>⏱ Tempo</b><span>Carro: direto, no horário da dupla. Ônibus: 30% a 70% mais tempo, várias linhas com 1 saída por dia.</span></div>
+          <div><b>🚕 Táxi</b><span>Carro: não precisa. Ônibus: táxi local por dia já incluído; táxi nos trechos sem linha, não.</span></div>
+          <div><b>🔀 Flexibilidade</b><span>Carro: remarca visita e faz 2 lixões no mesmo dia. Ônibus: depende do horário da linha.</span></div>
+          <div><b>🛡 Segurança</b><span>Carro: alguém dirige horas em estrada do interior, com seguro. Ônibus: ninguém dirige, mas há espera em rodoviária e trechos à noite.</span></div>
+        </div>
+      </div>
+      <details class="mais"><summary>Ver detalhes: total por região, ajustes, passagens e premissas</summary>
+      <div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 14/12/2026 às 07:03</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 5% cobre parte disso. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel.</div><p style="display:none"></p>
       <div class="guia" aria-label="Como usar">
         <a href="#presets" data-go="aside"><b class="n">1</b><b>Escolha o cenário</b><span>Sempre em duplas: ficam 3 semanas ou voltam toda semana. Vale para todas as regiões, ou região por região nos cards.</span></a>
         <a href="#hotel" data-go="aside"><b class="n">2</b><b>Ajuste os valores</b><span>Hotel, alimentação, carro, reserva e o preço de cada passagem. Tudo recalcula na hora.</span></a>
@@ -311,7 +327,7 @@ const BUS={
 };
 const TR={carro:"Carro",onibus:"Ônibus + táxi"};
 const MODE={fica:"Ficam 3 semanas",volta:"Voltam toda semana"};
-const DEF={hotel:400,alim:120,carro:300,seg:80,local:100,tarifa:"b",res:10,
+const DEF={hotel:400,alim:120,carro:300,seg:80,local:100,tarifa:"b",res:5,
   D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15}},
   R:Object.fromEntries(REG.map(r=>[r.k,{p:2,m:"fica"}]))};
 let S=JSON.parse(JSON.stringify(DEF)); let LP=JSON.parse(JSON.stringify(L0));
@@ -546,6 +562,14 @@ upd();
    if(c.dataset.m==="fica"){dd.textContent=`${dif(x,B)} que B`;cu.innerHTML=x>B?`<b>A mais cara:</b> ${BRL(x-B)} acima de B.`:`<b>Ficou mais barata que B</b> com os valores atuais.`}
    else if(c.dataset.t==="carro"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: o hotel e a alimentação dos fins de semana custam mais que os voos extras.`:`<b>Mais cara que A</b> com os valores atuais.`}
    else{dd.textContent=`${dif(x,B)} que B`;cu.innerHTML=`<b>O menor valor calculado</b>, mas veja os contras.`}});
+  const OBS={N:"Imperatriz⇄São Miguel do Tocantins (18 km) sem linha: táxi",NE:"Sem linha direta Petrolina→São João do Piauí (baldeação); Teresina⇄Oeiras 5h30",
+   CO:"Britânia não tem linha para Porangatu e Campinorte: passa por Goiânia (6h a 9h por trecho)",SE:"Coromandel→Paineiras sem linha (de carro, 5h40)",S:"Sem linha até Fortaleza dos Valos e Formosa do Oeste: só carro"};
+  const rc=(r,t)=>calc(r,2,"volta",Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m:"volta",t}})})).total;
+  let tc=0,tb=0,h="<thead><tr><th>Região</th><th>Carro alugado</th><th>Ônibus + táxi</th><th>Diferença</th><th>Onde não há linha</th></tr></thead><tbody>";
+  REG.forEach(r=>{const c=rc(r,"carro"),b=BUS[r.k]?rc(r,"onibus"):null;tc+=c;tb+=(b??c);
+   h+=`<tr><td>${r.nome}</td><td>${BRL(c)}</td><td>${b==null?"só carro":BRL(b)}</td><td class="${b==null?"":(b<c?"dn":"up")}">${b==null?"–":(b<c?"−":"+")+BRL(Math.abs(b-c))}</td><td class="uses" style="white-space:normal">${OBS[r.k]||""}</td></tr>`});
+  h+=`<tr class="tot"><td>Total</td><td>${BRL(tc)}</td><td>${BRL(tb)}</td><td class="${tb<tc?"dn":"up"}">${(tb<tc?"−":"+")+BRL(Math.abs(tb-tc))}</td><td class="uses">ônibus sem o táxi dos trechos sem linha</td></tr></tbody>`;
+  document.getElementById("obTab").innerHTML=h;
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
    ?`<b>Recomendação: B, voltar toda semana de carro.</b> Custa ${BRL(A-B)} a menos que A, mantém o acesso de carro a todos os municípios e o descanso semanal reduz o risco para as duplas. C fica como plano de contingência numa região, porque o valor não cobre os trechos sem linha.`
@@ -553,10 +577,26 @@ upd();
   document.getElementById("dBase").textContent=`Premissas: hotel ${BRL(S.hotel)} por noite (conservador; as 3 diárias cotadas vão de R$ 205 a R$ 309), alimentação ${BRL(S.alim)} por dia, carro ${BRL(S.carro)} + seguro ${BRL(S.seg)} por dia, sempre devolvido onde foi retirado. Passagens: Google Voos, tarifa básica. Em B e C, hotel por 12 noites e carro por 15 dias; em A, 18 noites e 19 dias.`;
  }catch(e){}}
  const u0=upd;upd=function(a){u0(a);pc()};pc();
- /* links para algo dentro dos detalhes recolhidos: abre os detalhes antes de rolar */
+ /* detalhes enxutos: cada bloco vira um sub-bloco recolhido; o que repete a decisão fica escondido */
+ const mais=document.querySelector("details.mais");
+ if(mais){
+  mais.querySelectorAll(".guia").forEach(e=>e.style.display="none");
+  const NOMES={"Regiões":"Ajustar região por região (formato e transporte)","Viagem passo a passo, item por item":"Viagem passo a passo de uma região",
+   "Passagens por pessoa, trecho a trecho":"Passagens de avião, trecho a trecho","Passagens de ônibus, trecho a trecho":"Passagens de ônibus, trecho a trecho",
+   "Como o cálculo é feito":"Premissas e fontes"};
+  [...mais.querySelectorAll(".sec")].forEach(sec=>{const h=sec.querySelector("h2");if(!h)return;const t=h.textContent.trim();
+   if(/Comparação dos cenários/.test(t)){sec.style.display="none";return}
+   const d=document.createElement("details");d.className="sub";const su=document.createElement("summary");su.textContent=NOMES[t]||t;d.appendChild(su);
+   sec.parentNode.insertBefore(d,sec);d.appendChild(sec);h.style.display="none";});
+  const box=mais.querySelector(':scope > div[style*="9fc2d1"]'),prem=[...mais.querySelectorAll(".sec")].find(x=>/Como o cálculo/.test(x.textContent));
+  if(box&&prem)prem.appendChild(box);
+  const rs=[...mais.querySelectorAll("h2")].find(h=>/Resumo da seleção/.test(h.textContent));
+  if(rs)rs.textContent="Total por região no cenário marcado à esquerda";
+ }
+ /* links para algo dentro dos blocos recolhidos: abre os blocos antes de rolar */
  document.addEventListener("click",function(e){const a=e.target.closest('a[href^="#"],[data-go],button');if(!a)return;
-  const id=(a.getAttribute("href")||"").slice(1)||(a.dataset.go==="ex"?"exCard":"");const d=document.querySelector("details.mais");
-  if(d&&!d.open&&((id&&d.querySelector("#"+CSS.escape(id)))||/passo a passo/i.test(a.textContent)))d.open=true},true);
+  let id=(a.getAttribute("href")||"").slice(1)||(a.dataset.go==="ex"?"exCard":"");if(!id&&/passo a passo/i.test(a.textContent))id="exCard";
+  const el=id&&document.getElementById(id);for(let p=el;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true},true);
 })();
 </script>
 </body>
