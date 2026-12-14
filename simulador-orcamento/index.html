@@ -150,6 +150,7 @@ ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 .exCen button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue2);font-size:12px;margin-right:2px}
 .exCen button.on{border-color:#0A2E3D;background:#0A2E3D;color:#fff}.exCen button.on b{background:#f2c230;color:#1A1200}
 .exCenH{flex-basis:100%;font-size:12.5px;color:var(--mute)}
+tr.wkh td{background:#e3ebf1;padding:9px 8px;border-top:2px solid #c3d0da;font-size:14px}tr.wkh .wn{color:#0A2E3D;font-weight:700;margin-right:4px}tr.wkh .wd{color:var(--mute);font-size:12.5px}
 ol.rot{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}ol.rot li{font-size:13.5px}ol.rot .rs{display:inline-block;min-width:150px;color:var(--mute);font-size:12.5px}ol.rot .rd{color:var(--mute);font-size:12.5px}
 .dg{grid-template-columns:repeat(4,minmax(0,1fr))!important}.dg .dv{font-size:28px}@media(max-width:1250px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:640px){.dg{grid-template-columns:1fr!important}}
 .pre4{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 8px;font:inherit;font-size:13px;text-align:left;line-height:1.25;color:var(--ink);cursor:pointer}.pre4 b{display:block;font-size:13px}.pre4 span{color:var(--mute);font-size:12px;display:block}.pre4 .pv{color:var(--ink);font-weight:600}.pre4.on{border-color:var(--navy);background:var(--blue2)}
@@ -662,11 +663,38 @@ upd();
     CO:[["Porangatu","GO","Goiânia","427 km · 5h52"],["Campinorte","GO","Goiânia","321 km · 4h11"],["Britânia","GO","Goiânia","334 km · 5h18"]],
     SE:[["Coromandel","MG","Uberlândia","161 km · 2h19"],["Paineiras","MG","Confins","245 km · 3h45"],["Ferros","MG","Confins","196 km · 3h20"]],
     S:[["Fortaleza dos Valos","RS","Passo Fundo","133 km · 2h13"],["Formosa do Oeste","PR","Cascavel","115 km · 1h35"],["Guaraci","PR","Maringá","86 km · 1h24"]]};
-   const tb=document.querySelector("#exTab tbody"),sel=document.getElementById("exReg"),rr=ROT[sel&&sel.value];
-   if(tb&&rr&&!tb.querySelector(".rotRow")){const SEM=["11 a 15/01","18 a 22/01","25 a 29/01"],mp=(o,d)=>`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent("Aeroporto de "+o)}&destination=${encodeURIComponent(d)}`;
-    const tr=document.createElement("tr");tr.className="rotRow";
-    tr.innerHTML=`<td colspan="2" style="padding:9px 8px 10px;border-top:1px solid var(--line)"><b>📍 Roteiro: um município por semana</b><ol class="rot">${rr.map(([m,uf,ae,d],i)=>`<li><span class="rs">Semana ${i+1} · ${SEM[i]}</span> <b>${m} (${uf})</b> <span class="rd">a ${d} do aeroporto de ${ae}</span> <a class="exl" href="${mp(ae,m+", "+uf)}" target="_blank" rel="noopener">Ver rota no Maps ↗</a></li>`).join("")}</ol></td>`;
-    tb.insertBefore(tr,tb.firstChild)}}
+   /* 14/12: tabela na ordem da viagem, semana a semana */
+   const tb=document.querySelector("#exTab tbody"),sel=document.getElementById("exReg"),k=sel&&sel.value,rr=ROT[k],r=REG.find(x=>x.k===k);
+   if(tb&&rr&&r&&!tb.querySelector(".wkh")){
+    const st=S.R[k],m=st.m,D=S.D[m],o=calc(r,st.p,m),pp=st.p,eq=o.teams||1,t=S.tarifa,bu=st.t==="onibus"&&BUS[k]&&BUS[k][m];
+    const AP={IMP:"Imperatriz",PMW:"Palmas",PNZ:"Petrolina",THE:"Teresina",GYN:"Goiânia",UDI:"Uberlândia",CNF:"Confins",PFB:"Passo Fundo",CAC:"Cascavel",MGF:"Maringá"};
+    const q=Object.assign({},legsOf(r,m,bu)),inst=[];((bu&&bu.rm)||[]).forEach(id=>delete q[id]);Object.entries(q).forEach(([id,n])=>{for(let i=0;i<n;i++)inst.push(LEGS.find(x=>x.id===id))});
+    const W=[0,1,2].map(()=>({ida:[],meio:[],volta:[]})),ap=i=>rr[i][2];
+    inst.filter(l=>l.o==="SAO").forEach(l=>{let w=m==="fica"?0:[0,1,2].find(i=>!W[i].ida.length&&AP[l.d]===ap(i));if(w==null)w=[0,1,2].find(i=>!W[i].ida.length);W[w??0].ida.push(l)});
+    inst.filter(l=>l.d==="SAO").forEach(l=>{let w=m==="fica"?2:[0,1,2].find(i=>!W[i].volta.length&&AP[l.o]===ap(i));if(w==null)w=[0,1,2].find(i=>!W[i].volta.length);W[w??2].volta.push(l)});
+    inst.filter(l=>l.o!=="SAO"&&l.d!=="SAO").forEach(l=>{let w=[1,2].find(i=>AP[l.d]===ap(i));W[w??1].meio.push(l)});
+    const split=(tot,wt)=>{const s0=wt.reduce((a,b)=>a+b,0);const a=wt.map(x=>Math.floor(tot*x/s0));a[2]+=tot-a.reduce((x,y)=>x+y,0);return a};
+    const fica=m==="fica",nN=split(D.n,fica?[7,7,4]:[1,1,1]),nA=split(D.a,fica?[7,7,5]:[1,1,1]),nC=split(D.c,fica?[7,7,5]:[1,1,1]);
+    const SEM=fica?["11 a 17/01","18 a 24/01","25 a 29/01"]:["11 a 15/01","18 a 22/01","25 a 29/01"],IDA=["11/01","18/01","25/01"],VOL=["15/01","22/01","29/01"];
+    const mp=(a,d)=>`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent("Aeroporto de "+a)}&destination=${encodeURIComponent(d)}`;
+    const td="padding:6px 8px 6px 26px;border-top:1px solid var(--line)",R="text-align:right;white-space:nowrap;padding:6px 8px;border-top:1px solid var(--line)";
+    const row=(ic,ti,sub,v)=>`<tr class="wki"><td style="${td}"><b>${ic} ${ti}</b><div class="q" style="font-size:12.5px;color:var(--mute)">${sub}</div></td><td style="${R}">${BRL(v)}</td></tr>`;
+    const voo=(l,quando)=>{const v=LP[l.id][t];return [row("✈️","Voo "+l.n,`${pp} pessoas × R$ <input class="exp" type="number" min="0" step="1" data-id="${l.id}" value="${Math.round(v)}" title="Preço por pessoa: mude para simular"> · ${quando}${quando.indexOf(DMY(l.dt))<0?` (preço cotado para ${DMY(l.dt)})`:""} · <a class="exl" href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">Conferir no Google Voos ↗</a>`,pp*v),pp*v]};
+    let h="",acc=0;
+    W.forEach((w,i)=>{const [mu,uf,ae,dist]=rr[i];let body="",sw=0;const add=([x,v])=>{body+=x;sw+=v};
+     w.ida.forEach(l=>add(voo(l,"ida em "+(fica?"11/01":IDA[i]))));
+     w.meio.forEach(l=>add(voo(l,"troca de base em "+DMY(l.dt))));
+     if(!bu&&o.carro>0){const v=nC[i]*eq*(S.carro+(S.seg||0));add([row("🚗","Carro alugado, com combustível e seguro",`${nC[i]} dias × ${eq} carro × (${BRL(S.carro)} + ${BRL(S.seg)} de seguro)`,v),v])}
+     {const v=nN[i]*o.people*S.hotel;add([row("🏨","Hotel",`${nN[i]} noites × ${o.people} pessoas × ${BRL(S.hotel)}`+(fica&&i<2?" · inclui o fim de semana":""),v),v])}
+     {const v=nA[i]*o.people*S.alim;add([row("🍽️","Alimentação",`${nA[i]} dias × ${o.people} pessoas × ${BRL(S.alim)}`,v),v])}
+     w.volta.forEach(l=>add(voo(l,"volta em "+(fica?"29/01":VOL[i]))));
+     acc+=sw;
+     h+=`<tr class="wkh"><td><span class="wn">Semana ${i+1} · ${SEM[i]}</span> <b>${mu} (${uf})</b> <span class="wd">a ${dist} do aeroporto de ${ae}</span> <a class="exl" href="${mp(ae,mu+", "+uf)}" target="_blank" rel="noopener">Ver rota no Maps ↗</a></td><td style="text-align:right;white-space:nowrap"><b>${BRL(sw)}</b></td></tr>`+body});
+    const keep=[...tb.children].filter(tr=>/Ônibus rodoviário|Táxi local|Subtotal|Reserva para imprevistos|Total da viagem/.test(tr.textContent));
+    const sep=keep.some(tr=>/Ônibus rodoviário|Táxi local/.test(tr.textContent))?`<tr class="wkh"><td><b>Deslocamento na região, nas 3 semanas</b></td><td></td></tr>`:"";
+    tb.innerHTML=h+sep;keep.forEach(tr=>tb.appendChild(tr));
+    const th=document.querySelector("#exTab thead th");if(th)th.textContent="Semana a semana, na ordem da viagem";
+    tb.querySelectorAll("input.exp").forEach(i=>i.onchange=()=>{LP[i.dataset.id][S.tarifa]=Math.max(0,+i.value||0);upd(true)})}}
   {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
