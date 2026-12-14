@@ -657,7 +657,7 @@ upd();
    if(/Comparação dos cenários/.test(t)){sec.style.display="none";return}
    const d=document.createElement("details");d.className="sub";const su=document.createElement("summary");su.textContent=NOMES[t]||t;d.appendChild(su);
    sec.parentNode.insertBefore(d,sec);d.appendChild(sec);h.style.display="none";
-   if(/^Passagens (por pessoa|de ônibus)/.test(t))d.style.display="none";});
+   if(/^Passagens (por pessoa|de ônibus)|^Como o cálculo é feito/.test(t))d.style.display="none";});
   const box=mais.querySelector(':scope > div[style*="9fc2d1"]'),prem=[...mais.querySelectorAll(".sec")].find(x=>/Como o cálculo/.test(x.textContent));
   if(box&&prem)prem.appendChild(box);
   const rs=[...mais.querySelectorAll("h2")].find(h=>/Resumo da seleção/.test(h.textContent));
