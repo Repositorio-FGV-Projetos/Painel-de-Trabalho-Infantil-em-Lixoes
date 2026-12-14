@@ -139,6 +139,12 @@ ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 #onibusCarro{display:none}   /* 14/12: Gabriel pediu para tirar */
 .exMain{margin-top:22px}.exMain h2{font-size:21px}
 #exReg{font-size:15px!important;padding:4px 8px!important;font-weight:600;color:#0A2E3D}
+#exReg,details.mais{display:none!important}
+.exStrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.exStrip button,.exStrip .exTot{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink);font:inherit}
+.exStrip button span,.exStrip .exTot span{font-size:12.5px;color:var(--mute)}.exStrip b{font-size:16px}.exStrip i{font-style:normal;font-size:12px;color:var(--mute)}
+.exStrip button.on{border-color:#0A2E3D;box-shadow:inset 0 -4px 0 #f2c230}.exStrip .exTot{background:#0A2E3D;color:#fff;border-color:#0A2E3D}.exStrip .exTot span{color:#cfe0ea}
+@media(max-width:760px){.exStrip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .exCen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;font-size:14px}.exCen>span{color:var(--mute);margin-right:4px}
 .exCen button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:13.5px;color:var(--ink)}
 .exCen button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue2);font-size:12px;margin-right:2px}
@@ -288,8 +294,8 @@ details.mais>summary{font-size:16px;padding:12px 16px}
       <div class="sec"><h2>Regiões</h2><div class="regs" id="regs"></div></div>
 
       <div class="sec card" id="exCard">
-        <h2>Viagem passo a passo, item por item</h2>
-        <p class="note" style="margin-top:-6px">Escolha a região e o curso de ação. Cada linha mostra o cálculo, a fonte e o link para conferir; o preço das passagens pode ser alterado aqui mesmo. Região: <select id="exReg" style="font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 4px"></select></p>
+        <h2>Orçamento por região, item por item</h2>
+        <p class="note" style="margin-top:-6px">Clique numa região para ver a conta dela item por item, com fonte e link de cada valor. O preço das passagens pode ser alterado na própria tabela. <select id="exReg" style="font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 4px"></select></p>
         <p id="exTxt" style="font-size:14px;line-height:1.5;margin:4px 0 12px"></p>
         <div id="exVis"></div>
         <div style="overflow:auto"><table id="exTab" style="width:100%;border-collapse:collapse;font-size:14px"></table></div>
@@ -575,10 +581,8 @@ function renderEx(){
      passo("🍽️","3. Comer",`${D.a} dias de alimentação`,o.alim,"alim"),
      passo("🚗","4. Deslocar em campo",(o.tr==="onibus"?`ônibus + ${D.c} dias de táxi local`:`${D.c} dias de carro${o.drop?" + devolução":""}`),(o.carro+o.drop+o.onib+o.local),o.tr==="onibus"?"onib":"carro"),
      passo("🛟","5. Reservar",`${S.res}% para imprevistos`,o.total-o.base,"res")].join("")+`</div>`+wk+`<div style="height:14px"></div>`;
-  document.getElementById("exVis").innerHTML=flowH+
-    `<div class="kpis" style="margin:0 0 12px">${tile("Total da viagem",BRL(o.total),`${S.res}% de reserva incluída`)}${tile("Por pessoa",BRL(o.total/o.people),`${o.people} pessoas`)}${tile("Por dia de campo",BRL(o.total/dias),`${dias} dias`)}${tile("Equipe",`${o.people} pessoas`,`${o.tr==="onibus"?"ônibus":eq+" carro"+(eq>1?"s":"")} · ${D.n} noites`)}</div>`+
-    `<div style="display:flex;height:30px;border-radius:8px;overflow:hidden;background:#eee">${cats.map(c=>{const pc=c[2]/o.total*100;return `<i title="${c[0]}: ${BRL(c[2])}" style="display:flex;align-items:center;justify-content:center;width:${pc}%;background:${c[1]};color:#fff;font:600 12px system-ui,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden">${pc>=8?Math.round(pc)+"%":""}</i>`}).join("")}</div>`+
-    `<div class="legend" style="margin:8px 0 14px;flex-wrap:wrap">${cats.map(c=>`<span><i class="dot" style="background:${c[1]}"></i>${c[0]} <b>${BRL(c[2])}</b> <span style="color:var(--mute)">(${Math.round(c[2]/o.total*100)}%)</span></span>`).join("")}</div>`;
+  document.getElementById("exVis").innerHTML=
+    `<div class="kpis" style="margin:0 0 12px">${tile("Total da viagem",BRL(o.total),`${S.res}% de reserva incluída`)}${tile("Por pessoa",BRL(o.total/o.people),`${o.people} pessoas`)}${tile("Por dia de campo",BRL(o.total/dias),`${dias} dias`)}${tile("Equipe",`${o.people} pessoas`,`${o.tr==="onibus"?"ônibus":eq+" carro"+(eq>1?"s":"")} · ${D.n} noites`)}</div>`+wk+`<div style="height:12px"></div>`;
   const fmt=st.m==="fica"?"fica as 3 semanas direto no estado (11 a 29/01)":st.m==="volta"?"volta para São Paulo toda semana":"trabalha em 3 equipes na mesma semana";
   document.getElementById("exTxt").innerHTML=`<b>${r.nome}</b>: ${eq>1?`${eq} ${quem}s (${o.people} pessoas)`:(st.p===2?"uma dupla":"um trio")} ${eq>1?"saem":"sai"} de São Paulo e ${eq>1?fmt.replace("trabalha","trabalham"):fmt}, em <b>${r.city}</b>. Roteiro: ${r[st.m].txt}. Passagens cotadas em <b>${QUANDO}</b>.`;
   document.getElementById("exNota").textContent="Passagem em tarifa básica (só bagagem de mão, sem remarcação), cotada nas datas reais de ida (11/01) e volta (29/01)"+(st.m==="volta"?"; quem volta toda semana usa esse mesmo preço nas três semanas":"")+". O total é o mesmo do card da região. Mude o preço de qualquer passagem no campo da tabela e tudo recalcula; cada trecho tem link para conferir o valor.";
@@ -629,8 +633,13 @@ upd();
   document.getElementById("obTab").innerHTML=h;
   {const ec=document.getElementById("exCard"),sel=document.getElementById("exReg");
    if(ec&&sel){let bx=document.getElementById("exCen");
+    let sp=document.getElementById("exStrip");if(!sp){sp=document.createElement("div");sp.id="exStrip";sp.className="exStrip";const anc0=document.getElementById("exTxt");anc0.parentNode.insertBefore(sp,anc0)}
+    {const L={fica:"A",volta:"B"},cur=sel.value;let tt=0;
+     sp.innerHTML=REG.map(r=>{const s2=S.R[r.k],o2=calc(r,s2.p,s2.m);tt+=o2.total;const l=s2.m==="fica"?"A":(s2.t==="onibus"&&BUS[r.k]?"C":"B");
+      return `<button type="button" data-k="${r.k}" class="${r.k===cur?"on":""}"><span>${r.nome}</span><b>${K(o2.total)}</b><i>cenário ${l}</i></button>`}).join("")+`<div class="exTot"><span>Total</span><b>${K(tt)}</b></div>`;
+     sp.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.ex=b.dataset.k;sel.value=b.dataset.k;upd(true)})}
     if(!bx){bx=document.createElement("div");bx.id="exCen";bx.className="exCen";const anc=document.getElementById("exTxt");anc.parentNode.insertBefore(bx,anc);
-     bx.innerHTML='<span>Ver esta região no cenário:</span>'+[["A","fica","carro","ficam 3 semanas no estado, de carro"],["B","volta","carro","voltam a SP toda semana, de carro"],["C","volta","onibus","voltam a SP toda semana, de ônibus"]].map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}"><b>${l}</b> ${n}</button>`).join("")+'<div class="exCenH">São os mesmos cenários A, B e C do quadro acima. Clicar só muda a região mostrada aqui e o total da seleção.</div>';
+     bx.innerHTML='<span>Cenário desta região:</span>'+[["A","fica","carro","ficam 3 semanas no estado, de carro"],["B","volta","carro","voltam a SP toda semana, de carro"],["C","volta","onibus","voltam a SP toda semana, de ônibus"]].map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}"><b>${l}</b> ${n}</button>`).join("")+'<div class="exCenH">São os mesmos cenários A, B e C do quadro acima. Clicar só muda a região mostrada aqui e o total da seleção.</div>';
      bx.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=sel.value;S.R[k]=Object.assign({},S.R[k],{p:2,m:b.dataset.m,t:BUS[k]?b.dataset.t:"carro"});upd(true)})}
     const st=S.R[sel.value]||{};bx.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",st.m===b.dataset.m&&((st.t||"carro")===b.dataset.t||(!BUS[sel.value]&&b.dataset.t==="onibus"&&false)));
      b.disabled=b.dataset.t==="onibus"&&!BUS[sel.value];b.title=b.disabled?"Sem linha de ônibus nesta região: só carro":""})}}
