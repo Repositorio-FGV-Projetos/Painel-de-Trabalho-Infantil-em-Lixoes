@@ -150,6 +150,7 @@ ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 .exCen button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue2);font-size:12px;margin-right:2px}
 .exCen button.on{border-color:#0A2E3D;background:#0A2E3D;color:#fff}.exCen button.on b{background:#f2c230;color:#1A1200}
 .exCenH{flex-basis:100%;font-size:12.5px;color:var(--mute)}
+.side #presets,.side .lbl.oculta{display:none!important}
 .exCen button:disabled{opacity:.45;cursor:not-allowed}
 details.mais{margin-top:16px}
 details.mais>summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -643,6 +644,7 @@ upd();
      bx.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=sel.value;S.R[k]=Object.assign({},S.R[k],{p:2,m:b.dataset.m,t:BUS[k]?b.dataset.t:"carro"});upd(true)})}
     const st=S.R[sel.value]||{};bx.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",st.m===b.dataset.m&&((st.t||"carro")===b.dataset.t||(!BUS[sel.value]&&b.dataset.t==="onibus"&&false)));
      b.disabled=b.dataset.t==="onibus"&&!BUS[sel.value];b.title=b.disabled?"Sem linha de ônibus nesta região: só carro":""})}}
+  document.querySelectorAll(".side .lbl").forEach(l=>{if(/Cenários prontos/.test(l.textContent))l.classList.add("oculta")});
   {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
