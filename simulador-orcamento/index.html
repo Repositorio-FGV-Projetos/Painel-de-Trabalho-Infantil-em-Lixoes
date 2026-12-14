@@ -136,6 +136,13 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 .exp{width:74px;text-align:right;font:inherit;font-size:12.5px;padding:1px 4px;border:1px solid #c3d0da;border-radius:5px;background:#fff}
 .exl{color:#123f5e;font-weight:600;text-decoration:none;white-space:nowrap}.exl:hover{text-decoration:underline}
 ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
+.exMain{margin-top:22px}.exMain h2{font-size:21px}
+#exReg{font-size:15px!important;padding:4px 8px!important;font-weight:600;color:#0A2E3D}
+.exCen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;font-size:14px}.exCen>span{color:var(--mute);margin-right:4px}
+.exCen button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:13.5px;color:var(--ink)}
+.exCen button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue2);font-size:12px;margin-right:2px}
+.exCen button.on{border-color:#0A2E3D;background:#0A2E3D;color:#fff}.exCen button.on b{background:#f2c230;color:#1A1200}
+.exCen button:disabled{opacity:.45;cursor:not-allowed}
 details.mais{margin-top:16px}
 details.mais>summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
 details.mais[open]>summary{margin-bottom:12px}
@@ -280,7 +287,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
 
       <div class="sec card" id="exCard">
         <h2>Viagem passo a passo, item por item</h2>
-        <p class="note" style="margin-top:-6px">Segue o cenário escolhido para a região. Troque a região aqui ou pelo botão "Ver a viagem passo a passo" de cada card: <select id="exReg" style="font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 4px"></select></p>
+        <p class="note" style="margin-top:-6px">Escolha a região e o curso de ação. Cada linha mostra o cálculo, a fonte e o link para conferir; o preço das passagens pode ser alterado aqui mesmo. Região: <select id="exReg" style="font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 4px"></select></p>
         <p id="exTxt" style="font-size:14px;line-height:1.5;margin:4px 0 12px"></p>
         <div id="exVis"></div>
         <div style="overflow:auto"><table id="exTab" style="width:100%;border-collapse:collapse;font-size:14px"></table></div>
@@ -618,6 +625,13 @@ upd();
    h+=`<tr><td>${r.nome}</td><td>${BRL(c)}</td><td>${b==null?"só carro":BRL(b)}</td><td class="${b==null?"":(b<c?"dn":"up")}">${b==null?"–":(b<c?"−":"+")+BRL(Math.abs(b-c))}</td><td class="uses" style="white-space:normal">${OBS[r.k]||""}</td></tr>`});
   h+=`<tr class="tot"><td>Total</td><td>${BRL(tc)}</td><td>${BRL(tb)}</td><td class="${tb<tc?"dn":"up"}">${(tb<tc?"−":"+")+BRL(Math.abs(tb-tc))}</td><td class="uses">ônibus sem o táxi dos trechos sem linha</td></tr></tbody>`;
   document.getElementById("obTab").innerHTML=h;
+  {const ec=document.getElementById("exCard"),sel=document.getElementById("exReg");
+   if(ec&&sel){let bx=document.getElementById("exCen");
+    if(!bx){bx=document.createElement("div");bx.id="exCen";bx.className="exCen";const anc=document.getElementById("exTxt");anc.parentNode.insertBefore(bx,anc);
+     bx.innerHTML='<span>Curso de ação:</span>'+[["A","fica","carro","Ficam, de carro"],["B","volta","carro","Voltam, de carro"],["C","volta","onibus","Voltam, de ônibus"]].map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}"><b>${l}</b> ${n}</button>`).join("");
+     bx.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=sel.value;S.R[k]=Object.assign({},S.R[k],{p:2,m:b.dataset.m,t:BUS[k]?b.dataset.t:"carro"});upd(true)})}
+    const st=S.R[sel.value]||{};bx.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",st.m===b.dataset.m&&((st.t||"carro")===b.dataset.t||(!BUS[sel.value]&&b.dataset.t==="onibus"&&false)));
+     b.disabled=b.dataset.t==="onibus"&&!BUS[sel.value];b.title=b.disabled?"Sem linha de ônibus nesta região: só carro":""})}}
   {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
@@ -633,10 +647,11 @@ upd();
  const mais=document.querySelector("details.mais");
  if(mais){
   mais.querySelectorAll(".guia").forEach(e=>e.style.display="none");
-  const NOMES={"Regiões":"Ajustar região por região (formato e transporte)","Viagem passo a passo, item por item":"Viagem passo a passo, item por item (valores, fontes e links de cada passagem)",
+  const NOMES={"Regiões":"Ajustar região por região (formato e transporte)",
    "Passagens por pessoa, trecho a trecho":"Passagens de avião, trecho a trecho","Passagens de ônibus, trecho a trecho":"Passagens de ônibus, trecho a trecho",
    "Como o cálculo é feito":"Premissas e fontes"};
   [...mais.querySelectorAll(".sec")].forEach(sec=>{const h=sec.querySelector("h2");if(!h)return;const t=h.textContent.trim();
+   if(sec.id==="exCard"){document.getElementById("decisao").after(sec);sec.classList.add("exMain");return}   /* 14/12: instrumento principal, logo após a decisão */
    if(/Comparação dos cenários/.test(t)){sec.style.display="none";return}
    const d=document.createElement("details");d.className="sub";const su=document.createElement("summary");su.textContent=NOMES[t]||t;d.appendChild(su);
    sec.parentNode.insertBefore(d,sec);d.appendChild(sec);h.style.display="none";
