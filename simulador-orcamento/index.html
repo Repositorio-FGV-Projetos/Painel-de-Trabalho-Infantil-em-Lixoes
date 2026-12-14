@@ -150,6 +150,7 @@ ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 .exCen button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue2);font-size:12px;margin-right:2px}
 .exCen button.on{border-color:#0A2E3D;background:#0A2E3D;color:#fff}.exCen button.on b{background:#f2c230;color:#1A1200}
 .exCenH{flex-basis:100%;font-size:12.5px;color:var(--mute)}
+ol.rot{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}ol.rot li{font-size:13.5px}ol.rot .rs{display:inline-block;min-width:150px;color:var(--mute);font-size:12.5px}ol.rot .rd{color:var(--mute);font-size:12.5px}
 .dg{grid-template-columns:repeat(4,minmax(0,1fr))!important}.dg .dv{font-size:28px}@media(max-width:1250px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:640px){.dg{grid-template-columns:1fr!important}}
 .pre4{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 8px;font:inherit;font-size:13px;text-align:left;line-height:1.25;color:var(--ink);cursor:pointer}.pre4 b{display:block;font-size:13px}.pre4 span{color:var(--mute);font-size:12px;display:block}.pre4 .pv{color:var(--ink);font-weight:600}.pre4.on{border-color:var(--navy);background:var(--blue2)}
 .exCen button:disabled{opacity:.45;cursor:not-allowed}
@@ -655,6 +656,17 @@ upd();
      pr.querySelectorAll(".pre4").forEach(b=>b.onclick=()=>{REG.forEach(r=>{S.R[r.k]=Object.assign({},S.R[r.k],{p:2,m:b.dataset.m,t:BUS[r.k]?b.dataset.t:"carro"})});upd(true)})}
     pr.querySelectorAll(".pre4").forEach(b=>{b.querySelector(".pv").textContent=K(v[b.dataset.m+b.dataset.t]);
      b.classList.toggle("on",REG.every(r=>{const s4=S.R[r.k],tt=BUS[r.k]?b.dataset.t:"carro";return s4.m===b.dataset.m&&(s4.t==="onibus"&&BUS[r.k]?"onibus":"carro")===tt}))})}}
+  {const ROT={ /* calendário do painel (planilha 05), 14/12/2026 */
+    N:[["São Miguel do Tocantins","TO","Imperatriz","19 km · 0h24"],["Augustinópolis","TO","Imperatriz","64 km · 1h12"],["Dianópolis","TO","Palmas","335 km · 4h21"]],
+    NE:[["São João do Piauí","PI","Petrolina","272 km · 4h13"],["Oeiras","PI","Teresina","283 km · 4h21"],["Elesbão Veloso","PI","Teresina","167 km · 2h26"]],
+    CO:[["Porangatu","GO","Goiânia","427 km · 5h52"],["Campinorte","GO","Goiânia","321 km · 4h11"],["Britânia","GO","Goiânia","334 km · 5h18"]],
+    SE:[["Coromandel","MG","Uberlândia","161 km · 2h19"],["Paineiras","MG","Confins","245 km · 3h45"],["Ferros","MG","Confins","196 km · 3h20"]],
+    S:[["Fortaleza dos Valos","RS","Passo Fundo","133 km · 2h13"],["Formosa do Oeste","PR","Cascavel","115 km · 1h35"],["Guaraci","PR","Maringá","86 km · 1h24"]]};
+   const tb=document.querySelector("#exTab tbody"),sel=document.getElementById("exReg"),rr=ROT[sel&&sel.value];
+   if(tb&&rr&&!tb.querySelector(".rotRow")){const SEM=["11 a 15/01","18 a 22/01","25 a 29/01"],mp=(o,d)=>`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent("Aeroporto de "+o)}&destination=${encodeURIComponent(d)}`;
+    const tr=document.createElement("tr");tr.className="rotRow";
+    tr.innerHTML=`<td colspan="2" style="padding:9px 8px 10px;border-top:1px solid var(--line)"><b>📍 Roteiro: um município por semana</b><ol class="rot">${rr.map(([m,uf,ae,d],i)=>`<li><span class="rs">Semana ${i+1} · ${SEM[i]}</span> <b>${m} (${uf})</b> <span class="rd">a ${d} do aeroporto de ${ae}</span> <a class="exl" href="${mp(ae,m+", "+uf)}" target="_blank" rel="noopener">Ver rota no Maps ↗</a></li>`).join("")}</ol></td>`;
+    tb.insertBefore(tr,tb.firstChild)}}
   {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
