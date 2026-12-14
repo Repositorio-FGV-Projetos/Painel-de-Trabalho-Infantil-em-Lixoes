@@ -149,8 +149,7 @@ ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 .exCen button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:13.5px;color:var(--ink)}
 .exCen button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue2);font-size:12px;margin-right:2px}
 .exCen button.on{border-color:#0A2E3D;background:#0A2E3D;color:#fff}.exCen button.on b{background:#f2c230;color:#1A1200}
-.exCen{flex-direction:column;align-items:stretch!important}.exG{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.exG>span{min-width:130px;color:var(--mute);font-size:13.5px}.exG em{font-style:normal;font-weight:700;color:var(--ink)}
-.side #tot,.side #delta,.side #presets,.side .lbl.oculta{display:none!important}
+.exCenH{flex-basis:100%;font-size:12.5px;color:var(--mute)}
 .exCen button:disabled{opacity:.45;cursor:not-allowed}
 details.mais{margin-top:16px}
 details.mais>summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -209,7 +208,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
 <div class="wrap">
   <div class="kick">Coleta simultânea · 5 regiões · 11 a 29/01/2027</div>
   <h1>Simulador de orçamento das viagens de campo</h1>
-  <p class="sub">Custo das viagens de campo de janeiro nas 5 regiões, sempre em duplas: três cursos de ação lado a lado e uma recomendação. Abaixo, a conta de cada região item por item.</p>
+  <p class="sub">Custo das viagens de campo de janeiro nas 5 regiões, sempre em duplas: três cursos de ação lado a lado e uma recomendação. Os detalhes ficam recolhidos no fim da página.</p>
 
   <div class="grid">
     <aside class="side">
@@ -640,17 +639,10 @@ upd();
       return `<button type="button" data-k="${r.k}" class="${r.k===cur?"on":""}"><span>${r.nome}</span><b>${K(o2.total)}</b><i>cenário ${l}</i></button>`}).join("")+`<div class="exTot"><span>Total</span><b>${K(tt)}</b></div>`;
      sp.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.ex=b.dataset.k;sel.value=b.dataset.k;upd(true)})}
     if(!bx){bx=document.createElement("div");bx.id="exCen";bx.className="exCen";const anc=document.getElementById("exTxt");anc.parentNode.insertBefore(bx,anc);
-     const OPT=[["A","fica","carro","ficam, carro"],["B","volta","carro","voltam, carro"],["C","volta","onibus","voltam, ônibus"]];
-     const grp=(g,lab)=>`<div class="exG" data-g="${g}"><span>${lab}</span>`+OPT.map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}" title="Cenário ${l}: ${m==="fica"?"ficam 3 semanas no estado":"voltam a SP toda semana"}, de ${t==="onibus"?"ônibus":"carro"}"><b>${l}</b> ${n}</button>`).join("")+`</div>`;
-     bx.innerHTML=grp("all","Todas as regiões")+grp("one",'Só <em id="exNome"></em>');
-     const put=(k,m,t)=>{S.R[k]=Object.assign({},S.R[k],{p:2,m,t:BUS[k]?t:"carro"})};
-     bx.querySelectorAll('[data-g="all"] button').forEach(b=>b.onclick=()=>{REG.forEach(r=>put(r.k,b.dataset.m,b.dataset.t));upd(true)});
-     bx.querySelectorAll('[data-g="one"] button').forEach(b=>b.onclick=()=>{put(sel.value,b.dataset.m,b.dataset.t);upd(true)})}
-    const k0=sel.value,st=S.R[k0]||{},is=(k,b)=>{const s3=S.R[k];return s3.m===b.dataset.m&&(b.dataset.t==="onibus"?(s3.t==="onibus"&&!!BUS[k]):(s3.t!=="onibus"||!BUS[k]))};
-    document.getElementById("exNome").textContent=(REG.find(r=>r.k===k0)||{}).nome||"";
-    bx.querySelectorAll('[data-g="one"] button').forEach(b=>{b.classList.toggle("on",is(k0,b));b.disabled=b.dataset.t==="onibus"&&!BUS[k0];b.title=b.disabled?"Sem linha de ônibus nesta região: só carro":b.title});
-    bx.querySelectorAll('[data-g="all"] button').forEach(b=>b.classList.toggle("on",REG.every(r=>b.dataset.t==="onibus"&&!BUS[r.k]?S.R[r.k].m==="volta"&&S.R[r.k].t!=="onibus":is(r.k,b))))}}
-  document.querySelectorAll(".side .lbl").forEach(l=>{if(/Total da seleção|Cenários prontos/.test(l.textContent))l.classList.add("oculta");if(/^Valores por pessoa$/.test(l.textContent.trim()))l.textContent="Regulagem: valores por pessoa"});
+     bx.innerHTML='<span>Cenário desta região:</span>'+[["A","fica","carro","ficam 3 semanas no estado, de carro"],["B","volta","carro","voltam a SP toda semana, de carro"],["C","volta","onibus","voltam a SP toda semana, de ônibus"]].map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}"><b>${l}</b> ${n}</button>`).join("")+'<div class="exCenH">São os mesmos cenários A, B e C do quadro acima. Clicar só muda a região mostrada aqui e o total da seleção.</div>';
+     bx.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=sel.value;S.R[k]=Object.assign({},S.R[k],{p:2,m:b.dataset.m,t:BUS[k]?b.dataset.t:"carro"});upd(true)})}
+    const st=S.R[sel.value]||{};bx.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",st.m===b.dataset.m&&((st.t||"carro")===b.dataset.t||(!BUS[sel.value]&&b.dataset.t==="onibus"&&false)));
+     b.disabled=b.dataset.t==="onibus"&&!BUS[sel.value];b.title=b.disabled?"Sem linha de ônibus nesta região: só carro":""})}}
   {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
