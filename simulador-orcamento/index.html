@@ -118,20 +118,30 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 @media print{#mbar,.guia,.exgo,.hbtn{display:none!important}}
 </style>
 <style id="orc1412css">
-.pcg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pcc{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}
-.pcc h3{margin:0 0 6px;font-size:15px}.pcc h3 b{float:right;font-size:15px}
-.pcc ul{margin:2px 0 8px;padding-left:18px;font-size:13.5px;line-height:1.45}
-.pcl{margin:6px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.pcl.ok,.pcc li.ok::marker{color:#0E6B3A}.pcl.bad,.pcc li.bad::marker{color:#A3231C}
-@media (max-width:760px){.pcg{grid-template-columns:1fr}}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dc{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.dc.rec{border:2px solid #0E6B3A;box-shadow:0 0 0 3px #DDF1E5}
+.dc h3{margin:0;font-size:15px;line-height:1.3}
+.dk{margin:0;font-weight:800;color:var(--mute);font-size:13px}
+.badge{background:#0E6B3A;color:#fff;border-radius:20px;padding:1px 9px;font-size:11.5px;margin-left:4px;vertical-align:1px}
+.dv{font-size:26px;font-weight:800;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.dd{font-size:12.5px;color:var(--mute);min-height:1.2em}
+.dc ul{margin:2px 0 6px;padding-left:18px;font-size:13px;line-height:1.4}
+.pcl{margin:6px 0 0;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.pcl.ok{color:#0E6B3A}.pcl.bad{color:#A3231C}
+.drec{margin:12px 0 0;padding:10px 14px;border-left:4px solid #0E6B3A;background:#EEF7F1;border-radius:8px;font-size:14px;line-height:1.5}
+details.mais{margin-top:16px}
+details.mais>summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+details.mais[open]>summary{margin-bottom:12px}
+@media (max-width:900px){.dg{grid-template-columns:1fr}}
+@media print{details.mais:not([open]){display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="kick">Coleta simultânea · 5 regiões · 11 a 29/01/2027</div>
   <h1>Simulador de orçamento das viagens de campo</h1>
-  <p class="sub">As equipes são sempre duplas. Escolha o formato da viagem em cada região, ajuste os valores de hotel, alimentação e carro, e veja o total mudar. Passagens com o menor preço real do Google Voos, cada uma com link para conferir.</p><div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 14/12/2026 às 07:03</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 10% cobre parte disso. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel.</div><p style="display:none"></p>
+  <p class="sub">Custo das viagens de campo de janeiro nas 5 regiões, sempre em duplas: três cursos de ação lado a lado e uma recomendação. Os detalhes ficam recolhidos no fim da página.</p>
 
   <div class="grid">
     <aside class="side">
@@ -164,49 +174,29 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
     </aside>
 
     <main>
+      <div class="card" id="decisao">
+        <h2>Qual curso de ação seguir</h2>
+        <p class="note" style="margin-top:-6px">Custo total das viagens de janeiro nas 5 regiões, sempre em duplas, com reserva de <span class="dRes"></span>. Os valores mudam junto com o painel à esquerda.</p>
+        <div class="dg">
+          <div class="dc" data-m="fica" data-t="carro"><p class="dk">A</p><h3>Ficam 3 semanas, de carro</h3><div class="dv"></div><div class="dd"></div>
+            <p class="pcl ok">A favor</p><ul><li>Semana inteira em campo: segunda e sexta não se perdem em aeroporto.</li><li>Só 2 voos por pessoa: menos risco de atraso ou cancelamento.</li><li>Continuidade com os municípios para remarcar visitas.</li></ul>
+            <p class="pcl bad">Contra</p><ul><li class="dcusto"></li><li>18 noites fora de casa: cansaço e mais risco para a dupla.</li><li>Paga hotel e alimentação também nos fins de semana.</li></ul></div>
+          <div class="dc rec" data-m="volta" data-t="carro"><p class="dk">B <span class="badge">Recomendado</span></p><h3>Voltam toda semana, de carro</h3><div class="dv"></div><div class="dd"></div>
+            <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Descanso em casa no fim de semana; dá para trocar ou reforçar uma dupla.</li><li>Carro chega a todos os municípios.</li></ul>
+            <p class="pcl bad">Contra</p><ul><li>6 voos por pessoa: um atraso na segunda ou sexta derruba uma visita.</li><li>Segunda e sexta em parte gastas no deslocamento.</li><li>Passagens das 3 semanas calculadas com o preço de 11 e 29/01.</li></ul></div>
+          <div class="dc" data-m="volta" data-t="onibus"><p class="dk">C</p><h3>Voltam toda semana, de ônibus onde há linha</h3><div class="dv"></div><div class="dd"></div>
+            <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Ninguém da dupla precisa dirigir.</li></ul>
+            <p class="pcl bad">Contra</p><ul><li><b>Valor subestimado:</b> táxi nos trechos sem linha e traslados não entram.</li><li>30% a 70% mais tempo de estrada; várias linhas com 1 saída por dia.</li><li>Sul não tem linha: lá continua de carro.</li></ul></div>
+        </div>
+        <p class="drec" id="dRec"></p>
+        <p class="note" id="dBase" style="margin:6px 0 0"></p>
+      </div>
+      <details class="mais"><summary>Ver detalhes: regiões, roteiros, passagens, ônibus e premissas</summary>
+      <div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 14/12/2026 às 07:03</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 10% cobre parte disso. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel.</div><p style="display:none"></p>
       <div class="guia" aria-label="Como usar">
         <a href="#presets" data-go="aside"><b class="n">1</b><b>Escolha o cenário</b><span>Sempre em duplas: ficam 3 semanas ou voltam toda semana. Vale para todas as regiões, ou região por região nos cards.</span></a>
         <a href="#hotel" data-go="aside"><b class="n">2</b><b>Ajuste os valores</b><span>Hotel, alimentação, carro, reserva e o preço de cada passagem. Tudo recalcula na hora.</span></a>
         <a href="#exCard" data-go="ex"><b class="n">3</b><b>Veja uma viagem por dentro</b><span>Cada região mostra a viagem passo a passo, item por item, com a fonte de cada valor.</span></a>
-      </div>
-            <div class="card" id="prosContras">
-        <h2>Os dois cenários: prós e contras</h2>
-        <p class="note" style="margin-top:-6px">Sempre em duplas. Os valores abaixo seguem o que estiver marcado no painel de controles (hotel, alimentação, carro, seguro e reserva) e mudam junto.</p>
-        <div class="pcg">
-          <div class="pcc"><h3>Duplas que ficam 3 semanas <b id="pcFica"></b></h3>
-            <p class="pcl ok">Prós</p><ul id="pcFP">
-              <li>Mais dias de campo: 19 dias com carro contra 15 de quem volta toda semana; segunda e sexta não se perdem em aeroporto.</li>
-              <li>Continuidade com gestores e catadores: fica mais fácil remarcar uma visita ou voltar a um lixão na mesma semana.</li>
-              <li>Menos voos, menos risco de atraso, cancelamento e bagagem extraviada.</li></ul>
-            <p class="pcl bad">Contras</p><ul id="pcFC">
-              <li>18 noites fora de casa: cansaço acumulado, risco maior para saúde e segurança da dupla e para a qualidade das entrevistas no fim.</li>
-                            <li>Trocar ou reforçar alguém no meio do campo exige passagem extra.</li>
-              <li>O carro precisa voltar ao ponto de retirada: no Nordeste, Sudeste e Sul isso acrescenta um trecho longo de estrada no fim.</li></ul>
-          </div>
-          <div class="pcc"><h3>Duplas que voltam toda semana <b id="pcVolta"></b></h3>
-            <p class="pcl ok">Prós</p><ul id="pcVP">
-              <li>Descanso em casa nos fins de semana: menos desgaste e menor risco de afastamento por doença.</li>
-              <li>Flexível: dá para trocar pessoas, reforçar uma região ou ajustar o roteiro entre uma semana e outra.</li>
-              <li>Menos tempo seguido longe da família, o que ajuda a manter a mesma dupla até o fim.</li></ul>
-            <p class="pcl bad">Contras</p><ul id="pcVC">
-              <li>Menos dias úteis de campo (15): segunda e sexta ficam em parte no aeroporto e na estrada.</li>
-              <li>Três vezes mais voos: mais chance de atraso ou cancelamento derrubar uma visita marcada.</li>
-              <li>Mais horas dirigindo cansado na segunda e na sexta, do aeroporto até municípios a 3 a 6 horas de distância.</li></ul>
-          </div>
-        </div>
-        <details style="margin-top:10px"><summary><b>Carro × ônibus, dentro de cada cenário</b></summary>
-          <div class="pcg" style="margin-top:8px">
-            <div class="pcc"><h3>Carro com seguro</h3><ul>
-              <li class="ok">Chega a todos os municípios, inclusive onde não há linha de ônibus, e permite ir a mais de um lixão por dia.</li>
-              <li class="ok">Seguro do carro sempre incluído; retirada e devolução no mesmo lugar, sem taxa de devolução.</li>
-              <li class="bad">Alguém da dupla dirige por muitas horas em estrada do interior: cansaço e risco de acidente.</li>
-              <li class="bad">A volta ao ponto de retirada aumenta a quilometragem no fim do campo.</li></ul></div>
-            <div class="pcc"><h3>Ônibus + táxi local</h3><ul>
-              <li class="ok">Mais barato em algumas regiões e ninguém precisa dirigir.</li>
-              <li class="ok">Preços reais da Buser nos trechos que ela vende, atualizados a cada 2 dias.</li>
-              <li class="bad">Leva de 30% a 70% mais tempo; muitas linhas têm uma saída por dia.</li>
-              <li class="bad">Há trechos sem linha (táxi não incluído) e pouca margem para remarcar uma visita.</li></ul></div>
-          </div></details>
       </div>
       <div class="card">
         <h2>Resumo da seleção</h2>
@@ -250,6 +240,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
         <h2 style="color:var(--ink)">Como o cálculo é feito</h2>
         <div class="prem"><div><i>🏠</i><b>Ponto de partida</b>Todas as equipes saem de São Paulo. Cada pessoa tem as suas passagens; o carro é um por equipe.</div><div><i>🧳</i><b>Ficam no estado</b>uma ida em 11/01 e uma volta em 29/01, com hotel e alimentação também nos fins de semana. O carro é sempre retirado e devolvido no mesmo lugar: no Nordeste a dupla sai e volta por Teresina, no Sudeste por Confins, e no Sul usa um carro em Passo Fundo e outro em Cascavel. Não há taxa de devolução em outra cidade.</div><div><i>🔁</i><b>Voltam toda semana</b>três idas e voltas (segunda a sexta), sem hotel nem alimentação nos fins de semana.</div><div><i>🧮</i><b>Como soma</b>Total da região = passagens × pessoas + hotel × noites × pessoas + alimentação × dias × pessoas + (carro + seguro) × dias.</div><div><i>🏨</i><b>Hotel</b>R$ 400 por noite é um valor conservador. As 3 diárias já cotadas (planilha 06) vão de R$ 205 a R$ 309; use o botão ao lado do hotel para simular com a média (R$ 240).</div><div><i>🚗</i><b>Carro e o que não entra</b>Carro (R$ 300 por dia, com combustível) e seguro do carro (R$ 80 por dia, obrigatório: proteção do carro e de terceiros) são estimativas; confira na cotação da locadora. Não inclui seguro viagem das pessoas, EPI nem diárias de pessoal.</div></div>
       </div>
+      </details>
     </main>
   </div>
   <div class="foot">Hotel, alimentação e carro: planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Google Voos, 14/12/2026 às 07:03, tarifa básica (não flexível) · FGV Projetos</div>
@@ -545,16 +536,28 @@ upd();
 </script>
 <div id="mbar"><span>Total da seleção<br><b id="mtot">–</b></span><button type="button" id="mgo">Ajustar ↑</button></div>
 <script>/*ORC-1412*/
-(function(){const tt=(m)=>regTotal(S,()=>({p:2,m}));
- function pc(){try{const f=tt("fica"),v=tt("volta"),d=Math.abs(v-f),ok=f<=v;
-  document.getElementById("pcFica").textContent=BRL(f);document.getElementById("pcVolta").textContent=BRL(v);
-  document.querySelectorAll(".pcCusto").forEach(e=>e.remove());
-  const li=(id,h)=>{const e=document.createElement("li");e.className="pcCusto";e.innerHTML=h;const u=document.getElementById(id);u.insertBefore(e,u.firstChild)};
-  const fT="só uma ida e uma volta de avião por pessoa, mas paga hotel e alimentação também nos fins de semana";
-  const vT="três idas e voltas de avião por pessoa, mas sem hotel e alimentação nos fins de semana e com menos dias de carro";
-  if(ok){li("pcFP",`<b>Mais barato no total: ${BRL(d)} a menos</b> (${fT}).`);li("pcVC",`<b>Mais caro no total: ${BRL(d)} a mais</b> (${vT}).`)}
-  else{li("pcVP",`<b>Mais barato no total: ${BRL(d)} a menos</b> (${vT}).`);li("pcFC",`<b>Mais caro no total: ${BRL(d)} a mais</b> (${fT}).`)}}catch(e){}}
- const u0=upd;upd=function(a){u0(a);pc()};pc();})();
+(function(){
+ const tot=(m,t)=>REG.reduce((s,r)=>s+calc(r,2,m,Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m,t}})})).total,0);
+ function pc(){try{
+  const v={};document.querySelectorAll("#decisao .dc").forEach(c=>{const x=tot(c.dataset.m,c.dataset.t);v[c.dataset.m+c.dataset.t]=x;c.querySelector(".dv").textContent=BRL(x)});
+  const A=v.ficacarro,B=v.voltacarro,C=v.voltaonibus;
+  const dif=(x,y)=>x<y?`${BRL(y-x)} a menos`:`${BRL(x-y)} a mais`;
+  document.querySelectorAll("#decisao .dc").forEach(c=>{const x=v[c.dataset.m+c.dataset.t],cu=c.querySelector(".dcusto"),dd=c.querySelector(".dd");
+   if(c.dataset.m==="fica"){dd.textContent=`${dif(x,B)} que B`;cu.innerHTML=x>B?`<b>A mais cara:</b> ${BRL(x-B)} acima de B.`:`<b>Ficou mais barata que B</b> com os valores atuais.`}
+   else if(c.dataset.t==="carro"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: o hotel e a alimentação dos fins de semana custam mais que os voos extras.`:`<b>Mais cara que A</b> com os valores atuais.`}
+   else{dd.textContent=`${dif(x,B)} que B`;cu.innerHTML=`<b>O menor valor calculado</b>, mas veja os contras.`}});
+  document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
+  document.getElementById("dRec").innerHTML=B<=A
+   ?`<b>Recomendação: B, voltar toda semana de carro.</b> Custa ${BRL(A-B)} a menos que A, mantém o acesso de carro a todos os municípios e o descanso semanal reduz o risco para as duplas. C fica como plano de contingência numa região, porque o valor não cobre os trechos sem linha.`
+   :`<b>Atenção:</b> com os valores atuais, B (${BRL(B)}) ficou mais cara que A (${BRL(A)}); a recomendação de B precisa ser revista.`;
+  document.getElementById("dBase").textContent=`Premissas: hotel ${BRL(S.hotel)} por noite (conservador; as 3 diárias cotadas vão de R$ 205 a R$ 309), alimentação ${BRL(S.alim)} por dia, carro ${BRL(S.carro)} + seguro ${BRL(S.seg)} por dia, sempre devolvido onde foi retirado. Passagens: Google Voos, tarifa básica. Em B e C, hotel por 12 noites e carro por 15 dias; em A, 18 noites e 19 dias.`;
+ }catch(e){}}
+ const u0=upd;upd=function(a){u0(a);pc()};pc();
+ /* links para algo dentro dos detalhes recolhidos: abre os detalhes antes de rolar */
+ document.addEventListener("click",function(e){const a=e.target.closest('a[href^="#"],[data-go],button');if(!a)return;
+  const id=(a.getAttribute("href")||"").slice(1)||(a.dataset.go==="ex"?"exCard":"");const d=document.querySelector("details.mais");
+  if(d&&!d.open&&((id&&d.querySelector("#"+CSS.escape(id)))||/passo a passo/i.test(a.textContent)))d.open=true},true);
+})();
 </script>
 </body>
 </html>
