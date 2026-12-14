@@ -277,7 +277,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
         </div>
       </div>
       <details class="mais"><summary>Ver detalhes: total por região, ajustes, passagens e premissas</summary>
-      <div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 14/12/2026 às 07:03</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 5% cobre parte disso. Só voos de Guarulhos (GRU) e Congonhas (CGH); Viracopos não é considerado. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel, Passo Fundo → Maringá.</div><p style="display:none"></p>
+      <div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última verificação em 14/12/2026 às 16:05</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 5% cobre parte disso. Só voos de Guarulhos (GRU) e Congonhas (CGH); Viracopos não é considerado. Sem resultado nesta verificação (mantido o último valor): Passo Fundo → Cascavel.</div><p style="display:none"></p>
       <div class="guia" aria-label="Como usar">
         <a href="#presets" data-go="aside"><b class="n">1</b><b>Escolha o cenário</b><span>Sempre em duplas: ficam 3 semanas ou voltam toda semana. Vale para todas as regiões, ou região por região nos cards.</span></a>
         <a href="#hotel" data-go="aside"><b class="n">2</b><b>Ajuste os valores</b><span>Hotel, alimentação, carro, reserva e o preço de cada passagem. Tudo recalcula na hora.</span></a>
@@ -328,7 +328,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
       </details>
     </main>
   </div>
-  <div class="foot">Hotel, alimentação e carro: planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Google Voos, 14/12/2026 às 07:03, tarifa básica (não flexível) · FGV Projetos</div>
+  <div class="foot">Hotel, alimentação e carro: planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Google Voos, 14/12/2026 às 16:05, tarifa básica (não flexível) · FGV Projetos</div>
 </div>
 
 <script>
@@ -338,48 +338,48 @@ const M=v=>(v>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+"
 const DEC=(o,d,dt)=>`https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${encodeURIComponent(`one way flights from ${o==='SAO'?'GRU or CGH':o} to ${d==='SAO'?'GRU or CGH':d} on ${dt}`)}`;
 
 const LEGS=[
- ["sp_imp","SP → Imperatriz","SAO","IMP","2027-01-11",949,949,""],
- ["imp_sp","Imperatriz → SP","IMP","SAO","2027-01-29",612,612,""],
- ["sp_pmw","SP → Palmas","SAO","PMW","2027-01-11",594,594,""],
- ["pmw_sp","Palmas → SP","PMW","SAO","2027-01-29",489,489,""],
- ["imp_pmw","Imperatriz → Palmas","IMP","PMW","2027-01-23",1574,1574,""],
+ ["sp_imp","SP → Imperatriz","SAO","IMP","2027-01-11",876,876,""],
+ ["imp_sp","Imperatriz → SP","IMP","SAO","2027-01-29",804,804,""],
+ ["sp_pmw","SP → Palmas","SAO","PMW","2027-01-11",435,435,""],
+ ["pmw_sp","Palmas → SP","PMW","SAO","2027-01-29",530,530,""],
+ ["imp_pmw","Imperatriz → Palmas","IMP","PMW","2027-01-23",1127,1127,""],
  ["sp_pnz","SP → Petrolina","SAO","PNZ","2027-01-11",675,675,""],
- ["pnz_sp","Petrolina → SP","PNZ","SAO","2027-01-29",859,859,""],
- ["sp_the","SP → Teresina","SAO","THE","2027-01-11",736,736,""],
- ["the_sp","Teresina → SP","THE","SAO","2027-01-29",808,808,""],
- ["sp_gyn","SP → Goiânia","SAO","GYN","2027-01-11",259,259,""],
- ["gyn_sp","Goiânia → SP","GYN","SAO","2027-01-29",245,245,""],
- ["sp_cnf","SP → Confins (BH)","SAO","CNF","2027-01-11",375,375,""],
- ["cnf_sp","Confins (BH) → SP","CNF","SAO","2027-01-29",356,356,""],
- ["sp_udi","SP → Uberlândia","SAO","UDI","2027-01-11",254,254,""],
+ ["pnz_sp","Petrolina → SP","PNZ","SAO","2027-01-29",1019,1019,""],
+ ["sp_the","SP → Teresina","SAO","THE","2027-01-11",887,887,""],
+ ["the_sp","Teresina → SP","THE","SAO","2027-01-29",792,792,""],
+ ["sp_gyn","SP → Goiânia","SAO","GYN","2027-01-11",285,285,""],
+ ["gyn_sp","Goiânia → SP","GYN","SAO","2027-01-29",408,408,""],
+ ["sp_cnf","SP → Confins (BH)","SAO","CNF","2027-01-11",369,369,""],
+ ["cnf_sp","Confins (BH) → SP","CNF","SAO","2027-01-29",353,353,""],
+ ["sp_udi","SP → Uberlândia","SAO","UDI","2027-01-11",293,293,""],
  ["udi_sp","Uberlândia → SP","UDI","SAO","2027-01-29",231,231,""],
  ["sp_pfb","SP → Passo Fundo","SAO","PFB","2027-01-11",191,191,""],
- ["pfb_sp","Passo Fundo → SP","PFB","SAO","2027-01-29",247,247,""],
- ["sp_cac","SP → Cascavel","SAO","CAC","2027-01-11",377,377,""],
- ["cac_sp","Cascavel → SP","CAC","SAO","2027-01-29",282,282,""],
- ["sp_mgf","SP → Maringá","SAO","MGF","2027-01-11",292,292,""],
+ ["pfb_sp","Passo Fundo → SP","PFB","SAO","2027-01-29",400,400,""],
+ ["sp_cac","SP → Cascavel","SAO","CAC","2027-01-11",469,469,""],
+ ["cac_sp","Cascavel → SP","CAC","SAO","2027-01-29",386,386,""],
+ ["sp_mgf","SP → Maringá","SAO","MGF","2027-01-11",301,301,""],
  ["mgf_sp","Maringá → SP","MGF","SAO","2027-01-29",286,286,""],
- ["pfb_cac","Passo Fundo → Cascavel","PFB","CAC","2027-01-17",624,624,"sem voo direto: soma das passagens Passo Fundo→SP e SP→Cascavel, cotadas para 29/01 e 11/01"],
+ ["pfb_cac","Passo Fundo → Cascavel","PFB","CAC","2027-01-17",869,869,"sem voo direto: soma das passagens Passo Fundo→SP e SP→Cascavel, cotadas para 29/01 e 11/01"],
  ["imp_sp22","Imperatriz → SP (22/01)","IMP","SAO","2027-01-22",612,612,""],
  ["sp_pmw25","SP → Palmas (25/01)","SAO","PMW","2027-01-25",564,564,""],
  ["udi_sp15","Uberlândia → SP (15/01)","UDI","SAO","2027-01-15",231,231,""],
- ["sp_cnf18","SP → Confins (18/01)","SAO","CNF","2027-01-18",370,370,""],
- ["pfb_mgf","Passo Fundo → Maringá","PFB","MGF","2027-01-17",539,539,"sem voo direto: soma das passagens Passo Fundo→SP e SP→Maringá, cotadas para 29/01 e 11/01"],
+ ["sp_cnf18","SP → Confins (18/01)","SAO","CNF","2027-01-18",369,369,""],
+ ["pfb_mgf","Passo Fundo → Maringá","PFB","MGF","2027-01-17",701,701,"sem voo direto: soma das passagens Passo Fundo→SP e SP→Maringá, cotadas para 29/01 e 11/01"],
  ["imp_sp15","Imperatriz → SP (15/01)","IMP","SAO","2027-01-15",1077,1077,""],
  ["sp_imp18","SP → Imperatriz (18/01)","SAO","IMP","2027-01-18",781,781,""],
  ["pnz_sp15","Petrolina → SP (15/01)","PNZ","SAO","2027-01-15",777,777,""],
  ["sp_the18","SP → Teresina (18/01)","SAO","THE","2027-01-18",620,620,""],
  ["the_sp22","Teresina → SP (22/01)","THE","SAO","2027-01-22",792,792,""],
  ["sp_the25","SP → Teresina (25/01)","SAO","THE","2027-01-25",532,532,""],
- ["gyn_sp15","Goiânia → SP (15/01)","GYN","SAO","2027-01-15",283,283,""],
+ ["gyn_sp15","Goiânia → SP (15/01)","GYN","SAO","2027-01-15",621,621,""],
  ["sp_gyn18","SP → Goiânia (18/01)","SAO","GYN","2027-01-18",259,259,""],
- ["gyn_sp22","Goiânia → SP (22/01)","GYN","SAO","2027-01-22",265,265,""],
+ ["gyn_sp22","Goiânia → SP (22/01)","GYN","SAO","2027-01-22",320,320,""],
  ["sp_gyn25","SP → Goiânia (25/01)","SAO","GYN","2027-01-25",230,230,""],
  ["cnf_sp22","Confins (BH) → SP (22/01)","CNF","SAO","2027-01-22",353,353,""],
  ["sp_cnf25","SP → Confins (BH) (25/01)","SAO","CNF","2027-01-25",369,369,""],
- ["pfb_sp15","Passo Fundo → SP (15/01)","PFB","SAO","2027-01-15",278,278,""],
- ["sp_cac18","SP → Cascavel (18/01)","SAO","CAC","2027-01-18",308,308,""],
- ["cac_sp22","Cascavel → SP (22/01)","CAC","SAO","2027-01-22",282,282,""],
+ ["pfb_sp15","Passo Fundo → SP (15/01)","PFB","SAO","2027-01-15",761,761,""],
+ ["sp_cac18","SP → Cascavel (18/01)","SAO","CAC","2027-01-18",377,377,""],
+ ["cac_sp22","Cascavel → SP (22/01)","CAC","SAO","2027-01-22",386,386,""],
  ["sp_mgf25","SP → Maringá (25/01)","SAO","MGF","2027-01-25",290,290,""]
 ].map(([id,n,o,d,dt,b,f,obs])=>({id,n,o,d,dt,b,f,obs}));
 const L0=Object.fromEntries(LEGS.map(l=>[l.id,{b:l.b,f:l.f}]));
@@ -591,7 +591,7 @@ function renderEx(){
       b.onclick=()=>{S.ex=k;upd(true);document.getElementById("exCard").scrollIntoView({behavior:"smooth",block:"start"})};c.appendChild(b)}});
   const IC={pas:"✈️",hotel:"🏨",alim:"🍽️",carro:"🚗",drop:"🔁",onib:"🚌",local:"🚕"};
   const RES="#9aa5ad", COR=k=>(CAT.find(c=>c[0]===k)||[0,0,RES])[2];
-  const PLAN="planilha 07, v3", ALT="valor alterado no simulador", QUANDO="14/12/2026 às 07:03";
+  const PLAN="planilha 07, v3", ALT="valor alterado no simulador", QUANDO="14/12/2026 às 16:05";
   const q={}; (st.m==="par"?r.par.teams:[legsOf(r,st.m,st.t==="onibus"&&BUS[r.k]&&BUS[r.k][st.m])]).forEach(l=>Object.entries(l).forEach(([id,n])=>q[id]=(q[id]||0)+n));
   const pp=st.p, eq=o.teams, quem=st.p===2?"dupla":"trio";
   const rows=Object.entries(q).map(([id,n])=>{const l=LEGS.find(x=>x.id===id), v=LP[id][t];
@@ -638,7 +638,7 @@ function renderCmp(){
     (cur?"":`<div class="r cur"><div>Sua seleção (região por região)</div><div class="b" style="width:${Math.min(100,sel/mx*100)}%"></div><div class="v">${BRL(sel)}</div></div>`);
 }
 function renderHot(){document.querySelectorAll(".hbtn button").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.hotel))}
-const HOT={"m": 240, "min": 205, "max": 309, "n": 3}, HIST={"imp_pmw": [["2026-12-10", 1574], ["2026-12-11", 1574], ["2026-12-14", 1574]], "sp_imp": [["2026-12-10", 1124], ["2026-12-11", 1124], ["2026-12-14", 949]], "imp_sp": [["2026-12-10", 601], ["2026-12-11", 601], ["2026-12-14", 612]], "sp_pmw": [["2026-12-10", 473], ["2026-12-11", 615], ["2026-12-14", 594]], "pmw_sp": [["2026-12-10", 449], ["2026-12-11", 449], ["2026-12-14", 489]], "sp_pnz": [["2026-12-10", 675], ["2026-12-11", 510], ["2026-12-14", 675]], "pnz_sp": [["2026-12-10", 896], ["2026-12-11", 896], ["2026-12-14", 859]], "sp_the": [["2026-12-10", 796], ["2026-12-11", 977], ["2026-12-14", 736]], "the_sp": [["2026-12-10", 892], ["2026-12-11", 892], ["2026-12-14", 808]], "sp_gyn": [["2026-12-10", 607], ["2026-12-11", 607], ["2026-12-14", 259]], "gyn_sp": [["2026-12-10", 487], ["2026-12-11", 408], ["2026-12-14", 245]], "sp_cnf": [["2026-12-10", 346], ["2026-12-11", 385], ["2026-12-14", 375]], "cnf_sp": [["2026-12-10", 317], ["2026-12-11", 356], ["2026-12-14", 356]], "sp_udi": [["2026-12-10", 254], ["2026-12-11", 293], ["2026-12-14", 254]], "udi_sp": [["2026-12-10", 231], ["2026-12-11", 231], ["2026-12-14", 231]], "sp_pfb": [["2026-12-10", 191], ["2026-12-11", 191], ["2026-12-14", 191]], "pfb_sp": [["2026-12-10", 247], ["2026-12-11", 348], ["2026-12-14", 247]], "sp_cac": [["2026-12-10", 377], ["2026-12-11", 377], ["2026-12-14", 377]], "cac_sp": [["2026-12-10", 282], ["2026-12-11", 386], ["2026-12-14", 282]], "sp_mgf": [["2026-12-10", 292], ["2026-12-11", 559], ["2026-12-14", 292]], "mgf_sp": [["2026-12-10", 286], ["2026-12-11", 286], ["2026-12-14", 286]]};
+const HOT={"m": 240, "min": 205, "max": 309, "n": 3}, HIST={"imp_pmw": [["2026-12-10", 1574], ["2026-12-11", 1574], ["2026-12-14", 1127]], "sp_imp": [["2026-12-10", 1124], ["2026-12-11", 1124], ["2026-12-14", 876]], "imp_sp": [["2026-12-10", 601], ["2026-12-11", 601], ["2026-12-14", 804]], "sp_pmw": [["2026-12-10", 473], ["2026-12-11", 615], ["2026-12-14", 435]], "pmw_sp": [["2026-12-10", 449], ["2026-12-11", 449], ["2026-12-14", 530]], "sp_pnz": [["2026-12-10", 675], ["2026-12-11", 510], ["2026-12-14", 675]], "pnz_sp": [["2026-12-10", 896], ["2026-12-11", 896], ["2026-12-14", 1019]], "sp_the": [["2026-12-10", 796], ["2026-12-11", 977], ["2026-12-14", 887]], "the_sp": [["2026-12-10", 892], ["2026-12-11", 892], ["2026-12-14", 792]], "sp_gyn": [["2026-12-10", 607], ["2026-12-11", 607], ["2026-12-14", 285]], "gyn_sp": [["2026-12-10", 487], ["2026-12-11", 408], ["2026-12-14", 408]], "sp_cnf": [["2026-12-10", 346], ["2026-12-11", 385], ["2026-12-14", 369]], "cnf_sp": [["2026-12-10", 317], ["2026-12-11", 356], ["2026-12-14", 353]], "sp_udi": [["2026-12-10", 254], ["2026-12-11", 293], ["2026-12-14", 293]], "udi_sp": [["2026-12-10", 231], ["2026-12-11", 231], ["2026-12-14", 231]], "sp_pfb": [["2026-12-10", 191], ["2026-12-11", 191], ["2026-12-14", 191]], "pfb_sp": [["2026-12-10", 247], ["2026-12-11", 348], ["2026-12-14", 400]], "sp_cac": [["2026-12-10", 377], ["2026-12-11", 377], ["2026-12-14", 469]], "cac_sp": [["2026-12-10", 282], ["2026-12-11", 386], ["2026-12-14", 386]], "sp_mgf": [["2026-12-10", 292], ["2026-12-11", 559], ["2026-12-14", 301]], "mgf_sp": [["2026-12-10", 286], ["2026-12-11", 286], ["2026-12-14", 286]], "imp_sp22": [["2026-12-14", 612]], "sp_pmw25": [["2026-12-14", 564]], "udi_sp15": [["2026-12-14", 231]], "sp_cnf18": [["2026-12-14", 369]], "pfb_mgf": [["2026-12-14", 764]], "imp_sp15": [["2026-12-14", 1077]], "sp_imp18": [["2026-12-14", 781]], "pnz_sp15": [["2026-12-14", 777]], "sp_the18": [["2026-12-14", 620]], "the_sp22": [["2026-12-14", 792]], "sp_the25": [["2026-12-14", 532]], "gyn_sp15": [["2026-12-14", 621]], "sp_gyn18": [["2026-12-14", 259]], "gyn_sp22": [["2026-12-14", 320]], "sp_gyn25": [["2026-12-14", 230]], "cnf_sp22": [["2026-12-14", 353]], "sp_cnf25": [["2026-12-14", 369]], "pfb_sp15": [["2026-12-14", 761]], "sp_cac18": [["2026-12-14", 377]], "cac_sp22": [["2026-12-14", 386]], "sp_mgf25": [["2026-12-14", 290]]};
 function spark(id){const h=HIST[id]||[];if(h.length<2)return `<span class="spk">${h.length?"desde "+DMY(h[0][0]):"—"}</span>`;
   const v=h.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v),W=70,H=20,P=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(b===a?H/2:H-(y-a)/(b-a)*H).toFixed(1)}`).join(" ");
   const ult=v[v.length-1],ant=v[v.length-2],s=ult>ant?"▲":ult<ant?"▼":"=";
