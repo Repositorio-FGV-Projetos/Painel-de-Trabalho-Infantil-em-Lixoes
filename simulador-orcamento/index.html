@@ -141,6 +141,50 @@ details.sub{margin:8px 0}details.sub>summary{cursor:pointer;font-weight:600;font
 details.sub[open]>summary{margin-bottom:8px}
 @media print{details.mais:not([open]),details.sub:not([open]){display:none}}
 </style>
+<style id="visual1412">
+/* 14/12: identidade do site (fundo #dde5ec, marinho e dourado), tipografia arejada, menos ruído */
+:root{--bg:#dde5ec;--card:#f6f9fb;--ink:#0f2233;--mute:#44586a;--line:#c3d0da;--blue:#123f5e;--blue2:#e2ebf2;--acc:#9a6a00;
+ --ok:#1d7a4a;--navy:#0A2E3D;--gold:#f2c230;--c1:#123f5e;--c2:#5b8fb8;--c3:#e0a93a;--c4:#7f92a4}
+body{font-size:15.5px;line-height:1.55;background:var(--bg)}
+.wrap{max-width:1320px;padding:24px 28px 64px}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:26px 32px 24px;border-bottom:4px solid var(--gold);box-shadow:0 4px 14px rgba(10,46,61,.18)}
+.hero .kick{color:var(--gold);letter-spacing:.1em}
+.hero h1{color:#fff;font-size:32px;margin:6px 0 8px;letter-spacing:-.015em}
+.hero .sub{color:#c8d7e2;max-width:860px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 2px 6px rgba(11,47,71,.08)}
+.card h2,#decisao h2{font-size:21px;color:var(--navy);letter-spacing:-.01em;margin-bottom:10px}
+.note{color:var(--mute)}
+.side input[type=range]{display:none}
+.side .row{margin:10px 0}
+.num input{background:#fff;border-color:var(--line)}
+.total{color:var(--navy)}
+.pre{background:#fff;border-color:var(--line)}.pre.on{border-color:var(--navy);background:var(--blue2)}
+.seg{background:#fff}.seg button.on{background:var(--navy)}
+.btn{background:#fff;border-color:var(--navy);color:var(--navy)}.btn:hover{background:var(--blue2)}
+.hbtn button.on{background:var(--navy)}
+.kpi,.prem div,.guia a{background:#fff}
+.dg{gap:16px}
+.dc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;display:flex;flex-direction:column}
+.dc h3{font-size:16.5px;color:var(--navy)}
+.dk{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dc .dk{font-size:0}.dc .dk::before{content:attr(data-l);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue2);color:var(--navy);font-size:14px;font-weight:800}
+.dc.rec .dk::before{background:var(--gold);color:#1A1200}
+.badge{font-size:12px!important;background:var(--gold);color:#1A1200;font-weight:700}
+.dv{font-size:32px;color:var(--navy);margin-top:8px;letter-spacing:-.02em}
+.dd{font-size:13px;margin-bottom:6px}
+.dc ul{font-size:14px;line-height:1.5;margin-bottom:8px}.dc li{margin:3px 0}
+.dc.rec{border:2px solid var(--navy);box-shadow:0 0 0 4px rgba(242,194,48,.5)}
+.pcl{font-size:12px;margin-top:8px}
+.drec{background:#e8eff5;border-left:5px solid var(--gold);font-size:15px;padding:12px 16px;color:var(--ink)}
+#obTab th{white-space:nowrap}#obTab td:nth-child(4){white-space:nowrap}
+#obTab td:last-child,#obTab th:last-child{text-align:left;font-size:13px;white-space:normal;max-width:360px}
+.obq>div{background:#fff;font-size:13.5px;padding:10px 12px}
+details.mais>summary,details.sub>summary{background:#fff;color:var(--navy);border-color:var(--line)}
+details.mais>summary{font-size:16px;padding:12px 16px}
+.foot{color:var(--mute)}
+@media (max-width:900px){.side{order:2}.grid>main{order:1}.wrap{padding:14px 12px 70px}.hero{padding:18px 18px 16px}.hero h1{font-size:24px}.card{padding:16px}.dv{font-size:28px}.obq{grid-template-columns:1fr}}
+@media print{body{background:#fff}.hero{box-shadow:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -181,7 +225,7 @@ details.sub[open]>summary{margin-bottom:8px}
     <main>
       <div class="card" id="decisao">
         <h2>Qual curso de ação seguir</h2>
-        <p class="note" style="margin-top:-6px">Custo total das viagens de janeiro nas 5 regiões, sempre em duplas, com reserva de <span class="dRes"></span>. Os valores mudam junto com o painel à esquerda.</p>
+        <p class="note" style="margin-top:-6px">Custo total das viagens de janeiro nas 5 regiões, sempre em duplas, com reserva de <span class="dRes"></span>. Os valores mudam junto com o painel de ajustes.</p>
         <div class="dg">
           <div class="dc" data-m="fica" data-t="carro"><p class="dk">A</p><h3>Ficam 3 semanas, de carro</h3><div class="dv"></div><div class="dd"></div>
             <p class="pcl ok">A favor</p><ul><li>Semana inteira em campo: segunda e sexta não se perdem em aeroporto.</li><li>Só 2 voos por pessoa: menos risco de atraso ou cancelamento.</li><li>Continuidade com os municípios para remarcar visitas.</li></ul>
@@ -340,7 +384,7 @@ document.getElementById("copy").onclick=async()=>{const u=shareURL(),m=document.
   try{await navigator.clipboard.writeText(u);m.textContent="Link copiado. Quem abrir vê exatamente esta simulação."}catch(e){m.textContent=u}};
 document.getElementById("print").onclick=()=>window.print();
 
-const CAT=[["pas","Passagens","var(--c1)"],["hotel","Hotel","var(--c2)"],["alim","Alimentação","var(--c3)"],["carro","Carro","var(--c4)"],["drop","Devolução do carro","var(--c5)"],["onib","Ônibus rodoviário","#2f7d4f"],["local","Táxi local","#8a6fb0"]];
+const CAT=[["pas","Passagens","var(--c1)"],["hotel","Hotel","var(--c2)"],["alim","Alimentação","var(--c3)"],["carro","Carro","var(--c4)"],["onib","Ônibus rodoviário","#2f7d4f"],["local","Táxi local","#8a6fb0"]];
 const fare=(legs,t)=>Object.entries(legs).reduce((s,[id,q])=>s+q*LP[id][t],0);
 
 const legsOf=(r,m,bu)=>(bu&&bu.legs)||r[m].legs;
@@ -570,6 +614,7 @@ upd();
    h+=`<tr><td>${r.nome}</td><td>${BRL(c)}</td><td>${b==null?"só carro":BRL(b)}</td><td class="${b==null?"":(b<c?"dn":"up")}">${b==null?"–":(b<c?"−":"+")+BRL(Math.abs(b-c))}</td><td class="uses" style="white-space:normal">${OBS[r.k]||""}</td></tr>`});
   h+=`<tr class="tot"><td>Total</td><td>${BRL(tc)}</td><td>${BRL(tb)}</td><td class="${tb<tc?"dn":"up"}">${(tb<tc?"−":"+")+BRL(Math.abs(tb-tc))}</td><td class="uses">ônibus sem o táxi dos trechos sem linha</td></tr></tbody>`;
   document.getElementById("obTab").innerHTML=h;
+  {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
    ?`<b>Recomendação: B, voltar toda semana de carro.</b> Custa ${BRL(A-B)} a menos que A, mantém o acesso de carro a todos os municípios e o descanso semanal reduz o risco para as duplas. C fica como plano de contingência numa região, porque o valor não cobre os trechos sem linha.`
@@ -577,6 +622,9 @@ upd();
   document.getElementById("dBase").textContent=`Premissas: hotel ${BRL(S.hotel)} por noite (conservador; as 3 diárias cotadas vão de R$ 205 a R$ 309), alimentação ${BRL(S.alim)} por dia, carro ${BRL(S.carro)} + seguro ${BRL(S.seg)} por dia, sempre devolvido onde foi retirado. Passagens: Google Voos, tarifa básica. Em B e C, hotel por 12 noites e carro por 15 dias; em A, 18 noites e 19 dias.`;
  }catch(e){}}
  const u0=upd;upd=function(a){u0(a);pc()};pc();
+ (function(){const w=document.querySelector(".wrap"),k=w&&w.querySelector(":scope>.kick"),h=w&&w.querySelector(":scope>h1"),sb=w&&w.querySelector(":scope>.sub");
+  if(k&&h){const d=document.createElement("header");d.className="hero";w.insertBefore(d,k);d.append(k,h);if(sb)d.append(sb)}
+  document.querySelectorAll("#decisao .dk").forEach(e=>{e.dataset.l=e.firstChild.textContent.trim()})})();
  /* detalhes enxutos: cada bloco vira um sub-bloco recolhido; o que repete a decisão fica escondido */
  const mais=document.querySelector("details.mais");
  if(mais){
