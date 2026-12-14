@@ -3367,7 +3367,7 @@ var nD=Object.keys(duplas).length,dias=Math.round((dt(CI)-hoje)/DAY);
 var orc="R$ "+(ORC/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil";
 var rx='<div><b>'+nAc+' de '+tot+'</b><span>municípios confirmados</span><small>prefeitura com acordo fechado</small></div>'+
  '<div><b>'+nD+' de 5</b><span>equipes alocadas</span><small>uma por região</small></div>'+
- '<div><b>'+orc+'</b><span>orçamento previsto das viagens</span><small>duplas, 3 semanas, com reserva de 5% · passagens do Google Voos, 14/12/2026 às 16:58</small></div>'+
+ '<div><b>'+orc+'</b><span>orçamento previsto das viagens</span><small>duplas, 3 semanas, com reserva de 5% · passagens do Google Voos, 14/12/2026 às 17:12</small></div>'+
  '<div><b>'+(dias>0?dias:(hoje<=dt(CF)?"em campo":"concluída"))+'</b><span>'+(dias>0?"dias até a coleta":"coleta")+'</span><small>início em '+br(dt(CI))+'/'+CI.slice(0,4)+'</small></div>';
 document.querySelectorAll("[data-rx]").forEach(function(x){x.innerHTML=rx});
 /* rumo ao P2 */
