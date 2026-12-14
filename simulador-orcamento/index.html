@@ -133,6 +133,9 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 .obq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.obq>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:12.5px;line-height:1.4}.obq b{display:block;font-size:13px;margin-bottom:2px}
 #obTab td.dn{color:#0E6B3A;font-weight:700}#obTab td.up{color:#A3231C;font-weight:700}
 @media (max-width:900px){.obq{grid-template-columns:1fr 1fr}}
+.exp{width:74px;text-align:right;font:inherit;font-size:12.5px;padding:1px 4px;border:1px solid #c3d0da;border-radius:5px;background:#fff}
+.exl{color:#123f5e;font-weight:600;text-decoration:none;white-space:nowrap}.exl:hover{text-decoration:underline}
+ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 details.mais{margin-top:16px}
 details.mais>summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
 details.mais[open]>summary{margin-bottom:12px}
@@ -534,13 +537,13 @@ function renderEx(){
   const q={}; (st.m==="par"?r.par.teams:[legsOf(r,st.m,st.t==="onibus"&&BUS[r.k]&&BUS[r.k][st.m])]).forEach(l=>Object.entries(l).forEach(([id,n])=>q[id]=(q[id]||0)+n));
   const pp=st.p, eq=o.teams, quem=st.p===2?"dupla":"trio";
   const rows=Object.entries(q).map(([id,n])=>{const l=LEGS.find(x=>x.id===id), v=LP[id][t];
-    return ["Passagem "+l.n, `${n>1?n+(st.m==="par"?" equipes × ":" viagens × "):""}${pp} pessoas × ${BRL(v)} · voo de ${DMY(l.dt)}`+(l.obs?` · ${l.obs}`:""),
+    return ["Passagem "+l.n, `${n>1?n+(st.m==="par"?" equipes × ":" viagens × "):""}${pp} pessoas × R$ <input class="exp" type="number" min="0" step="1" data-id="${id}" value="${Math.round(v)}" title="Preço por pessoa: mude para simular"> · voo de ${DMY(l.dt)} · <a class="exl" href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">conferir no Google Voos ↗</a>`+(l.obs?` · ${l.obs}`:""),
       LP[id][t]!==L0[id][t]?ALT:"Google Voos, "+QUANDO, n*pp*v,"pas"]});
   rows.push(["Hotel",`${D.n} noites × ${o.people} pessoas × ${BRL(S.hotel)} por noite`,S.hotel!==DEF.hotel?(S.hotel===HOT.m?`média das cotações (planilha 06)`:ALT):PLAN,o.hotel,"hotel"]);
   rows.push(["Alimentação (diária)",`${D.a} dias × ${o.people} pessoas × ${BRL(S.alim)} por dia`,S.alim!==DEF.alim?ALT:PLAN,o.alim,"alim"]);
   if(o.carro>0)rows.push(["Carro alugado, com combustível e seguro",`${D.c} dias × ${eq} carro${eq>1?"s":""} × (${BRL(S.carro)} + ${BRL(S.seg)} de seguro) por dia; retirado e devolvido no mesmo lugar`,S.carro!==DEF.carro?ALT:PLAN,o.carro,"carro"]);
   if(o.drop>0)rows.push(["Devolução do carro em outra cidade","taxa única",PLAN+" (estimativa)",o.drop,"drop"]);
-  if(o.onib>0)rows.push(["Ônibus rodoviário entre municípios",`${o.people} pessoas`,BUS_FONTE,o.onib,"onib"]);
+  if(o.onib>0)rows.push(["Ônibus rodoviário entre municípios",`${o.people} pessoas × ${BRL(o.onib/o.people)} por pessoa, pelos trechos abaixo`+`<ul class="exb">${BL.filter(x=>x[0]===r.k&&!(st.m==="fica"&&/quem volta/.test(x[6]))).map(([k2,n2,oo,dd,p2,h2,ob2])=>`<li>${n2} · <b>${/^[0-9]/.test(p2)?"R$ "+p2:p2}</b>${h2&&h2!=="–"?" · "+h2:""}${ob2?" · "+ob2:""} · <a class="exl" href="https://www.buson.com.br/passagem-de-onibus/${oo}/${dd}" target="_blank" rel="noopener">Buson ↗</a> <a class="exl" href="https://www.buser.com.br/onibus/${oo}/${dd}" target="_blank" rel="noopener">Buser ↗</a></li>`).join("")}</ul>`,BUS_FONTE,o.onib,"onib"]);
   if(o.local>0)rows.push(["Táxi local",`${D.c} dias × ${BRL(S.local)}`,"estimativa",o.local,"local"]);
   const td="padding:7px 8px;border-top:1px solid var(--line)", R="text-align:right;white-space:nowrap";
   let h=`<thead><tr style="text-align:left"><th style="padding:7px 8px">Item e cálculo</th><th style="padding:7px 8px">Fonte do valor</th><th style="padding:7px 8px;${R}">Valor</th></tr></thead><tbody>`+
@@ -549,6 +552,7 @@ function renderEx(){
     `<tr><td style="${td}"><b>🛟 Reserva para imprevistos</b><div class="q" style="font-size:12.5px;color:var(--mute)">${S.res}% do subtotal (remarcação, bagagem, dias extras)</div></td><td style="${td};font-size:12.5px;color:var(--mute)">regra do simulador</td><td style="${td};${R}">${BRL(o.total-o.base)}</td></tr>`+
     `<tr style="background:#0A2E3D;color:#fff"><td colspan="2" style="padding:9px 8px"><b>Total da viagem</b></td><td style="padding:9px 8px;${R};font-size:17px"><b>${BRL(o.total)}</b></td></tr></tbody>`;
   document.getElementById("exTab").innerHTML=h;
+  document.querySelectorAll("#exTab input.exp").forEach(i=>i.onchange=()=>{LP[i.dataset.id][S.tarifa]=Math.max(0,+i.value||0);upd(true)});
   const cats=CAT.map(c=>[c[1],c[2],o[c[0]]]).concat([["Reserva",RES,o.total-o.base]]).filter(c=>c[2]>0);
   const dias=Math.max(D.a,1), tile=(a,v,s)=>`<div class="kpi"><div>${a}</div><b style="font-size:20px">${v}</b>${s?`<div>${s}</div>`:""}</div>`;
   const wk=st.m==="par"?`<div class="note" style="margin:6px 0 0">${eq} equipes trabalham ao mesmo tempo, cada uma num município, numa única semana.</div>`:
@@ -568,7 +572,7 @@ function renderEx(){
     `<div class="legend" style="margin:8px 0 14px;flex-wrap:wrap">${cats.map(c=>`<span><i class="dot" style="background:${c[1]}"></i>${c[0]} <b>${BRL(c[2])}</b> <span style="color:var(--mute)">(${Math.round(c[2]/o.total*100)}%)</span></span>`).join("")}</div>`;
   const fmt=st.m==="fica"?"fica as 3 semanas direto no estado (11 a 29/01)":st.m==="volta"?"volta para São Paulo toda semana":"trabalha em 3 equipes na mesma semana";
   document.getElementById("exTxt").innerHTML=`<b>${r.nome}</b>: ${eq>1?`${eq} ${quem}s (${o.people} pessoas)`:(st.p===2?"uma dupla":"um trio")} ${eq>1?"saem":"sai"} de São Paulo e ${eq>1?fmt.replace("trabalha","trabalham"):fmt}, em <b>${r.city}</b>. Roteiro: ${r[st.m].txt}. Passagens cotadas em <b>${QUANDO}</b>.`;
-  document.getElementById("exNota").textContent="Passagem em tarifa básica (só bagagem de mão, sem remarcação), cotada nas datas reais de ida (11/01) e volta (29/01)"+(st.m==="volta"?"; quem volta toda semana usa esse mesmo preço nas três semanas":"")+". O total é o mesmo do card da região.";
+  document.getElementById("exNota").textContent="Passagem em tarifa básica (só bagagem de mão, sem remarcação), cotada nas datas reais de ida (11/01) e volta (29/01)"+(st.m==="volta"?"; quem volta toda semana usa esse mesmo preço nas três semanas":"")+". O total é o mesmo do card da região. Mude o preço de qualquer passagem no campo da tabela e tudo recalcula; cada trecho tem link para conferir o valor.";
 }
 function renderCmp(){
   const el=document.getElementById("cmp"); if(!el)return;
@@ -629,13 +633,14 @@ upd();
  const mais=document.querySelector("details.mais");
  if(mais){
   mais.querySelectorAll(".guia").forEach(e=>e.style.display="none");
-  const NOMES={"Regiões":"Ajustar região por região (formato e transporte)","Viagem passo a passo, item por item":"Viagem passo a passo de uma região",
+  const NOMES={"Regiões":"Ajustar região por região (formato e transporte)","Viagem passo a passo, item por item":"Viagem passo a passo, item por item (valores, fontes e links de cada passagem)",
    "Passagens por pessoa, trecho a trecho":"Passagens de avião, trecho a trecho","Passagens de ônibus, trecho a trecho":"Passagens de ônibus, trecho a trecho",
    "Como o cálculo é feito":"Premissas e fontes"};
   [...mais.querySelectorAll(".sec")].forEach(sec=>{const h=sec.querySelector("h2");if(!h)return;const t=h.textContent.trim();
    if(/Comparação dos cenários/.test(t)){sec.style.display="none";return}
    const d=document.createElement("details");d.className="sub";const su=document.createElement("summary");su.textContent=NOMES[t]||t;d.appendChild(su);
-   sec.parentNode.insertBefore(d,sec);d.appendChild(sec);h.style.display="none";});
+   sec.parentNode.insertBefore(d,sec);d.appendChild(sec);h.style.display="none";
+   if(/^Passagens (por pessoa|de ônibus)/.test(t))d.style.display="none";});
   const box=mais.querySelector(':scope > div[style*="9fc2d1"]'),prem=[...mais.querySelectorAll(".sec")].find(x=>/Como o cálculo/.test(x.textContent));
   if(box&&prem)prem.appendChild(box);
   const rs=[...mais.querySelectorAll("h2")].find(h=>/Resumo da seleção/.test(h.textContent));
