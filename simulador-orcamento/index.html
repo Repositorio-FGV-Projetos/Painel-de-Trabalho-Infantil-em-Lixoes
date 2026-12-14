@@ -663,10 +663,9 @@ upd();
   const A=v.ficacarro,B=v.voltacarro,C=v.voltaonibus;
   const dif=(x,y)=>x<y?`${BRL(y-x)} a menos`:`${BRL(x-y)} a mais`;
   document.querySelectorAll("#decisao .dc").forEach(c=>{const x=v[c.dataset.m+c.dataset.t],cu=c.querySelector(".dcusto"),dd=c.querySelector(".dd");
-   if(c.dataset.m==="fica"&&c.dataset.t==="carro"){dd.textContent=`${dif(x,B)} que C`;cu.innerHTML=x>B?`<b>A mais cara:</b> ${BRL(x-B)} acima de C.`:`<b>Ficou mais barata que C</b> com os valores atuais.`}
-   else if(c.dataset.m==="fica"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: troca o carro por ônibus e táxi.`:`<b>Custa quase o mesmo que A</b> (${BRL(x-A)} a mais): ônibus e táxi não saem mais baratos que o carro.`}
-   else if(c.dataset.t==="carro"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: o hotel e a alimentação dos fins de semana custam mais que os voos extras.`:`<b>Mais cara que A</b> com os valores atuais.`}
-   else{dd.textContent=`${dif(x,B)} que C`;cu.innerHTML=x<B?`<b>O menor valor calculado</b>, ${BRL(B-x)} abaixo de C, mas veja os contras.`:`<b>Custa quase o mesmo que C</b> (${BRL(x-B)} a mais): o ônibus não compensa o tempo de estrada.`}});
+   const LT={ficacarro:"A",ficaonibus:"B",voltacarro:"C",voltaonibus:"D"},me=c.dataset.m+c.dataset.t,ks=Object.keys(v).sort((a,b)=>v[a]-v[b]),lo=ks[0],hi=ks[ks.length-1];
+   dd.textContent=me===lo?`a mais barata das quatro`:`${dif(x,v[lo])} que ${LT[lo]}`;
+   cu.innerHTML=me===lo?`<b>A mais barata das quatro</b> com os valores atuais (${BRL(v[ks[1]]-x)} abaixo de ${LT[ks[1]]}).`:me===hi?`<b>A mais cara das quatro:</b> ${BRL(x-v[lo])} acima de ${LT[lo]}, a mais barata.`:`<b>${BRL(x-v[lo])} acima de ${LT[lo]}</b>, a mais barata das quatro.`});
   /* v58: o item de custo vai para "A favor" quando a opção sai mais barata e para "Contra" quando não sai */
   document.querySelectorAll("#decisao .dc").forEach(c=>{const cu=c.querySelector(".dcusto"),ul=c.querySelectorAll("ul");if(!cu||ul.length<2)return;
    const ok=/mais barat|menor valor/i.test(cu.textContent)&&!/mais cara|quase o mesmo/i.test(cu.textContent);(ok?ul[0]:ul[1]).prepend(cu)});
