@@ -250,7 +250,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
         <p class="note" style="margin-top:-6px">Custo total das viagens de janeiro nas 5 regiões, sempre em duplas, com reserva de <span class="dRes"></span>. Os valores mudam junto com o painel de ajustes.</p>
         <div class="dg">
           <div class="dc" data-m="fica" data-t="carro"><p class="dk">A</p><h3>Ficam 3 semanas e se deslocam de carro entre os municípios</h3><div class="dv"></div><div class="dd"></div>
-            <p class="pcl ok">A favor</p><ul><li>Semana inteira em campo: segunda e sexta não se perdem em aeroporto.</li><li>Poucos voos: 2 por pessoa (4 no Norte e no Sudeste, que passam um fim de semana em casa).</li><li>Continuidade com os municípios para remarcar visitas.</li></ul>
+            <p class="pcl ok">A favor</p><ul><li>Semana inteira em campo: segunda e sexta não se perdem em aeroporto.</li><li>Poucos voos: 2 por pessoa (4 no Norte e no Sudeste, que passam um fim de semana em casa, e no Sul, onde a troca de base passa por SP).</li><li>Continuidade com os municípios para remarcar visitas.</li></ul>
             <p class="pcl bad">Contra</p><ul><li class="dcusto"></li><li>15 a 18 noites fora de casa: cansaço e mais risco para a dupla.</li><li>Paga hotel e alimentação também nos fins de semana.</li></ul></div>
           <div class="dc" data-m="fica" data-t="onibus"><p class="dk">B</p><h3>Ficam 3 semanas e se deslocam de ônibus entre os municípios</h3><div class="dv"></div><div class="dd"></div>
             <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Ninguém da dupla precisa dirigir.</li><li>Semana inteira em campo; 2 a 4 voos por pessoa.</li></ul>
@@ -659,9 +659,12 @@ upd();
   const dif=(x,y)=>x<y?`${BRL(y-x)} a menos`:`${BRL(x-y)} a mais`;
   document.querySelectorAll("#decisao .dc").forEach(c=>{const x=v[c.dataset.m+c.dataset.t],cu=c.querySelector(".dcusto"),dd=c.querySelector(".dd");
    if(c.dataset.m==="fica"&&c.dataset.t==="carro"){dd.textContent=`${dif(x,B)} que C`;cu.innerHTML=x>B?`<b>A mais cara:</b> ${BRL(x-B)} acima de C.`:`<b>Ficou mais barata que C</b> com os valores atuais.`}
-   else if(c.dataset.m==="fica"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: troca o carro por ônibus e táxi.`:`<b>Mais cara que A</b> com os valores atuais.`}
+   else if(c.dataset.m==="fica"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: troca o carro por ônibus e táxi.`:`<b>Custa quase o mesmo que A</b> (${BRL(x-A)} a mais): ônibus e táxi não saem mais baratos que o carro.`}
    else if(c.dataset.t==="carro"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: o hotel e a alimentação dos fins de semana custam mais que os voos extras.`:`<b>Mais cara que A</b> com os valores atuais.`}
-   else{dd.textContent=`${dif(x,B)} que C`;cu.innerHTML=`<b>O menor valor calculado</b>, mas veja os contras.`}});
+   else{dd.textContent=`${dif(x,B)} que C`;cu.innerHTML=x<B?`<b>O menor valor calculado</b>, ${BRL(B-x)} abaixo de C, mas veja os contras.`:`<b>Custa quase o mesmo que C</b> (${BRL(x-B)} a mais): o ônibus não compensa o tempo de estrada.`}});
+  /* v58: o item de custo vai para "A favor" quando a opção sai mais barata e para "Contra" quando não sai */
+  document.querySelectorAll("#decisao .dc").forEach(c=>{const cu=c.querySelector(".dcusto"),ul=c.querySelectorAll("ul");if(!cu||ul.length<2)return;
+   const ok=/mais barat|menor valor/i.test(cu.textContent)&&!/mais cara|quase o mesmo/i.test(cu.textContent);(ok?ul[0]:ul[1]).prepend(cu)});
   const OBS={N:"Imperatriz⇄São Miguel do Tocantins (18 km) sem linha: táxi",NE:"Sem linha direta Petrolina→São João do Piauí (baldeação); Teresina⇄Oeiras 5h30",
    CO:"Britânia não tem linha para Porangatu e Campinorte: passa por Goiânia (6h a 9h por trecho)",SE:"Coromandel→Paineiras sem linha (de carro, 5h40)",S:"Sem linha até Fortaleza dos Valos e Formosa do Oeste: só carro"};
   const rc=(r,t)=>calc(r,2,"volta",Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m:"volta",t}})})).total;
@@ -720,9 +723,9 @@ upd();
     tb.querySelectorAll("input.exp").forEach(i=>i.onchange=()=>{LP[i.dataset.id][S.tarifa]=Math.max(0,+i.value||0);upd(true)})}}
   {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
-  document.getElementById("dRec").innerHTML=B<=A
-   ?`<b>Recomendação: C, voltar toda semana de carro.</b> Custa ${BRL(A-B)} a menos que A, mantém o acesso de carro a todos os municípios e o descanso semanal reduz o risco para as duplas. B e D ficam como plano de contingência numa região (por exemplo, se a dupla do Sul continuar sem CNH): sem baldeação, com táxi ou Uber nos trechos sem linha direta, a um custo por km estimado.`
-   :`<b>Atenção:</b> com os valores atuais, C (${BRL(B)}) ficou mais cara que A (${BRL(A)}); a recomendação de C precisa ser revista.`;
+  document.getElementById("dRec").innerHTML=B<=A&&B<=C
+   ?`<b>Recomendação: C, voltar toda semana de carro.</b> É o menor custo calculado: ${BRL(A-B)} a menos que A${C>B?` e ${BRL(C-B)} a menos que D`:""}. Mantém o carro para chegar a todos os municípios e remarcar visitas, e o descanso semanal reduz o risco para as duplas. Ônibus (B e D) não sai mais barato que carro e gasta mais tempo de estrada; fica como contingência numa região (por exemplo, se a dupla do Sul continuar sem CNH), sem baldeação e com táxi ou Uber nos trechos sem linha direta.`
+   :`<b>Atenção:</b> com os valores atuais, C (${BRL(B)}) deixou de ser a mais barata (A ${BRL(A)}, D ${BRL(C)}); a recomendação de C precisa ser revista.`;
   document.getElementById("dBase").innerHTML=`Premissas: hotel pela média das cotações da planilha 06 + 15% (Paineiras e Ferros); onde não há cotação, ${BRL(S.hotel)} por noite. Alimentação ${BRL(S.alim)} por dia. Carro: diária de ${BRL(S.carro)} (Localiza, Aeroporto de Goiânia, 11 a 15/01/2027, grupo econômico, km livre, proteção básica e taxa de 15%, cotado em 14/12) + gasolina a R$ ${(+S.comb).toLocaleString("pt-BR",{minimumFractionDigits:2})}/L (média ANP de 6 a 12/12), ${KML} km/L e ${KMDIA} km/dia na cidade. Bagagem despachada ${BRL(S.bag)} por voo (estimativa). Passagens: Google Voos, tarifa básica, nas datas reais de cada voo. Ônibus sem baldeação; onde não há linha direta, táxi ou Uber a R$ 3,50/km (estimativa). <a class="exl" href="${ANP}" target="_blank" rel="noopener">ANP ↗</a> <a class="exl" href="https://www.localiza.com/brasil/pt-br" target="_blank" rel="noopener">Localiza ↗</a>`;
  }catch(e){}}
  const u0=upd;upd=function(a){u0(a);pc()};pc();
