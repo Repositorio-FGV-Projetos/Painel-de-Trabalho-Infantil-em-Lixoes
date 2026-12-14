@@ -134,7 +134,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
 #obTab td.dn{color:#0E6B3A;font-weight:700}#obTab td.up{color:#A3231C;font-weight:700}
 @media (max-width:900px){.obq{grid-template-columns:1fr 1fr}}
 .exp{width:74px;text-align:right;font:inherit;font-size:12.5px;padding:1px 4px;border:1px solid #c3d0da;border-radius:5px;background:#fff}
-.exl{color:#123f5e;font-weight:600;text-decoration:none;white-space:nowrap}.exl:hover{text-decoration:underline}
+.exl{display:inline-block;margin:2px 2px 0 0;padding:1px 8px;border:1px solid #0A2E3D;border-radius:999px;background:#fff;color:#0A2E3D;font-weight:600;font-size:12px;text-decoration:none;white-space:nowrap}.exl:hover{background:#0A2E3D;color:#fff}
 ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 #onibusCarro{display:none}   /* 14/12: Gabriel pediu para tirar */
 .exMain{margin-top:22px}.exMain h2{font-size:21px}
@@ -552,7 +552,7 @@ function renderEx(){
   const q={}; (st.m==="par"?r.par.teams:[legsOf(r,st.m,st.t==="onibus"&&BUS[r.k]&&BUS[r.k][st.m])]).forEach(l=>Object.entries(l).forEach(([id,n])=>q[id]=(q[id]||0)+n));
   const pp=st.p, eq=o.teams, quem=st.p===2?"dupla":"trio";
   const rows=Object.entries(q).map(([id,n])=>{const l=LEGS.find(x=>x.id===id), v=LP[id][t];
-    return ["Passagem "+l.n, `${n>1?n+(st.m==="par"?" equipes × ":" viagens × "):""}${pp} pessoas × R$ <input class="exp" type="number" min="0" step="1" data-id="${id}" value="${Math.round(v)}" title="Preço por pessoa: mude para simular"> · voo de ${DMY(l.dt)} · <a class="exl" href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">conferir no Google Voos ↗</a>`+(l.obs?` · ${l.obs}`:""),
+    return ["Passagem "+l.n, `${n>1?n+(st.m==="par"?" equipes × ":" viagens × "):""}${pp} pessoas × R$ <input class="exp" type="number" min="0" step="1" data-id="${id}" value="${Math.round(v)}" title="Preço por pessoa: mude para simular"> · voo de ${DMY(l.dt)} · <a class="exl" href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">Conferir no Google Voos ↗</a>`+(l.obs?` · ${l.obs}`:""),
       LP[id][t]!==L0[id][t]?ALT:"Google Voos, "+QUANDO, n*pp*v,"pas"]});
   rows.push(["Hotel",`${D.n} noites × ${o.people} pessoas × ${BRL(S.hotel)} por noite`,S.hotel!==DEF.hotel?(S.hotel===HOT.m?`média das cotações (planilha 06)`:ALT):PLAN,o.hotel,"hotel"]);
   rows.push(["Alimentação (diária)",`${D.a} dias × ${o.people} pessoas × ${BRL(S.alim)} por dia`,S.alim!==DEF.alim?ALT:PLAN,o.alim,"alim"]);
@@ -561,11 +561,11 @@ function renderEx(){
   if(o.onib>0)rows.push(["Ônibus rodoviário entre municípios",`${o.people} pessoas × ${BRL(o.onib/o.people)} por pessoa, pelos trechos abaixo`+`<ul class="exb">${BL.filter(x=>x[0]===r.k&&!(st.m==="fica"&&/quem volta/.test(x[6]))).map(([k2,n2,oo,dd,p2,h2,ob2])=>`<li>${n2} · <b>${/^[0-9]/.test(p2)?"R$ "+p2:p2}</b>${h2&&h2!=="–"?" · "+h2:""}${ob2?" · "+ob2:""} · <a class="exl" href="https://www.buson.com.br/passagem-de-onibus/${oo}/${dd}" target="_blank" rel="noopener">Buson ↗</a> <a class="exl" href="https://www.buser.com.br/onibus/${oo}/${dd}" target="_blank" rel="noopener">Buser ↗</a></li>`).join("")}</ul>`,BUS_FONTE,o.onib,"onib"]);
   if(o.local>0)rows.push(["Táxi local",`${D.c} dias × ${BRL(S.local)}`,"estimativa",o.local,"local"]);
   const td="padding:7px 8px;border-top:1px solid var(--line)", R="text-align:right;white-space:nowrap";
-  let h=`<thead><tr style="text-align:left"><th style="padding:7px 8px">Item e cálculo</th><th style="padding:7px 8px">Fonte do valor</th><th style="padding:7px 8px;${R}">Valor</th></tr></thead><tbody>`+
-    rows.map(([a,b,f,v,k])=>`<tr><td style="${td}"><b><i class="dot" style="background:${COR(k)}"></i>${IC[k]||""} ${a}</b><div class="q" style="font-size:12.5px;color:var(--mute)">${b}</div></td><td style="${td};font-size:12.5px;color:var(--mute)">${f}</td><td style="${td};${R}">${BRL(v)}<div style="height:5px;border-radius:3px;background:#eee;margin-top:4px;width:90px;margin-left:auto"><i style="display:block;height:100%;border-radius:3px;width:${o.total?Math.round(v/o.total*100):0}%;background:${COR(k)}"></i></div></td></tr>`).join("")+
-    `<tr><td colspan="2" style="${td};border-top:2px solid var(--line)">Subtotal</td><td style="${td};border-top:2px solid var(--line);${R}">${BRL(o.base)}</td></tr>`+
-    `<tr><td style="${td}"><b>🛟 Reserva para imprevistos</b><div class="q" style="font-size:12.5px;color:var(--mute)">${S.res}% do subtotal (remarcação, bagagem, dias extras)</div></td><td style="${td};font-size:12.5px;color:var(--mute)">regra do simulador</td><td style="${td};${R}">${BRL(o.total-o.base)}</td></tr>`+
-    `<tr style="background:#0A2E3D;color:#fff"><td colspan="2" style="padding:9px 8px"><b>Total da viagem</b></td><td style="padding:9px 8px;${R};font-size:17px"><b>${BRL(o.total)}</b></td></tr></tbody>`;
+  let h=`<thead><tr style="text-align:left"><th style="padding:7px 8px">Item e cálculo</th><th style="padding:7px 8px;${R}">Valor</th></tr></thead><tbody>`+
+    rows.map(([a,b,f,v,k])=>`<tr><td style="${td}"><b><i class="dot" style="background:${COR(k)}"></i>${IC[k]||""} ${a}</b><div class="q" style="font-size:12.5px;color:var(--mute)">${b}</div></td><td style="${td};${R}">${BRL(v)}<div style="height:5px;border-radius:3px;background:#eee;margin-top:4px;width:90px;margin-left:auto"><i style="display:block;height:100%;border-radius:3px;width:${o.total?Math.round(v/o.total*100):0}%;background:${COR(k)}"></i></div></td></tr>`).join("")+
+    `<tr><td style="${td};border-top:2px solid var(--line)">Subtotal</td><td style="${td};border-top:2px solid var(--line);${R}">${BRL(o.base)}</td></tr>`+
+    `<tr><td style="${td}"><b>🛟 Reserva para imprevistos</b><div class="q" style="font-size:12.5px;color:var(--mute)">${S.res}% do subtotal (remarcação, bagagem, dias extras)</div></td><td style="${td};${R}">${BRL(o.total-o.base)}</td></tr>`+
+    `<tr style="background:#0A2E3D;color:#fff"><td style="padding:9px 8px"><b>Total da viagem</b></td><td style="padding:9px 8px;${R};font-size:17px"><b>${BRL(o.total)}</b></td></tr></tbody>`;
   document.getElementById("exTab").innerHTML=h;
   document.querySelectorAll("#exTab input.exp").forEach(i=>i.onchange=()=>{LP[i.dataset.id][S.tarifa]=Math.max(0,+i.value||0);upd(true)});
   const cats=CAT.map(c=>[c[1],c[2],o[c[0]]]).concat([["Reserva",RES,o.total-o.base]]).filter(c=>c[2]>0);
