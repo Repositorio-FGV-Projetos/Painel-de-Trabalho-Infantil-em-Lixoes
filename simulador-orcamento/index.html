@@ -151,7 +151,7 @@ ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 .exCen button.on{border-color:#0A2E3D;background:#0A2E3D;color:#fff}.exCen button.on b{background:#f2c230;color:#1A1200}
 .exCenH{flex-basis:100%;font-size:12.5px;color:var(--mute)}
 .dg{grid-template-columns:repeat(4,minmax(0,1fr))!important}.dg .dv{font-size:28px}@media(max-width:1250px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:640px){.dg{grid-template-columns:1fr!important}}
-.side #presets,.side .lbl.oculta{display:none!important}
+.pre4{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 8px;font:inherit;font-size:13px;text-align:left;line-height:1.25;color:var(--ink);cursor:pointer}.pre4 b{display:block;font-size:13px}.pre4 span{color:var(--mute);font-size:12px;display:block}.pre4 .pv{color:var(--ink);font-weight:600}.pre4.on{border-color:var(--navy);background:var(--blue2)}
 .exCen button:disabled{opacity:.45;cursor:not-allowed}
 details.mais{margin-top:16px}
 details.mais>summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -210,7 +210,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
 <div class="wrap">
   <div class="kick">Coleta simultânea · 5 regiões · 11 a 29/01/2027</div>
   <h1>Simulador de orçamento das viagens de campo</h1>
-  <p class="sub">Custo das viagens de campo de janeiro nas 5 regiões, sempre em duplas: quatro cursos de ação lado a lado e uma recomendação. Os detalhes ficam recolhidos no fim da página.</p>
+  <p class="sub">Custo das viagens de campo de janeiro nas 5 regiões, sempre em duplas: quatro cursos de ação lado a lado e uma recomendação. Abaixo, a conta de cada região item por item.</p>
 
   <div class="grid">
     <aside class="side">
@@ -649,7 +649,12 @@ upd();
      bx.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=sel.value;S.R[k]=Object.assign({},S.R[k],{p:2,m:b.dataset.m,t:BUS[k]?b.dataset.t:"carro"});upd(true)})}
     const st=S.R[sel.value]||{};bx.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",st.m===b.dataset.m&&((st.t||"carro")===b.dataset.t||(!BUS[sel.value]&&b.dataset.t==="onibus"&&false)));
      b.disabled=b.dataset.t==="onibus"&&!BUS[sel.value];b.title=b.disabled?"Sem linha de ônibus nesta região: só carro":""})}}
-  document.querySelectorAll(".side .lbl").forEach(l=>{if(/Cenários prontos/.test(l.textContent))l.classList.add("oculta")});
+  {const pr=document.getElementById("presets");if(pr){
+    const OP=[["A","fica","carro","ficam 3 semanas, carro"],["B","fica","onibus","ficam 3 semanas, ônibus"],["C","volta","carro","voltam toda semana, carro"],["D","volta","onibus","voltam toda semana, ônibus"]];
+    if(!pr.dataset.q){pr.dataset.q=1;pr.innerHTML=OP.map(([l,m,t,n])=>`<button type="button" class="pre4" data-m="${m}" data-t="${t}"><b>${l} · Duplas</b><span>${n}</span><span class="pv"></span></button>`).join("");
+     pr.querySelectorAll(".pre4").forEach(b=>b.onclick=()=>{REG.forEach(r=>{S.R[r.k]=Object.assign({},S.R[r.k],{p:2,m:b.dataset.m,t:BUS[r.k]?b.dataset.t:"carro"})});upd(true)})}
+    pr.querySelectorAll(".pre4").forEach(b=>{b.querySelector(".pv").textContent=K(v[b.dataset.m+b.dataset.t]);
+     b.classList.toggle("on",REG.every(r=>{const s4=S.R[r.k],tt=BUS[r.k]?b.dataset.t:"carro";return s4.m===b.dataset.m&&(s4.t==="onibus"&&BUS[r.k]?"onibus":"carro")===tt}))})}}
   {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
