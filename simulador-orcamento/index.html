@@ -418,7 +418,7 @@ const BUS={
 };
 const TR={carro:"Carro",onibus:"Ônibus + táxi"};
 const MODE={fica:"Ficam 3 semanas",volta:"Voltam toda semana"};
-const DEF={hotel:300,alim:120,carro:140,seg:0,comb:6.46,bag:100,local:100,tarifa:"b",res:5,
+const DEF={hotel:300,alim:120,carro:140,seg:0,comb:6.46,bag:0,local:100,tarifa:"b",res:5,
   D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15}},
   R:Object.fromEntries(REG.map(r=>[r.k,{p:2,m:"fica"}]))};
 let S=JSON.parse(JSON.stringify(DEF)); let LP=JSON.parse(JSON.stringify(L0));
@@ -704,7 +704,7 @@ upd();
     const mp=(a,d)=>`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent("Aeroporto de "+a)}&destination=${encodeURIComponent(d)}`;
     const td="padding:6px 8px 6px 26px;border-top:1px solid var(--line)",R="text-align:right;white-space:nowrap;padding:6px 8px;border-top:1px solid var(--line)";
     const row=(ic,ti,sub,v)=>`<tr class="wki"><td style="${td}"><b>${ic} ${ti}</b><div class="q" style="font-size:12.5px;color:var(--mute)">${sub}</div></td><td style="${R}">${BRL(v)}</td></tr>`;
-    const voo=(l,quando)=>{const f=LP[l.id][t],bg=(S.bag||0)*(BAG2[l.id]?2:1),v=f+bg;return [row("✈️","Voo "+l.n,`${pp} pessoas × (R$ <input class="exp" type="number" min="0" step="1" data-id="${l.id}" value="${Math.round(f)}" title="Preço por pessoa: mude para simular"> + ${BRL(bg)} de bagagem despachada${BAG2[l.id]?", 2 voos":""}) · ${quando}${quando.indexOf(DMY(l.dt))<0?` (preço cotado para ${DMY(l.dt)})`:""} · <a class="exl" href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">Conferir no Google Voos ↗</a>`,pp*v),pp*v]};
+    const voo=(l,quando)=>{const f=LP[l.id][t],bg=(S.bag||0)*(BAG2[l.id]?2:1),v=f+bg;return [row("✈️","Voo "+l.n,`${pp} pessoas × ${bg?"(":""}R$ <input class="exp" type="number" min="0" step="1" data-id="${l.id}" value="${Math.round(f)}" title="Preço por pessoa: mude para simular">${bg?` + ${BRL(bg)} de bagagem despachada${BAG2[l.id]?", 2 voos":""})`:""} · ${quando}${quando.indexOf(DMY(l.dt))<0?` (preço cotado para ${DMY(l.dt)})`:""} · <a class="exl" href="${DEC(l.o,l.d,l.dt)}" target="_blank" rel="noopener">Conferir no Google Voos ↗</a>`,pp*v),pp*v]};
     const bk=(mu,uf,d,n)=>`https://www.booking.com/searchresults.pt-br.html?ss=${encodeURIComponent(mu+", "+uf)}&checkin=2027-01-${String(d).padStart(2,"0")}&checkout=2027-01-${String(d+n).padStart(2,"0")}&group_adults=1&no_rooms=1`;
     let h="",acc=0;
     W.forEach((w,i)=>{const [mu,uf,ae,km,du]=rr[i],dist=km+" km · "+du;let body="",sw=0;const add=([x,v])=>{body+=x;sw+=v};
@@ -726,7 +726,7 @@ upd();
   document.getElementById("dRec").innerHTML=B<=A&&B<=C
    ?`<b>Recomendação: C, voltar toda semana de carro.</b> É o menor custo calculado: ${BRL(A-B)} a menos que A${C>B?` e ${BRL(C-B)} a menos que D`:""}. Mantém o carro para chegar a todos os municípios e remarcar visitas, e o descanso semanal reduz o risco para as duplas. Ônibus (B e D) não sai mais barato que carro e gasta mais tempo de estrada; fica como contingência numa região (por exemplo, se a dupla do Sul continuar sem CNH), sem baldeação e com táxi ou Uber nos trechos sem linha direta.`
    :`<b>Atenção:</b> com os valores atuais, C (${BRL(B)}) deixou de ser a mais barata (A ${BRL(A)}, D ${BRL(C)}); a recomendação de C precisa ser revista.`;
-  document.getElementById("dBase").innerHTML=`Premissas: hotel pela média das cotações da planilha 06 + 15% (Paineiras e Ferros); onde não há cotação, ${BRL(S.hotel)} por noite. Alimentação ${BRL(S.alim)} por dia. Carro: diária de ${BRL(S.carro)} (Localiza, Aeroporto de Goiânia, 11 a 15/01/2027, grupo econômico, km livre, proteção básica e taxa de 15%, cotado em 14/12) + gasolina a R$ ${(+S.comb).toLocaleString("pt-BR",{minimumFractionDigits:2})}/L (média ANP de 6 a 12/12), ${KML} km/L e ${KMDIA} km/dia na cidade. Bagagem despachada ${BRL(S.bag)} por voo (estimativa). Passagens: Google Voos, tarifa básica, nas datas reais de cada voo. Ônibus sem baldeação; onde não há linha direta, táxi ou Uber a R$ 3,50/km (estimativa). <a class="exl" href="${ANP}" target="_blank" rel="noopener">ANP ↗</a> <a class="exl" href="https://www.localiza.com/brasil/pt-br" target="_blank" rel="noopener">Localiza ↗</a>`;
+  document.getElementById("dBase").innerHTML=`Premissas: hotel pela média das cotações da planilha 06 + 15% (Paineiras e Ferros); onde não há cotação, ${BRL(S.hotel)} por noite. Alimentação ${BRL(S.alim)} por dia. Carro: diária de ${BRL(S.carro)} (Localiza, Aeroporto de Goiânia, 11 a 15/01/2027, grupo econômico, km livre, proteção básica e taxa de 15%, cotado em 14/12) + gasolina a R$ ${(+S.comb).toLocaleString("pt-BR",{minimumFractionDigits:2})}/L (média ANP de 6 a 12/12), ${KML} km/L e ${KMDIA} km/dia na cidade. ${S.bag?`Bagagem despachada ${BRL(S.bag)} por voo.`:"Só mala de mão, sem bagagem despachada."} Passagens: Google Voos, tarifa básica, nas datas reais de cada voo. Ônibus sem baldeação; onde não há linha direta, táxi ou Uber a R$ 3,50/km (estimativa). <a class="exl" href="${ANP}" target="_blank" rel="noopener">ANP ↗</a> <a class="exl" href="https://www.localiza.com/brasil/pt-br" target="_blank" rel="noopener">Localiza ↗</a>`;
  }catch(e){}}
  const u0=upd;upd=function(a){u0(a);pc()};pc();
  (function(){const w=document.querySelector(".wrap"),k=w&&w.querySelector(":scope>.kick"),h=w&&w.querySelector(":scope>h1"),sb=w&&w.querySelector(":scope>.sub");
