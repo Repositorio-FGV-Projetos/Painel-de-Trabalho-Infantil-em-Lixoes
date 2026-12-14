@@ -150,6 +150,7 @@ ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
 .exCen button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue2);font-size:12px;margin-right:2px}
 .exCen button.on{border-color:#0A2E3D;background:#0A2E3D;color:#fff}.exCen button.on b{background:#f2c230;color:#1A1200}
 .exCenH{flex-basis:100%;font-size:12.5px;color:var(--mute)}
+.dg{grid-template-columns:repeat(4,minmax(0,1fr))!important}.dg .dv{font-size:28px}@media(max-width:1250px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:640px){.dg{grid-template-columns:1fr!important}}
 .side #presets,.side .lbl.oculta{display:none!important}
 .exCen button:disabled{opacity:.45;cursor:not-allowed}
 details.mais{margin-top:16px}
@@ -209,7 +210,7 @@ details.mais>summary{font-size:16px;padding:12px 16px}
 <div class="wrap">
   <div class="kick">Coleta simultânea · 5 regiões · 11 a 29/01/2027</div>
   <h1>Simulador de orçamento das viagens de campo</h1>
-  <p class="sub">Custo das viagens de campo de janeiro nas 5 regiões, sempre em duplas: três cursos de ação lado a lado e uma recomendação. Os detalhes ficam recolhidos no fim da página.</p>
+  <p class="sub">Custo das viagens de campo de janeiro nas 5 regiões, sempre em duplas: quatro cursos de ação lado a lado e uma recomendação. Os detalhes ficam recolhidos no fim da página.</p>
 
   <div class="grid">
     <aside class="side">
@@ -249,10 +250,13 @@ details.mais>summary{font-size:16px;padding:12px 16px}
           <div class="dc" data-m="fica" data-t="carro"><p class="dk">A</p><h3>Ficam 3 semanas e se deslocam de carro entre os municípios</h3><div class="dv"></div><div class="dd"></div>
             <p class="pcl ok">A favor</p><ul><li>Semana inteira em campo: segunda e sexta não se perdem em aeroporto.</li><li>Só 2 voos por pessoa: menos risco de atraso ou cancelamento.</li><li>Continuidade com os municípios para remarcar visitas.</li></ul>
             <p class="pcl bad">Contra</p><ul><li class="dcusto"></li><li>18 noites fora de casa: cansaço e mais risco para a dupla.</li><li>Paga hotel e alimentação também nos fins de semana.</li></ul></div>
-          <div class="dc rec" data-m="volta" data-t="carro"><p class="dk">B <span class="badge">Recomendado</span></p><h3>Voltam toda semana e se deslocam de carro entre os municípios</h3><div class="dv"></div><div class="dd"></div>
+          <div class="dc" data-m="fica" data-t="onibus"><p class="dk">B</p><h3>Ficam 3 semanas e se deslocam de ônibus entre os municípios</h3><div class="dv"></div><div class="dd"></div>
+            <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Ninguém da dupla precisa dirigir.</li><li>Semana inteira em campo e só 2 voos por pessoa.</li></ul>
+            <p class="pcl bad">Contra</p><ul><li><b>Valor subestimado:</b> táxi nos trechos sem linha e traslados não entram.</li><li>18 noites fora; paga hotel e alimentação nos fins de semana.</li><li>30% a 70% mais tempo de estrada; Sul continua de carro.</li></ul></div>
+          <div class="dc rec" data-m="volta" data-t="carro"><p class="dk">C <span class="badge">Recomendado</span></p><h3>Voltam toda semana e se deslocam de carro entre os municípios</h3><div class="dv"></div><div class="dd"></div>
             <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Descanso em casa no fim de semana; dá para trocar ou reforçar uma dupla.</li><li>Carro chega a todos os municípios.</li></ul>
             <p class="pcl bad">Contra</p><ul><li>6 voos por pessoa: um atraso na segunda ou sexta derruba uma visita.</li><li>Segunda e sexta em parte gastas no deslocamento.</li><li>Passagens das 3 semanas calculadas com o preço de 11 e 29/01.</li></ul></div>
-          <div class="dc" data-m="volta" data-t="onibus"><p class="dk">C</p><h3>Voltam toda semana e se deslocam de ônibus entre os municípios</h3><div class="dv"></div><div class="dd"></div>
+          <div class="dc" data-m="volta" data-t="onibus"><p class="dk">D</p><h3>Voltam toda semana e se deslocam de ônibus entre os municípios</h3><div class="dv"></div><div class="dd"></div>
             <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Ninguém da dupla precisa dirigir.</li></ul>
             <p class="pcl bad">Contra</p><ul><li><b>Valor subestimado:</b> táxi nos trechos sem linha e traslados não entram.</li><li>30% a 70% mais tempo de estrada; várias linhas com 1 saída por dia.</li><li>Sul não tem linha: lá continua de carro.</li></ul></div>
         </div>
@@ -621,9 +625,10 @@ upd();
   const A=v.ficacarro,B=v.voltacarro,C=v.voltaonibus;
   const dif=(x,y)=>x<y?`${BRL(y-x)} a menos`:`${BRL(x-y)} a mais`;
   document.querySelectorAll("#decisao .dc").forEach(c=>{const x=v[c.dataset.m+c.dataset.t],cu=c.querySelector(".dcusto"),dd=c.querySelector(".dd");
-   if(c.dataset.m==="fica"){dd.textContent=`${dif(x,B)} que B`;cu.innerHTML=x>B?`<b>A mais cara:</b> ${BRL(x-B)} acima de B.`:`<b>Ficou mais barata que B</b> com os valores atuais.`}
+   if(c.dataset.m==="fica"&&c.dataset.t==="carro"){dd.textContent=`${dif(x,B)} que C`;cu.innerHTML=x>B?`<b>A mais cara:</b> ${BRL(x-B)} acima de C.`:`<b>Ficou mais barata que C</b> com os valores atuais.`}
+   else if(c.dataset.m==="fica"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: troca o carro por ônibus e táxi.`:`<b>Mais cara que A</b> com os valores atuais.`}
    else if(c.dataset.t==="carro"){dd.textContent=`${dif(x,A)} que A`;cu.innerHTML=x<A?`<b>${BRL(A-x)} mais barato que A</b>: o hotel e a alimentação dos fins de semana custam mais que os voos extras.`:`<b>Mais cara que A</b> com os valores atuais.`}
-   else{dd.textContent=`${dif(x,B)} que B`;cu.innerHTML=`<b>O menor valor calculado</b>, mas veja os contras.`}});
+   else{dd.textContent=`${dif(x,B)} que C`;cu.innerHTML=`<b>O menor valor calculado</b>, mas veja os contras.`}});
   const OBS={N:"Imperatriz⇄São Miguel do Tocantins (18 km) sem linha: táxi",NE:"Sem linha direta Petrolina→São João do Piauí (baldeação); Teresina⇄Oeiras 5h30",
    CO:"Britânia não tem linha para Porangatu e Campinorte: passa por Goiânia (6h a 9h por trecho)",SE:"Coromandel→Paineiras sem linha (de carro, 5h40)",S:"Sem linha até Fortaleza dos Valos e Formosa do Oeste: só carro"};
   const rc=(r,t)=>calc(r,2,"volta",Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m:"volta",t}})})).total;
@@ -636,11 +641,11 @@ upd();
    if(ec&&sel){let bx=document.getElementById("exCen");
     let sp=document.getElementById("exStrip");if(!sp){sp=document.createElement("div");sp.id="exStrip";sp.className="exStrip";const anc0=document.getElementById("exTxt");anc0.parentNode.insertBefore(sp,anc0)}
     {const L={fica:"A",volta:"B"},cur=sel.value;let tt=0;
-     sp.innerHTML=REG.map(r=>{const s2=S.R[r.k],o2=calc(r,s2.p,s2.m);tt+=o2.total;const l=s2.m==="fica"?"A":(s2.t==="onibus"&&BUS[r.k]?"C":"B");
+     sp.innerHTML=REG.map(r=>{const s2=S.R[r.k],o2=calc(r,s2.p,s2.m);tt+=o2.total;const bu=s2.t==="onibus"&&BUS[r.k],l=s2.m==="fica"?(bu?"B":"A"):(bu?"D":"C");
       return `<button type="button" data-k="${r.k}" class="${r.k===cur?"on":""}"><span>${r.nome}</span><b>${K(o2.total)}</b><i>cenário ${l}</i></button>`}).join("")+`<div class="exTot"><span>Total</span><b>${K(tt)}</b></div>`;
      sp.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.ex=b.dataset.k;sel.value=b.dataset.k;upd(true)})}
     if(!bx){bx=document.createElement("div");bx.id="exCen";bx.className="exCen";const anc=document.getElementById("exTxt");anc.parentNode.insertBefore(bx,anc);
-     bx.innerHTML='<span>Cenário desta região:</span>'+[["A","fica","carro","ficam 3 semanas no estado e se deslocam de carro entre os municípios"],["B","volta","carro","voltam a SP toda semana e se deslocam de carro entre os municípios"],["C","volta","onibus","voltam a SP toda semana e se deslocam de ônibus entre os municípios"]].map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}"><b>${l}</b> ${n}</button>`).join("")+'<div class="exCenH">São os mesmos cenários A, B e C do quadro acima. Clicar só muda a região mostrada aqui e o total da seleção.</div>';
+     bx.innerHTML='<span>Cenário desta região:</span>'+[["A","fica","carro","ficam 3 semanas no estado e se deslocam de carro entre os municípios"],["B","fica","onibus","ficam 3 semanas no estado e se deslocam de ônibus entre os municípios"],["C","volta","carro","voltam a SP toda semana e se deslocam de carro entre os municípios"],["D","volta","onibus","voltam a SP toda semana e se deslocam de ônibus entre os municípios"]].map(([l,m,t,n])=>`<button type="button" data-m="${m}" data-t="${t}"><b>${l}</b> ${n}</button>`).join("")+'<div class="exCenH">São os mesmos cenários A, B, C e D do quadro acima. Clicar só muda a região mostrada aqui e o total da seleção.</div>';
      bx.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=sel.value;S.R[k]=Object.assign({},S.R[k],{p:2,m:b.dataset.m,t:BUS[k]?b.dataset.t:"carro"});upd(true)})}
     const st=S.R[sel.value]||{};bx.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",st.m===b.dataset.m&&((st.t||"carro")===b.dataset.t||(!BUS[sel.value]&&b.dataset.t==="onibus"&&false)));
      b.disabled=b.dataset.t==="onibus"&&!BUS[sel.value];b.title=b.disabled?"Sem linha de ônibus nesta região: só carro":""})}}
@@ -648,9 +653,9 @@ upd();
   {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
   document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
   document.getElementById("dRec").innerHTML=B<=A
-   ?`<b>Recomendação: B, voltar toda semana de carro.</b> Custa ${BRL(A-B)} a menos que A, mantém o acesso de carro a todos os municípios e o descanso semanal reduz o risco para as duplas. C fica como plano de contingência numa região, porque o valor não cobre os trechos sem linha.`
-   :`<b>Atenção:</b> com os valores atuais, B (${BRL(B)}) ficou mais cara que A (${BRL(A)}); a recomendação de B precisa ser revista.`;
-  document.getElementById("dBase").textContent=`Premissas: hotel ${BRL(S.hotel)} por noite (conservador; as 3 diárias cotadas vão de R$ 205 a R$ 309), alimentação ${BRL(S.alim)} por dia, carro ${BRL(S.carro)} + seguro ${BRL(S.seg)} por dia, sempre devolvido onde foi retirado. Passagens: Google Voos, tarifa básica. Em B e C, hotel por 12 noites e carro por 15 dias; em A, 18 noites e 19 dias.`;
+   ?`<b>Recomendação: C, voltar toda semana de carro.</b> Custa ${BRL(A-B)} a menos que A, mantém o acesso de carro a todos os municípios e o descanso semanal reduz o risco para as duplas. B e D ficam como plano de contingência numa região, porque o valor de ônibus não cobre os trechos sem linha.`
+   :`<b>Atenção:</b> com os valores atuais, C (${BRL(B)}) ficou mais cara que A (${BRL(A)}); a recomendação de C precisa ser revista.`;
+  document.getElementById("dBase").textContent=`Premissas: hotel ${BRL(S.hotel)} por noite (conservador; as 3 diárias cotadas vão de R$ 205 a R$ 309), alimentação ${BRL(S.alim)} por dia, carro ${BRL(S.carro)} + seguro ${BRL(S.seg)} por dia, sempre devolvido onde foi retirado. Passagens: Google Voos, tarifa básica. Em C e D, hotel por 12 noites e 15 dias de deslocamento; em A e B, 18 noites e 19 dias.`;
  }catch(e){}}
  const u0=upd;upd=function(a){u0(a);pc()};pc();
  (function(){const w=document.querySelector(".wrap"),k=w&&w.querySelector(":scope>.kick"),h=w&&w.querySelector(":scope>h1"),sb=w&&w.querySelector(":scope>.sub");
