@@ -665,10 +665,10 @@ upd();
   document.querySelectorAll("#decisao .dc").forEach(c=>{const x=v[c.dataset.m+c.dataset.t],cu=c.querySelector(".dcusto"),dd=c.querySelector(".dd");
    const LT={ficacarro:"A",ficaonibus:"B",voltacarro:"C",voltaonibus:"D"},me=c.dataset.m+c.dataset.t,ks=Object.keys(v).sort((a,b)=>v[a]-v[b]),lo=ks[0],hi=ks[ks.length-1];
    dd.textContent=me===lo?`a mais barata das quatro`:`${dif(x,v[lo])} que ${LT[lo]}`;
-   cu.innerHTML=me===lo?`<b>A mais barata das quatro</b> com os valores atuais (${BRL(v[ks[1]]-x)} abaixo de ${LT[ks[1]]}).`:me===hi?`<b>A mais cara das quatro:</b> ${BRL(x-v[lo])} acima de ${LT[lo]}, a mais barata.`:`<b>${BRL(x-v[lo])} acima de ${LT[lo]}</b>, a mais barata das quatro.`});
+   cu.innerHTML=me===lo?`<b>A mais barata das quatro</b> com os valores atuais (${BRL(v[ks[1]]-x)} abaixo de ${LT[ks[1]]}).`:me===hi?`<b>A mais cara das quatro:</b> ${BRL(x-v[lo])} acima de ${LT[lo]}.`:`<b>${BRL(x-v[lo])} acima de ${LT[lo]}</b>, que é a opção de menor custo.`});
   /* v58: o item de custo vai para "A favor" quando a opção sai mais barata e para "Contra" quando não sai */
   document.querySelectorAll("#decisao .dc").forEach(c=>{const cu=c.querySelector(".dcusto"),ul=c.querySelectorAll("ul");if(!cu||ul.length<2)return;
-   const ok=/mais barat|menor valor/i.test(cu.textContent)&&!/mais cara|quase o mesmo/i.test(cu.textContent);(ok?ul[0]:ul[1]).prepend(cu)});
+   const ok=/mais barat|menor valor/i.test(cu.textContent)&&!/mais cara|quase o mesmo|acima de/i.test(cu.textContent);(ok?ul[0]:ul[1]).prepend(cu)});
   const OBS={N:"Imperatriz⇄São Miguel do Tocantins (18 km) sem linha: táxi",NE:"Sem linha direta Petrolina→São João do Piauí (baldeação); Teresina⇄Oeiras 5h30",
    CO:"Britânia não tem linha para Porangatu e Campinorte: passa por Goiânia (6h a 9h por trecho)",SE:"Coromandel→Paineiras sem linha (de carro, 5h40)",S:"Sem linha até Fortaleza dos Valos e Formosa do Oeste: só carro"};
   const rc=(r,t)=>calc(r,2,"volta",Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m:"volta",t}})})).total;
