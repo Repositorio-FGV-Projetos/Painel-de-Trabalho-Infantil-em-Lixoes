@@ -4406,12 +4406,13 @@ if(document.readyState!=="loading")run();else document.addEventListener("DOMCont
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
 
+
 <style>/*SEMAFORO-1512*/
 #semaf{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(11,47,71,.12);padding:18px 20px;margin:0 0 18px}
 #semaf h3{margin:0 0 4px}#semaf .smsub{margin:0 0 12px;color:var(--muted,#5b6b78)}
 #semaf .smtot{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 #semaf .smtot span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:600;background:#f1f4f7}
-#semaf .smg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+#semaf .smg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 #semaf .smc{background:#f1f4f7;border-radius:10px;padding:10px;border-top:5px solid #9AA8B3}
 #semaf .smc.verde{border-top-color:#2F7D4F}#semaf .smc.amarelo{border-top-color:#E0A800}#semaf .smc.vermelho{border-top-color:#C0392B}
 #semaf .smch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 2px}#semaf .smch b{font-size:15px}#semaf .smch span{font-weight:700;font-size:20px}
@@ -4437,7 +4438,7 @@ var AM=/sem lix|n[aã]o (tem|possui|h[aá]) lix|sem catador|n[aã]o (tem|possui|
 var TX={verde:"Confirmado",amarelo:"Buscar outro município",vermelho:"Sem sucesso no contato",cinza:"Aguardando"},PL={verde:"confirmados",amarelo:"buscar outro município",vermelho:"sem sucesso no contato",cinza:"aguardando"};
 function cor(c){var s=(c.sem||"").toLowerCase();if(s==="amarelo"||s==="vermelho")return s;var t=(c.res||"")+" "+(c.obs||"");
  if(AM.test(t))return "amarelo";if(VM.test(t))return "vermelho";if(/^Acordado/i.test(c.sit))return "verde";if(/^Aten/i.test(c.sit))return "amarelo";return "cinza"}
-function motivo(c,k){if(k==="verde")return "";if(k==="amarelo"){var m=(c.res||"").match(/sem (lixão|catador(es)?|crianças?)/i);return m?m[0].toLowerCase():""}if(k==="cinza")return (c.sit||"").toLowerCase();return ""}
+function motivo(c,k){if(k==="cinza"&&/sem sucesso/i.test(c.res||""))return "sem sucesso no contato";if(k==="verde")return "";if(k==="amarelo"){var m=(c.res||"").match(/sem (lixão|catador(es)?|crianças?)/i);return m?m[0].toLowerCase():""}if(k==="cinza")return (c.sit||"").toLowerCase();return ""}
 function dados(){var a=document.getElementById("ag6");if(!a)return null;var t=a.querySelector("table");if(!t)return null;
  var hd=[].map.call(t.rows[0].cells,function(c){return c.textContent.trim()});
  var T=[].filter.call(document.querySelectorAll("#hoje table"),function(x){return x!==t&&/AEPETI/.test(x.textContent)})[0];
@@ -4448,9 +4449,9 @@ function dados(){var a=document.getElementById("ag6");if(!a)return null;var t=a.
 function run(){try{if(document.getElementById("semaf"))return;var v=document.getElementById("hoje");if(!v)return;
  var vh=v.querySelector(".vh");if(!vh)return;
  var L=dados();if(!L||!L.length)return;
- var COL=[["cinza","Aguardando","contato em andamento ou a iniciar"],["vermelho","Sem sucesso no contato","prefeitura não respondeu ou recusou"],["amarelo","Buscar outro município","informou sem lixão, sem catador ou sem criança; avaliar outro no mesmo estado ou em outra região"],["verde","Confirmado","contatado, ida da equipe confirmada e com lixão (formalização pode estar pendente)"]];
+ var COL=[["cinza","Aguardando","contato em andamento, a iniciar ou sem resposta"],["amarelo","Buscar outro município","informou sem lixão, sem catador ou sem criança; avaliar outro no mesmo estado ou em outra região"],["verde","Confirmado","contatado, ida da equipe confirmada e com lixão (formalização pode estar pendente)"]];
  var by={verde:[],amarelo:[],vermelho:[],cinza:[]};
- L.forEach(function(c){by[cor(c)].push(c)});
+ L.forEach(function(c){var k=cor(c);if(k==="vermelho")k="cinza";by[k].push(c)});
  Object.keys(by).forEach(function(k){by[k].sort(function(x,y){return REG.indexOf(x.reg)-REG.indexOf(y.reg)})});
  var h='<h3>Semáforo dos 15 municípios</h3><p class="smsub">Em que fase está cada município principal, lida da planilha 04. Acompanhamento dos Municípios. Detalhes no quadro da articulação, mais abaixo.</p><div class="smg">';
  COL.forEach(function(cl){var k=cl[0],a=by[k];h+='<div class="smc '+k+'"><div class="smch"><b>'+cl[1]+'</b><span>'+a.length+'</span></div><p class="smcd">'+cl[2]+'</p>';
