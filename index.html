@@ -4413,7 +4413,7 @@ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)})
 #semaf .smtot span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:600;background:#f1f4f7}
 #semaf .smg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 #semaf .smc{background:#f1f4f7;border-radius:10px;padding:10px;border-top:5px solid #9AA8B3}
-#semaf .smc.verde{border-top-color:#2F7D4F}#semaf .smc.amarelo{border-top-color:#E0A800}#semaf .smc.vermelho{border-top-color:#C0392B}
+#semaf .smc.verde{border-top-color:#2F7D4F}#semaf .smc.amarelo{border-top-color:#C0392B}#semaf .smc.cinza{border-top-color:#E0A800}#semaf .smc.vermelho{border-top-color:#C0392B}
 #semaf .smch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 2px}#semaf .smch b{font-size:15px}#semaf .smch span{font-weight:700;font-size:20px}
 #semaf .smcd{margin:0 0 10px;font-size:12px;color:var(--muted,#5b6b78);line-height:1.4}
 #semaf .smm{background:#fff}#semaf .smvz{font-size:13px;color:var(--muted,#5b6b78);font-style:italic;padding:6px 2px}
@@ -4422,9 +4422,9 @@ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)})
 #semaf .smm small{display:block;color:var(--muted,#5b6b78);font-weight:400}
 #semaf .d{width:12px;height:12px;border-radius:50%;flex:0 0 12px;margin-top:4px}
 #semaf .verde{border-left-color:#2F7D4F}#semaf .verde .d,#semaf i.verde{background:#2F7D4F}
-#semaf .amarelo{border-left-color:#E0A800}#semaf .amarelo .d,#semaf i.amarelo{background:#E0A800}
+#semaf .amarelo{border-left-color:#C0392B}#semaf .amarelo .d,#semaf i.amarelo{background:#C0392B}
 #semaf .vermelho{border-left-color:#C0392B}#semaf .vermelho .d,#semaf i.vermelho{background:#C0392B}
-#semaf .cinza{border-left-color:#9AA8B3}#semaf .cinza .d,#semaf i.cinza{background:#9AA8B3}
+#semaf .cinza{border-left-color:#E0A800}#semaf .cinza .d,#semaf i.cinza{background:#E0A800}
 #semaf i{display:inline-block;width:10px;height:10px;border-radius:50%}
 #semaf .smleg{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:4px;color:var(--muted,#5b6b78);font-size:13.5px}
 @media(max-width:1100px){#semaf .smg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -4448,7 +4448,7 @@ function dados(){var a=document.getElementById("ag6");if(!a)return null;var t=a.
 function run(){try{if(document.getElementById("semaf"))return;var v=document.getElementById("hoje");if(!v)return;
  var vh=v.querySelector(".vh");if(!vh)return;
  var L=dados();if(!L||!L.length)return;
- var COL=[["cinza","Aguardando","contato em andamento, a iniciar ou sem resposta"],["amarelo","Buscar outro município","informou sem lixão ou sem catador; avaliar outro no mesmo estado ou em outra região"],["verde","Confirmado","contatado, ida da equipe confirmada e com lixão (formalização pode estar pendente)"]];
+ var COL=[["amarelo","Buscar outro município","informou sem lixão ou sem catador; avaliar outro no mesmo estado ou em outra região"],["cinza","Aguardando","contato em andamento, a iniciar ou sem resposta"],["verde","Confirmado","contatado, ida da equipe confirmada e com lixão (formalização pode estar pendente)"]];
  var by={verde:[],amarelo:[],vermelho:[],cinza:[]};
  L.forEach(function(c){var k=cor(c);if(k==="vermelho")k="cinza";by[k].push(c)});
  Object.keys(by).forEach(function(k){by[k].sort(function(x,y){return REG.indexOf(x.reg)-REG.indexOf(y.reg)})});
