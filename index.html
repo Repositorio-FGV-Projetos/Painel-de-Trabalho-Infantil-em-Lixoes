@@ -4160,3 +4160,14 @@ function run(){try{fix()}catch(e){}}
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,60)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
+
+<style>/*SEM-ORCAMENTO-1512*/table.sem-diaria tr>:last-child{display:none}@media (min-width:901px){.rx:not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>
+<script>/*SEM-ORCAMENTO-1512*/(function(){
+function run(){try{
+ document.querySelectorAll("div").forEach(function(d){var s=d.querySelector(":scope>span");if(s&&/orçamento previsto/i.test(s.textContent))d.remove()});
+ document.querySelectorAll("tr").forEach(function(r){if(/Google Voos \(via SerpApi\)/.test(r.textContent))r.remove()});
+ document.querySelectorAll("th").forEach(function(x){if(/^\s*diária\s*$/i.test(x.textContent)){var t=x.closest("table");if(t)t.classList.add("sem-diaria")}});
+}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,80)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
