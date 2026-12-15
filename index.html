@@ -4502,6 +4502,9 @@ if(document.readyState!=="loading")run();else document.addEventListener("DOMCont
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
 
+
+<style>/*LARGURA-1480*/.in{max-width:1480px!important}@media (min-width:1500px){.gl-temas{column-count:2!important}}</style>
+
 <style>/*PLANO-CAMPO-1512*/
 #campoGeral>.cs,#campoGeral>#dgWk,#campoGeral>.c4leg,#campoGeral>.tscroll,#campoGeral>.tscroll+.fnote,#campoGeral>#c4rotas{display:none!important}
 #pcBox{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(11,47,71,.12);padding:16px 18px;margin:8px 0 18px}
@@ -4569,7 +4572,7 @@ var IA={SBIZ:"IMP",SBPJ:"PMW",SBPL:"PNZ",SBTE:"THE",SBGO:"GYN",SBUL:"UDI",SBCF:"
 function dd(d){return ("0"+d).slice(-2)+"/01"}
 function gv(o,dz,d){return ["GRU","CGH"].map(function(sp){var a=o?sp:dz,b2=o?dz:sp;return '<a class="exl" target="_blank" rel="noopener" href="https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=one%20way%20flights%20from%20'+a+'%20to%20'+b2+'%20on%202027-01-'+("0"+d).slice(-2)+'">Google Voos ('+sp+') ↗</a>'}).join("")}
 function tabela(){var r=D.R.filter(function(r){return r.key===st.sel[0]})[0];if(!r)return "";
- var Ws=D.W.map(function(w,i){return i}).filter(function(i){return st.sem==="todas"||String(i)===st.sem});
+ var Ws=D.W.map(function(w,i){return i});
  var h='<table class="pti"><caption>Semana a semana · '+esc(r.nome)+' <small style="font-weight:400;color:var(--muted,#5b6b78)">equipe '+esc(r.eq)+'</small> '+r.dg+'</caption><thead><tr><th>Na ordem da viagem</th><th style="text-align:right">Quando</th></tr></thead><tbody>';
  Ws.forEach(function(i){var x=r.sem[i];if(!x)return;var seg=11+7*i,sex=seg+4;var m=/^(.*?)\s*\((\w+)\):\s*(.*)$/.exec(x.air)||[0,x.air,"",""];var ap=m[1],ic=m[2],km=m[3],dz=IA[ic]||ic;
   var maps='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent("Aeroporto "+ap)+'&destination='+encodeURIComponent(x.mun+", "+x.uf);
@@ -4582,15 +4585,19 @@ function tabela(){var r=D.R.filter(function(r){return r.key===st.sel[0]})[0];if(
   x.ln.forEach(function(l){if(/^Obs/.test(l[0])&&l[1])h+='<tr class="obs"><td colspan="2">⚠ '+esc(l[1])+'</td></tr>'})});
  return h+'</tbody></table>'}
 function draw(){var b=document.getElementById("pcBox");if(!b||!D)return;
- var R=D.R.filter(function(r){return st.reg==="todas"||r.key===st.reg}),Ws=D.W.map(function(w,i){return i}).filter(function(i){return st.sem==="todas"||String(i)===st.sem});
+ var R=D.R.filter(function(r){return st.reg==="todas"||r.key===st.reg}),Ws=D.W.map(function(w,i){return i});
  if(!st.sel||!R.some(function(r){return r.key===st.sel[0]})||Ws.indexOf(st.sel[1])<0)st.sel=[R[0].key,Ws[0]];
- var f='<div class="pcf"><div><span class="l">Região</span>'+[["todas","Todas"]].concat(D.R.map(function(r){return[r.key,r.nome]})).map(function(o){return '<button type="button" data-f="reg" data-v="'+o[0]+'" aria-pressed="'+(st.reg===o[0])+'">'+esc(o[1])+'</button>'}).join("")+'</div>';
- f+='<div><span class="l">Semana</span>'+[["todas","Todas"]].concat(D.W.map(function(w,i){return[String(i),w.replace(/^Semana\s*/,"")]})).map(function(o){return '<button type="button" data-f="sem" data-v="'+o[0]+'" aria-pressed="'+(st.sem===o[0])+'">'+esc(o[1])+'</button>'}).join("")+'</div></div>';
+ var f='';
  var g='<div class="pcg" style="--n:'+Ws.length+'"><div class="pch"><div></div>'+Ws.map(function(i){return '<div>'+esc(D.W[i])+'</div>'}).join("")+'</div>';
  R.forEach(function(r){g+='<div class="pcr"><div class="pcrl" style="'+(r.cor||"")+';--c:'+(/--c:([^;]+)/.exec(r.cor||"")||[0,"#9AA8B3"])[1]+'"><b>'+esc(r.nome)+' <small style="display:inline">'+esc(r.uf)+'</small></b><small>'+esc(r.eq)+'</small>'+r.dg+'</div>'+Ws.map(function(i){return r.sem[i]?card(r,r.sem[i]):"<div></div>"}).join("")+'</div>'});
  g+='</div>';
- b.innerHTML='<h3 style="margin:0 0 4px">Plano de campo</h3><p class="pcn" style="margin:0 0 12px">Clique num município para ver a viagem item a item, abaixo: ida na segunda, coleta de terça a quinta, volta na sexta.</p>'+f+'<div class="pcw"><div>'+g+'</div>'+tabela()+'</div><p class="pcn">Ordem das visitas: planilha 05 (provisória até a confirmação das prefeituras). Situação: planilha 04. Distâncias do aeroporto, de carro (OSRM).</p>'}
-function run(){try{var g=document.getElementById("campoGeral");if(!g)return;if(document.getElementById("pcBox")){if(!D){D=ler();if(D)draw()}return}
+ b.innerHTML='<h3 style="margin:0 0 4px">Plano de campo</h3><p class="pcn" style="margin:0 0 12px">Clique num município para ver a viagem item a item, abaixo: ida na segunda, coleta de terça a quinta, volta na sexta. Para ver uma região só, use os botões acima.</p>'+f+'<div class="pcw"><div>'+g+'</div>'+tabela()+'</div><p class="pcn">Ordem das visitas: planilha 05 (provisória até a confirmação das prefeituras). Situação: planilha 04. Distâncias do aeroporto, de carro (OSRM).</p>'}
+function topo(){var rs=document.getElementById("regsel");if(!rs)return;
+ if(!rs.dataset.pc){rs.dataset.pc=1;rs.addEventListener("click",function(e){var bt=e.target.closest("button[data-reg]");if(!bt||!D)return;e.preventDefault();e.stopImmediatePropagation();st.reg=bt.getAttribute("data-reg")||"todas";st.sel=null;try{history.replaceState(null,"",st.reg==="todas"?"#campo":"#campo-"+st.reg)}catch(x){}draw();topo()},true)}
+ var m=/^#campo-([a-z-]+)/.exec(location.hash);if(m&&D&&D.R.some(function(r){return r.key===m[1]})&&st.reg!==m[1]){st.reg=m[1];st.sel=null;draw()}
+ var g=document.getElementById("campoGeral"),rp=document.getElementById("regpg");if(g&&g.hidden)g.hidden=false;if(rp&&!rp.hidden){rp.hidden=true}
+ [].forEach.call(rs.querySelectorAll("button[data-reg]"),function(b2){var on=(b2.getAttribute("data-reg")||"todas")===st.reg;b2.classList.toggle("on",on);b2.setAttribute("aria-selected",on)})}
+function run(){try{var g=document.getElementById("campoGeral");if(!g)return;topo();if(document.getElementById("pcBox")){if(!D){D=ler();if(D)draw()}return}
  D=ler();if(!D)return;var b=document.createElement("section");b.id="pcBox";var h=g.querySelector("#calendario");(h?h.nextSibling:g.firstChild).parentNode.insertBefore(b,h?h.nextSibling:g.firstChild);if(h)h.style.display="none";
  b.addEventListener("click",function(e){var f=e.target.closest("[data-f]");if(f){st[f.getAttribute("data-f")]=f.getAttribute("data-v");draw();return}
   var c=e.target.closest(".pcc");if(c){st.sel=[c.getAttribute("data-k"),+c.getAttribute("data-w")];draw();var d=b.querySelector(".pti tr.wkh.on");if(d){var y=d.getBoundingClientRect().top;if(y>window.innerHeight-80||y<100)window.scrollTo({top:scrollY+y-140,behavior:"smooth"})}return}
@@ -4599,5 +4606,3 @@ function run(){try{var g=document.getElementById("campoGeral");if(!g)return;if(d
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
-
-<style>/*LARGURA-1480*/.in{max-width:1480px!important}@media (min-width:1500px){.gl-temas{column-count:2!important}}</style>
