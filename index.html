@@ -4376,3 +4376,12 @@ function run(){try{var h=document.getElementById("projeto");if(!h||h.querySelect
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
+
+<script>/*OBJ13-1512*/(function(){
+function run(){try{var g=document.getElementById("dgProd");if(!g||g.querySelector(".obj13"))return;
+ var w=document.createTreeWalker(g,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/5 regiões, com a rede de proteção\s*$/.test(n.nodeValue)){
+ var s=document.createElement("span");s.className="obj13";s.textContent=" e formação de atores do SGDCA (Objetivo 1.3 do TdR)";
+ n.parentNode.insertBefore(s,n.nextSibling);break}}}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
