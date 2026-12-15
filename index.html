@@ -4328,3 +4328,13 @@ function run(){try{var m=document.querySelector("main");if(!m)return;var w=docum
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
+
+<script>/*TDR-1512*/(function(){
+var TX="Os riscos à saúde e ao desenvolvimento reforçam o ciclo intergeracional da pobreza e da exclusão educacional: em 2022, 23,6% das crianças e adolescentes de 5 a 17 anos em trabalho infantil não frequentavam a escola (PNAD Contínua, citada no TdR).";
+function run(){try{if(document.getElementById("tdrCiclo"))return;var host=document.querySelector("#projeto");if(!host)return;
+ var w=document.createTreeWalker(host,NodeFilter.SHOW_TEXT),n,el=null;while(n=w.nextNode()){if(/^\s*Crianças e adolescentes trabalhando em lixões/.test(n.nodeValue)){el=n.parentElement;break}}
+ if(!el)return;var card=el.closest("li,div")||el;var p=document.createElement("p");p.id="tdrCiclo";p.style.cssText="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)";p.textContent=TX;
+ var last=card.lastElementChild&&card.lastElementChild!==el?card.lastElementChild:el;(el.parentElement===card?el:last).after(p)}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
