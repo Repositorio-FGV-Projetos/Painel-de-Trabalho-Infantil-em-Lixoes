@@ -4338,13 +4338,3 @@ function run(){try{if(document.getElementById("tdrCiclo"))return;var host=docume
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
-
-<script>/*PNRS-1512*/(function(){
-var L1="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm",L2="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14026.htm";
-function a(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'}
-var H="<b>2. Contexto</b>A Política Nacional de Resíduos Sólidos ("+a(L1,"Lei nº 12.305/2010")+") prevê a erradicação dos lixões; o novo marco do saneamento ("+a(L2,"Lei nº 14.026/2020")+") fixou o prazo final em 2024, escalonado pelo porte do município. Mesmo assim, centenas continuam ativos: 862 municípios declararam lixão no estudo da SNDCA (2024), feito com dados de 2023 do Observatório dos Lixões/CNM.";
-function run(){try{var li=[].slice.call(document.querySelectorAll("#projeto li")).find(function(x){var b=x.querySelector("b");return b&&b.textContent.trim()==="2. Contexto"});
- if(li&&!li.dataset.pnrs){li.dataset.pnrs=1;li.innerHTML=H}}catch(e){}}
-if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
-var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
-})();</script>
