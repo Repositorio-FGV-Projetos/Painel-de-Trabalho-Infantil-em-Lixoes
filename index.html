@@ -4487,4 +4487,19 @@ if(document.readyState!=="loading")run();else document.addEventListener("DOMCont
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
 
+<style>/*ABAS-ENXUTAS-1512*/details.abx{margin-bottom:18px}</style>
+<script>/*ABAS-ENXUTAS-1512*/(function(){
+var sv=Element.prototype.scrollIntoView;if(!sv.__ab){Element.prototype.scrollIntoView=function(){var d=this.closest&&this.closest("details.abx");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details.abx")}return sv.apply(this,arguments)};Element.prototype.scrollIntoView.__ab=1}
+function fold(id,before,els,tit,sub){if(document.getElementById(id)||!before||!els.length)return;var d=document.createElement("details");d.className="fold abx";d.id=id;
+ var s=document.createElement("summary");s.innerHTML=tit+(sub?" <small>"+sub+"</small>":"");d.appendChild(s);before.parentNode.insertBefore(d,before);els.forEach(function(e){d.appendChild(e)})}
+function run(){try{
+ var p=document.getElementById("porque");if(p&&!p.closest("details")){var h=p.querySelector("h3");fold("porqueFold",p,[p],"Por que o projeto existe: a linha lógica","problema, contexto, objetivo e resultados esperados");if(h)h.style.display="none"}
+ var e=document.getElementById("eap");if(e&&!e.closest("details")){var h2=e.querySelector("h3");fold("eapFold",e,[e],"Estrutura do projeto (EAP)","6 produtos e seus pacotes de trabalho");if(h2)h2.style.display="none"}
+ var m=document.querySelector('[data-v="metodo"]>.in');if(m&&!document.getElementById("etapasFold")){var sh=m.querySelector(":scope>.sechead"),es=m.querySelector(":scope>.estp");if(sh&&es)fold("etapasFold",sh,[sh,es],"Quatro etapas, com regras públicas","pré-seleção, elegibilidade, índice e lista final")}
+var pc=document.getElementById("prodconteudo");if(pc&&!pc.dataset.fech){pc.dataset.fech=1;[].forEach.call(pc.querySelectorAll("details[open]"),function(d){d.open=false})}
+}catch(x){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
+
 <style>/*LARGURA-1480*/.in{max-width:1480px!important}@media (min-width:1500px){.gl-temas{column-count:2!important}}</style>
