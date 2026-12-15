@@ -4462,3 +4462,29 @@ function run(){try{if(document.getElementById("semaf"))return;var v=document.get
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
+
+<style>/*LARGURA-1480*/.in{max-width:1480px!important}@media (min-width:1500px){.gl-temas{column-count:2!important}}</style>
+
+<style>/*STATUS-ENXUTO-1512*/
+#hoje .rx,#hoje #t147-hoje-2,#hoje #andK,#hoje #stk6,#hoje #ag6,#hoje #kanw,#hoje .ag6-esc{display:none!important}
+#semaf{padding:14px 16px}#semaf .smsub{display:none}#semaf .smg{gap:10px}
+#semaf .smc{padding:8px}#semaf .smch span{font-size:17px}#semaf .smcd{margin:0 0 6px}
+#semaf .smm{padding:5px 8px;margin:0 0 4px;align-items:center;cursor:pointer;border-left-width:4px}
+#semaf .smm .d{margin-top:0;width:9px;height:9px;flex-basis:9px}
+#semaf .smm small{display:inline;margin-left:4px}#semaf .smm small:before{content:"· "}
+#semaf .smm:hover{border-color:#9AA8B3}
+#semaf+#artic{margin-top:-6px}
+</style>
+<script>/*STATUS-ENXUTO-1512*/(function(){
+function run(){try{var v=document.querySelector("#hoje>.in");if(!v)return;
+ var s=document.getElementById("semaf"),a=document.getElementById("artic");
+ if(s&&a&&s.nextElementSibling!==a)s.parentNode.insertBefore(a,s.nextSibling);
+ var h=document.getElementById("t147-hoje-2");if(h){var fn=h.parentNode.querySelector("#kanw");var p=fn&&fn.nextElementSibling;if(p&&p.classList.contains("fnote"))p.style.display="none";var tg=h.parentNode.querySelector("#ag6+button.c6-tg");if(tg)tg.style.display="none"}
+ var cs=document.querySelector("#hoje .vh .cs");if(cs&&!cs.querySelector(".dias")){var d=Math.ceil((new Date(2027,0,11)-new Date(new Date().toDateString()))/864e5);if(d>0){var sp=document.createElement("span");sp.className="dias";sp.textContent=" Faltam "+d+" dias para a coleta.";cs.appendChild(sp)}}
+ var u=document.getElementById("pc6"),t=document.getElementById("produtos6");
+ if(u&&t&&!u.closest("details")){var dt=document.createElement("details");dt.className="fold";dt.id="prodFold";var sm=document.createElement("summary");sm.innerHTML="Produtos e prazos <small>entregas, prazos e dias vs TdR</small>";dt.appendChild(sm);t.parentNode.insertBefore(dt,t);t.style.display="none";dt.appendChild(u);var tb=dt.nextElementSibling;if(tb&&tb.tagName==="TABLE")dt.appendChild(tb)}
+ if(s&&!s.dataset.clk){s.dataset.clk=1;s.addEventListener("click",function(e){var m=e.target.closest(".smm");if(!m)return;var n=m.querySelector("b");if(!n)return;var bt=[].filter.call(document.querySelectorAll("#ag6 button[data-fc]"),function(x){return x.textContent.trim()===n.textContent.trim()})[0];if(bt)bt.click()})}
+}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
