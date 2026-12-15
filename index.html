@@ -4357,3 +4357,13 @@ function run(){try{if(document.getElementById("odsMeta"))return;var t=document.g
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
+
+<script>/*BRA-1512*/(function(){
+var NM="“Fortalecimento da garantia do direito à vida e da redução da violência contra crianças e adolescentes no Brasil”";
+function run(){try{var g=document.getElementById("dgOrg");if(!g||g.querySelector(".braNome"))return;
+ var w=document.createTreeWalker(g,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/BRA\/18\/024\s*$/.test(n.nodeValue)){
+ var s=document.createElement("span");s.className="braNome";s.style.cssText="display:block;margin-top:3px;font-style:italic";s.textContent=NM;
+ n.parentNode.insertBefore(s,n.nextSibling);break}}}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
