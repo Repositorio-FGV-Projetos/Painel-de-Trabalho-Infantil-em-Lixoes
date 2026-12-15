@@ -4318,3 +4318,13 @@ if(document.readyState!=="loading")run();else document.addEventListener("DOMCont
 window.addEventListener("hashchange",function(){setTimeout(run,120)});
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,200)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
+
+<script>/*DECRETO-1512*/(function(){
+var U="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6481.htm",RX=/Decreto n[º°o] ?6\.481\/2008/;
+function run(){try{var m=document.querySelector("main");if(!m)return;var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n,L=[];
+ while(n=w.nextNode()){if(RX.test(n.nodeValue)&&!n.parentElement.closest("a,script,style"))L.push(n)}
+ L.forEach(function(n){var t=n.nodeValue,i=t.search(RX),k=t.match(RX)[0];var a=document.createElement("a");a.href=U;a.target="_blank";a.rel="noopener";a.textContent=k;a.title="Decreto nº 6.481/2008 (Lista TIP) no Planalto";
+  var r=n.splitText(i);r.nodeValue=r.nodeValue.slice(k.length);n.parentNode.insertBefore(a,r)})}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
