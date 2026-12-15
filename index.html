@@ -4504,6 +4504,7 @@ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)})
 
 <style>/*LARGURA-1480*/.in{max-width:1480px!important}@media (min-width:1500px){.gl-temas{column-count:2!important}}</style>
 
+
 <style>/*PLANO-CAMPO-1512*/
 #campoGeral>.cs,#campoGeral>#dgWk,#campoGeral>.c4leg,#campoGeral>.tscroll,#campoGeral>.tscroll+.fnote,#campoGeral>#c4rotas{display:none!important}
 #pcBox{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(11,47,71,.12);padding:16px 18px;margin:8px 0 18px}
@@ -4511,7 +4512,7 @@ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)})
 #pcBox .pcf span.l{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#5b6b78);margin-right:6px}
 #pcBox .pcf button{border:1px solid #cfd9e1;background:#f4f7f9;border-radius:999px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px}
 #pcBox .pcf button[aria-pressed=true]{background:#0b2f47;color:#fff;border-color:#0b2f47}
-#pcBox .pcw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+#pcBox .pcw{display:block}
 #pcBox .pcg{display:grid;gap:8px}
 #pcBox .pch,#pcBox .pcr{display:grid;grid-template-columns:150px repeat(var(--n,3),minmax(0,1fr));gap:8px}
 #pcBox .pch div{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#5b6b78);font-weight:600;padding:0 4px}
@@ -4532,7 +4533,21 @@ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)})
 #pcBox .pcd .obs{font-size:12.5px;color:#7a4b00;background:#fff6dc;border-radius:6px;padding:6px 8px;margin:6px 0 0}
 #pcBox .pcd .pcfc{margin-top:12px;border:0;background:#1d5a85;color:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
 #pcBox .pcn{margin:10px 0 0;font-size:12px;color:var(--muted,#5b6b78)}
-@media(max-width:1100px){#pcBox .pcw{grid-template-columns:1fr}#pcBox .pcd{position:static}}
+#pcBox .pti{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:13.5px}
+#pcBox .pti caption{text-align:left;font-weight:700;font-size:16px;padding:0 0 8px}
+#pcBox .pti th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#5b6b78);padding:6px 8px;border-bottom:2px solid #d5dee6}
+#pcBox .pti tr.wkh td{background:#e8eef3;padding:9px 8px;border-top:1px solid #d5dee6}
+#pcBox .pti tr.wkh.on td{background:#dbe7f1}#pcBox .pti tr.wkh.on td:first-child{box-shadow:inset 4px 0 0 #0b2f47}
+#pcBox .pti tr.wkh .wn{font-weight:700;margin-right:8px}#pcBox .pti tr.wkh .wd{color:var(--muted,#5b6b78);font-size:12.5px}
+#pcBox .pti tr.wki td{padding:7px 8px 7px 26px;border-top:1px solid #e6ecf1;vertical-align:top}
+#pcBox .pti tr.wki td:last-child{padding-left:8px;text-align:right;white-space:nowrap;color:#1d5a85;font-weight:600;font-size:12.5px}
+#pcBox .pti tr.wki .q{font-size:12.5px;color:var(--muted,#5b6b78);margin-top:2px}
+#pcBox .pti .exl{display:inline-block;border:1px solid #9fb3c2;border-radius:999px;padding:1px 8px;font-size:12px;margin:2px 4px 0 0;color:#0b2f47;text-decoration:none;white-space:nowrap}
+#pcBox .pti .exl:hover{background:#0b2f47;color:#fff}
+#pcBox .pti .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:#fff;background:var(--s);margin-left:6px}
+#pcBox .pti .obs td{background:#fff6dc;color:#7a4b00;font-size:12.5px;padding:6px 8px 6px 26px}
+#pcBox .pti .fcb{border:0;background:none;color:#1d5a85;text-decoration:underline;cursor:pointer;font:inherit;font-size:12.5px;padding:0;margin-left:6px}
+@media(max-width:700px){#pcBox .pti tr.wki td:last-child{display:none}}
 @media(max-width:700px){#pcBox .pch{display:none}#pcBox .pcr{grid-template-columns:1fr}}
 </style>
 <script>/*PLANO-CAMPO-1512*/(function(){
@@ -4553,13 +4568,22 @@ function ler(){var g=document.getElementById("campoGeral");if(!g)return null;var
  return {W:W,R:R}}
 function card(r,x){var sel=st.sel&&st.sel[0]===r.key&&st.sel[1]===x.w;var ap=x.air.split(":")[0].replace(/\s*\(.*\)/,""),km=(x.air.split(":")[1]||"").trim();
  return '<button type="button" class="pcc" style="--s:'+x.s+'" data-k="'+r.key+'" data-w="'+x.w+'" aria-pressed="'+sel+'"><b>'+esc(x.mun)+' <small style="display:inline">'+esc(x.uf)+'</small></b><small><i></i>'+esc(x.sit)+'</small><small>✈ '+esc(ap)+(km?' · 🚗 '+esc(km):'')+'</small></button>'}
-function det(){var r=D.R.filter(function(r){return r.key===st.sel[0]})[0];if(!r)return "";var x=r.sem[st.sel[1]];if(!x)return "";
- var h='<h4>'+esc(x.mun)+' <small style="font-weight:400">'+esc(x.uf)+'</small></h4><p class="sub">'+esc(r.nome)+' · '+esc(D.W[x.w]||"")+'</p>';
- h+='<span class="pill" style="--s:'+x.s+'">'+esc(x.sit)+'</span> <span style="font-size:13px">Equipe: '+esc(r.eq)+'</span> '+r.dg;
- var ic={"Seg":"✈ ida","Ter a Qui":"coleta","Sex":"✈ volta"};
- h+='<ul class="pct">';var ob="";x.ln.forEach(function(l){if(/^Obs/.test(l[0])){ob+=l[1]+" ";return}if(!l[1])return;var k=l[0];var t=Object.keys(ic).filter(function(z){return k.indexOf(z)===0})[0];h+='<li><b>'+esc(k)+(t?' · '+ic[t]:'')+'</b>'+esc(l[1])+'</li>'});h+='</ul>';
- if(ob)h+='<p class="obs">'+esc(ob.trim())+'</p>';
- if(x.fc)h+='<button type="button" class="pcfc" data-fc2="'+x.fc+'">Ver ficha do município →</button>';return h}
+var IA={SBIZ:"IMP",SBPJ:"PMW",SBPL:"PNZ",SBTE:"THE",SBGO:"GYN",SBUL:"UDI",SBCF:"CNF",SBPF:"PFB",SBCA:"CAC",SBMG:"MGF"};
+function dd(d){return ("0"+d).slice(-2)+"/01"}
+function gv(o,dz,d){return ["GRU","CGH"].map(function(sp){var a=o?sp:dz,b2=o?dz:sp;return '<a class="exl" target="_blank" rel="noopener" href="https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=one%20way%20flights%20from%20'+a+'%20to%20'+b2+'%20on%202027-01-'+("0"+d).slice(-2)+'">Google Voos ('+sp+') ↗</a>'}).join("")}
+function tabela(){var r=D.R.filter(function(r){return r.key===st.sel[0]})[0];if(!r)return "";
+ var Ws=D.W.map(function(w,i){return i}).filter(function(i){return st.sem==="todas"||String(i)===st.sem});
+ var h='<table class="pti"><caption>Semana a semana · '+esc(r.nome)+' <small style="font-weight:400;color:var(--muted,#5b6b78)">equipe '+esc(r.eq)+'</small> '+r.dg+'</caption><thead><tr><th>Na ordem da viagem</th><th style="text-align:right">Quando</th></tr></thead><tbody>';
+ Ws.forEach(function(i){var x=r.sem[i];if(!x)return;var seg=11+7*i,sex=seg+4;var m=/^(.*?)\s*\((\w+)\):\s*(.*)$/.exec(x.air)||[0,x.air,"",""];var ap=m[1],ic=m[2],km=m[3],dz=IA[ic]||ic;
+  var maps='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent("Aeroporto "+ap)+'&destination='+encodeURIComponent(x.mun+", "+x.uf);
+  h+='<tr class="wkh'+(st.sel[1]===i?' on':'')+'"><td><span class="wn">'+esc(D.W[i])+'</span><b>'+esc(x.mun)+' ('+esc(x.uf)+')</b> <span class="wd">a '+esc(km)+' do aeroporto de '+esc(ap)+'</span> <a class="exl" target="_blank" rel="noopener" href="'+maps+'">Ver rota no Maps ↗</a><span class="pill" style="--s:'+x.s+'">'+esc(x.sit)+'</span>'+(x.fc?'<button type="button" class="fcb" data-fc2="'+x.fc+'">ficha</button>':'')+'</td><td></td></tr>';
+  h+='<tr class="wki"><td><b>✈️ Voo SP → '+esc(ap)+'</b><div class="q">2 pessoas · ida em '+dd(seg)+' · '+gv(1,dz,seg)+'</div></td><td>Seg '+dd(seg)+'</td></tr>';
+  h+='<tr class="wki"><td><b>🚗 Carro alugado</b><div class="q">retirada e devolução no aeroporto de '+esc(ap)+' · '+esc(km)+' até o município</div></td><td>Seg a Sex</td></tr>';
+  h+='<tr class="wki"><td><b>🏨 Hospedagem</b><div class="q">4 noites × 2 pessoas, no município ou perto · cotações em "Estadias cotadas", abaixo</div></td><td>Seg a Qui</td></tr>';
+  h+='<tr class="wki"><td><b>📋 Coleta</b><div class="q">3 dias no município · até 12 entrevistas com catadores adultos</div></td><td>Ter a Qui</td></tr>';
+  h+='<tr class="wki"><td><b>✈️ Voo '+esc(ap)+' → SP</b><div class="q">2 pessoas · volta em '+dd(sex)+' · '+gv(0,dz,sex)+'</div></td><td>Sex '+dd(sex)+'</td></tr>';
+  x.ln.forEach(function(l){if(/^Obs/.test(l[0])&&l[1])h+='<tr class="obs"><td colspan="2">⚠ '+esc(l[1])+'</td></tr>'})});
+ return h+'</tbody></table>'}
 function draw(){var b=document.getElementById("pcBox");if(!b||!D)return;
  var R=D.R.filter(function(r){return st.reg==="todas"||r.key===st.reg}),Ws=D.W.map(function(w,i){return i}).filter(function(i){return st.sem==="todas"||String(i)===st.sem});
  if(!st.sel||!R.some(function(r){return r.key===st.sel[0]})||Ws.indexOf(st.sel[1])<0)st.sel=[R[0].key,Ws[0]];
@@ -4568,11 +4592,11 @@ function draw(){var b=document.getElementById("pcBox");if(!b||!D)return;
  var g='<div class="pcg" style="--n:'+Ws.length+'"><div class="pch"><div></div>'+Ws.map(function(i){return '<div>'+esc(D.W[i])+'</div>'}).join("")+'</div>';
  R.forEach(function(r){g+='<div class="pcr"><div class="pcrl" style="'+(r.cor||"")+';--c:'+(/--c:([^;]+)/.exec(r.cor||"")||[0,"#9AA8B3"])[1]+'"><b>'+esc(r.nome)+' <small style="display:inline">'+esc(r.uf)+'</small></b><small>'+esc(r.eq)+'</small>'+r.dg+'</div>'+Ws.map(function(i){return r.sem[i]?card(r,r.sem[i]):"<div></div>"}).join("")+'</div>'});
  g+='</div>';
- b.innerHTML='<h3 style="margin:0 0 4px">Plano de campo</h3><p class="pcn" style="margin:0 0 12px">Clique num município para ver a semana: ida na segunda, coleta de terça a quinta, volta na sexta.</p>'+f+'<div class="pcw"><div>'+g+'</div><div class="pcd">'+det()+'</div></div><p class="pcn">Ordem das visitas: planilha 05 (provisória até a confirmação das prefeituras). Situação: planilha 04. Distâncias do aeroporto, de carro (OSRM).</p>'}
+ b.innerHTML='<h3 style="margin:0 0 4px">Plano de campo</h3><p class="pcn" style="margin:0 0 12px">Clique num município para ver a viagem item a item, abaixo: ida na segunda, coleta de terça a quinta, volta na sexta.</p>'+f+'<div class="pcw"><div>'+g+'</div>'+tabela()+'</div><p class="pcn">Ordem das visitas: planilha 05 (provisória até a confirmação das prefeituras). Situação: planilha 04. Distâncias do aeroporto, de carro (OSRM).</p>'}
 function run(){try{var g=document.getElementById("campoGeral");if(!g)return;if(document.getElementById("pcBox")){if(!D){D=ler();if(D)draw()}return}
  D=ler();if(!D)return;var b=document.createElement("section");b.id="pcBox";var h=g.querySelector("#calendario");(h?h.nextSibling:g.firstChild).parentNode.insertBefore(b,h?h.nextSibling:g.firstChild);if(h)h.style.display="none";
  b.addEventListener("click",function(e){var f=e.target.closest("[data-f]");if(f){st[f.getAttribute("data-f")]=f.getAttribute("data-v");draw();return}
-  var c=e.target.closest(".pcc");if(c){st.sel=[c.getAttribute("data-k"),+c.getAttribute("data-w")];draw();if(window.innerWidth<1100){var d=b.querySelector(".pcd");if(d)d.scrollIntoView({behavior:"smooth",block:"start"})}return}
+  var c=e.target.closest(".pcc");if(c){st.sel=[c.getAttribute("data-k"),+c.getAttribute("data-w")];draw();var d=b.querySelector(".pti tr.wkh.on");if(d){var y=d.getBoundingClientRect().top;if(y>window.innerHeight-80||y<100)window.scrollTo({top:scrollY+y-140,behavior:"smooth"})}return}
   var fc=e.target.closest("[data-fc2]");if(fc){var o=document.querySelector('#campoGeral .tscroll [data-fc="'+fc.getAttribute("data-fc2")+'"]');if(o)o.click()}});
  draw()}catch(x){}}
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
