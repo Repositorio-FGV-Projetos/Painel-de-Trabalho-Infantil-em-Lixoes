@@ -4197,3 +4197,124 @@ function run(){try{
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,80)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
+
+<style>/*VISUAL-1512*/
+:root{--ink-2:#0f2233}
+main{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+main .ts12{font-size:12px!important;line-height:1.5!important}
+main .ts13{font-size:13.5px!important;line-height:1.5!important}
+main .ts15{font-size:15px!important;line-height:1.6!important}
+main .ts17{font-size:17px!important;line-height:1.55!important}
+main .ts20{font-size:20px!important;line-height:1.3!important}
+main .ts24{font-size:24px!important;line-height:1.25!important}
+main .ts30{font-size:30px!important;line-height:1.15!important}
+main .ts36{font-size:36px!important;line-height:1.15!important}
+main .ts12,main .ts13,main .ts15,main .ts17{letter-spacing:normal!important}
+main .ts20,main .ts24,main .ts30,main .ts36{letter-spacing:-.01em!important}
+main .tsup{letter-spacing:.05em!important}
+@media (max-width:700px){main .ts36{font-size:28px!important}main .ts30{font-size:26px!important}main .ts24{font-size:21px!important}main .ts20{font-size:18px!important}}
+.eapfig{text-align:center}.eapfig>h3,.eapfig>figcaption{text-align:left}.eapfig>button{max-width:880px!important;margin-left:auto!important;margin-right:auto!important;display:block!important}
+.vh .cs,.vh p.cs{max-width:110ch!important}
+.in p.cs,.in .fnote,.in p.lead{max-width:120ch}
+.vh.vhx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.vhst{display:flex;gap:12px}
+.vhst div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 18px;min-width:120px;text-align:left}
+.vhst b{display:block;font-size:30px;line-height:1.1;color:#fff;font-weight:800}
+.vhst span{display:block;font-size:13.5px;line-height:1.4;color:#e3edf5;margin-top:4px}
+@media (max-width:1199px){.vh.vhx{grid-template-columns:1fr}.vhst{flex-wrap:wrap}}
+ul.r6>li.rk-off{display:none!important}
+.rk-more{margin:12px 0 0;display:inline-flex;gap:8px;align-items:center;font:600 13.5px/1.4 var(--f-body);color:#0b2f47;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.c6hint{display:none;font-size:12px;color:var(--muted);margin:4px 0}
+@media (max-width:700px){
+ header.top .tools{width:100%!important;max-width:none!important;margin:6px 0 0!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;align-items:center}
+ header.top .tools #busca{flex:1 1 auto;min-width:0}
+ header.top .tools #sync,header.top .tools #btnPrint,header.top .tools #btnExport{display:none!important}
+ header.top .tools #btnApp{font-size:0!important;padding:6px 10px!important}
+ header.top .tools #btnApp::before{content:"📲";font-size:16px}
+ .c6hint{display:block}
+ .vhst{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vhst div{min-width:0;padding:8px 10px}.vhst b{font-size:22px}.vhst span{font-size:12px}
+}
+/* diagramas */
+.dg{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--card);padding:20px 22px;margin:20px 0}
+.dg>h3{margin:0 0 4px}
+.dg>p.dgs{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.dgrow{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.dgn{flex:1 1 150px;background:#f4f7fa;border:1px solid var(--line);border-top:4px solid var(--dc,#1f5f8b);border-radius:10px;padding:10px 12px;min-width:140px}
+.dgn b{display:block;font-size:15px;line-height:1.35;color:var(--ink)}
+.dgn small{display:block;font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+.dgn.dg-hl{background:#fff8dc;border-top-color:#f2c230}
+.dga{flex:0 0 34px;display:flex;align-items:center;justify-content:center;color:#1f5f8b;font-size:20px;font-weight:800}
+.dgcol{display:flex;flex-direction:column;gap:8px;flex:1 1 170px}.dgcol .dgn{flex:0 0 auto}
+.dg-org{display:flex;flex-direction:column;align-items:center;gap:0}
+.dg-org .dg-lv{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%}
+.dg-org .dg-lv>.dgn{flex:0 1 230px;text-align:center}
+.dg-org .dg-vl{width:2px;height:20px;background:#6f879a}
+.dg-org .dg-hb{height:2px;background:#6f879a;width:min(1000px,80%);margin-bottom:12px}
+.dg-org .dg-lv.dg-reg>.dgn{flex:1 1 170px;max-width:240px}
+.dg-wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dg-wk>div{border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:#f4f7fa}
+.dg-wk>div b{display:block;font-size:15px;color:var(--ink)}
+.dg-wk>div small{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
+.dg-wk .dg-tr{border-top:4px solid #1f5f8b}.dg-wk .dg-co{border-top:4px solid #0e8a4a;background:#eef8f2}.dg-wk .dg-ca{border-top:4px solid #8a9aa6}
+.dg-wkx{margin-top:10px;font-size:13.5px;color:var(--muted)}
+@media (max-width:700px){.dg-wk{grid-template-columns:1fr 1fr}.dga{flex-basis:100%;height:22px;transform:rotate(90deg)}}
+.dg-dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+.dg-dec .dgn{margin:0}
+@media (max-width:900px){.dg-dec{grid-template-columns:1fr}}
+</style>
+<script>/*VISUAL-1512*/(function(){
+/* ---------- tipografia ---------- */
+function step(fs){return fs<12.25?12:fs<14.25?13:fs<16.25?15:fs<18.5?17:fs<22?20:fs<27?24:fs<32?30:36}
+function typo(){var m=document.querySelector("main");if(!m)return;var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n,seen=new Set();
+ while(n=w.nextNode()){if(!n.nodeValue.trim())continue;var e=n.parentElement;if(!e||seen.has(e)||e.dataset.ts)continue;seen.add(e);
+  if(e.closest("svg,.eyebrow,.vhst,.dg,.eapfig,code,pre,.kbd"))continue;var c=getComputedStyle(e);var fs=parseFloat(c.fontSize);if(!fs)continue;
+  var s=step(fs);e.classList.add("ts"+s);if(c.textTransform==="uppercase")e.classList.add("tsup");e.dataset.ts=s}}
+/* ---------- aberturas com números ---------- */
+var VH={projeto:[["6","produtos"],["5","regiões"],["15","municípios de campo"]],mapa:[["15","principais"],["18","reservas"],["6","estados"]],campo:[["5","duplas, uma por região"],["3","semanas, 11 a 29/01"],["3","dias de coleta por município"]]};
+function vh(){for(var k in VH){var v=document.querySelector("#"+k+" .vh");if(!v||v.querySelector(".vhst"))continue;var t=document.createElement("div");
+  [].slice.call(v.children).forEach(function(c){t.appendChild(c)});var a=document.createElement("div");a.className="vhst";
+  a.innerHTML=VH[k].map(function(x){return "<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");v.appendChild(t);v.appendChild(a);v.classList.add("vhx")}
+ var g=document.querySelector("#glossario .vh h2");if(g&&/^Siglas e termos$/.test(g.textContent.trim()))g.textContent="Siglas e Referências"}
+/* ---------- riscos ---------- */
+function rk(){var u=document.querySelector("ul.r6");if(!u||u.dataset.vx)return;var off=[].slice.call(u.children).filter(function(l){return !l.querySelector(".urg")});
+ if(off.length<2)return;u.dataset.vx=1;off.forEach(function(l){l.classList.add("rk-off")});var b=document.createElement("button");b.type="button";b.className="rk-more";
+ b.textContent="Ver os outros "+off.length+" riscos (sem data de revisão) ▾";b.onclick=function(){var h=off[0].classList.contains("rk-off");off.forEach(function(l){l.classList.toggle("rk-off",!h)});
+ b.textContent=h?"Recolher os riscos sem data ▴":"Ver os outros "+off.length+" riscos (sem data de revisão) ▾"};u.after(b)}
+/* ---------- cronograma no celular ---------- */
+var c6done=false;function c6(){if(c6done)return;var z=document.querySelector('.c6 [data-z="90"]');if(!z)return;c6done=true;
+ var h=document.createElement("p");h.className="c6hint";h.textContent="↔ Arraste a linha do tempo para os lados; “Contrato inteiro” mostra o período todo.";var zm=z.closest(".c6-zm");if(zm)zm.after(h);
+ if(window.matchMedia("(max-width:700px)").matches){var k=0,f=function(){if(z.getAttribute("aria-pressed")!=="true")z.click();if(++k<6)setTimeout(f,500)};setTimeout(f,300)}}
+/* ---------- diagramas ---------- */
+function A(){return '<div class="dga" aria-hidden="true">→</div>'}
+function N(t,s,c,hl){return '<div class="dgn'+(hl?" dg-hl":"")+'"'+(c?' style="--dc:'+c+'"':"")+'><b>'+t+'</b>'+(s?"<small>"+s+"</small>":"")+"</div>"}
+function box(id,t,s,html){var d=document.createElement("section");d.className="dg";d.id=id;d.innerHTML="<h3>"+t+"</h3>"+(s?'<p class="dgs">'+s+"</p>":"")+html;return d}
+function h3(tab,txt){return [].slice.call(document.querySelectorAll("#"+tab+" h3")).find(function(h){return h.textContent.indexOf(txt)===0})}
+function dgs(){
+ /* 1. quem é quem */
+ if(!document.getElementById("dgOrg")){var a=h3("projeto","Por que o projeto existe");var host=a&&a.closest(".v3box");
+  if(host){host.after(box("dgOrg","Quem é quem no projeto","Instituições e papéis. A execução segue o Termo de Referência e a Proposta Técnica.",
+  '<div class="dg-org"><div class="dg-lv">'+N("PNUD","financia, pelo projeto BRA/18/024","#1f5f8b")+N("SNDCA / MDHC","contrata, acompanha e aprova os produtos","#0b2f47",1)+'</div><div class="dg-vl"></div>'+
+  '<div class="dg-lv">'+N("FGV Projetos","executa: metodologia, campo, análise e base de dados","#0e8a4a")+'</div><div class="dg-vl"></div><div class="dg-hb"></div>'+
+  '<div class="dg-lv dg-reg">'+N("Norte","1 dupla · TO","var(--r-norte,#1f8a5b)")+N("Nordeste","1 dupla · PI","var(--r-nordeste,#c26a00)")+N("Centro-Oeste","1 dupla · GO","var(--r-co,#d2342b)")+N("Sudeste","1 dupla · MG","var(--r-sudeste,#1f49a3)")+N("Sul","1 dupla · PR e RS","var(--r-sul,#60389a)")+'</div><div class="dg-vl"></div>'+
+  '<div class="dg-lv">'+N("15 municípios","prefeituras, catadores, crianças e adolescentes","#8a9aa6")+N("Rede de proteção (SGDCA)","assistência social, conselhos tutelares, saúde, educação, MP","#8a9aa6")+"</div></div>"))}}
+ /* 2. encadeamento dos produtos */
+ if(!document.getElementById("dgProd")){var e=document.getElementById("eap");if(e){e.before(box("dgProd","Como os produtos se encadeiam","Cada produto usa o resultado do anterior; a base de dados (P6) reúne tudo o que foi coletado.",
+  '<div class="dgrow">'+N("P1 · Plano e seleção","método MST-TIL e os 15 municípios","#0b2f47")+A()+N("P2 · Campo","entrevistas nos 15 municípios, jan/2027","#0b2f47",1)+A()+
+  '<div class="dgcol">'+N("P3 · Oficinas regionais","5 regiões, com a rede de proteção","#1f5f8b")+N("P4 · Diagnóstico","nacional e regional","#1f5f8b")+"</div>"+A()+N("P5 · Seminário nacional","fluxos e protocolos validados","#1f5f8b")+A()+N("P6 · Base de dados","aberta e anonimizada, com dicionário","#0e8a4a")+"</div>"))}}
+ /* 3. ciclo semanal + organização do campo */
+ if(!document.getElementById("dgWk")){var cg=document.getElementById("campoGeral");if(cg){var w=box("dgWk","Como é cada semana de campo","Formato do cenário C: a dupla volta para casa toda sexta. Repete 3 vezes, de 11 a 29/01/2027, um município por semana.",
+  '<div class="dg-wk"><div class="dg-tr"><b>Segunda</b><small>✈ São Paulo (GRU ou CGH) → aeroporto da região; retira o carro e segue para o município</small></div>'+
+  '<div class="dg-co"><b>Terça</b><small>1º dia de coleta: prefeitura, rede de proteção e lixão</small></div><div class="dg-co"><b>Quarta</b><small>2º dia de coleta: entrevistas com catadores, crianças e adolescentes</small></div>'+
+  '<div class="dg-co"><b>Quinta</b><small>3º dia de coleta; até 12 entrevistas no município</small></div><div class="dg-tr"><b>Sexta</b><small>devolve o carro e ✈ volta a São Paulo; fim de semana em casa</small></div></div>'+
+  '<p class="dg-wkx">Semana 1: 11 a 15/01 · Semana 2: 18 a 22/01 · Semana 3: 25 a 29/01. A data exata de cada visita é combinada com a prefeitura.</p>');
+  var h=cg.querySelector("h3");if(h&&h.nextElementSibling)h.nextElementSibling.after(w);else cg.prepend(w)}}
+ /* 4. se um município cair (RN17) */
+ if(!document.getElementById("dgDec")){var lf=document.getElementById("lista-final")||(h3("metodo","Lista oficial")||{}).parentElement;if(lf){lf.after(box("dgDec","Se um município principal não puder receber o campo","Curso de ação previsto nas regras (RN17), na ordem.",
+  '<div class="dg-dec">'+N("1. A prefeitura confirma?","antes do campo, a equipe confirma que o lixão segue em operação e que há acordo","#1f5f8b")+N("2. Não: entra a 1ª reserva","do mesmo estado, na ordem da lista (como Ferros no lugar de Patrocínio, 03/12)","#c26a00")+
+  N("3. Sem reserva no estado","Sul hoje; Sudeste só com Casa Grande","#d2342b")+N("4. Decide a SNDCA","a substituição é pactuada com o ministério (RN18)","#0b2f47",1)+"</div>"))}}
+}
+function run(){try{vh();rk();c6();dgs();typo()}catch(e){console.warn("VISUAL-1512",e)}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+window.addEventListener("hashchange",function(){setTimeout(run,120)});
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,200)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
