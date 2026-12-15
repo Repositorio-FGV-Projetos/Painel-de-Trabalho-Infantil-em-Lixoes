@@ -1947,7 +1947,7 @@ stk();var ag=document.getElementById("ag6");if(ag&&window.MutationObserver)new M
       <tr><td><a href="https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html" target="_blank" rel="noopener">PNAD Contínua</a></td><td>IBGE</td><td>2025</td><td>trabalho infantil por região</td><td><span class="gl-u" style="--uc:#56687a">Contexto</span></td></tr>
       <tr><td><a href="https://www.gov.br/mds/pt-br" target="_blank" rel="noopener">AEPETI</a></td><td>MDS</td><td>2025–2026</td><td>municípios com cofinanciamento federal</td><td><span class="gl-u" style="--uc:#56687a">Contexto</span></td></tr>
       <tr><td><a href="https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas" target="_blank" rel="noopener">Aeroportos com voo regular (ANAC, VRA)</a> · <a href="https://project-osrm.org" target="_blank" rel="noopener">rotas OSRM</a></td><td>ANAC; equipe</td><td>set–nov/2026</td><td>aeroporto mais rápido por estrada, para avaliar inviabilidade (RN17)</td><td><span class="gl-u" style="--uc:#1f8a8a">Logística</span></td></tr>
-      <tr><td><a href="https://www.google.com/travel/flights" target="_blank" rel="noopener">Google Voos (via SerpApi)</a></td><td>Google</td><td>consulta diária</td><td>preço das passagens no simulador (tarifa básica); até 04/12/2026, Decolar</td><td><span class="gl-u" style="--uc:#b5483b">Orçamento</span></td></tr>
+      
     </tbody></table></div></div>
   <a class="gl-up" href="#siglas">↑ voltar ao início da aba</a>
   <div class="sechead" id="gl-bench" style="margin-top:36px"><span class="kicker">Benchmarking</span><h2>Estudos e experiências de referência</h2></div>
@@ -3367,7 +3367,6 @@ var nD=Object.keys(duplas).length,dias=Math.round((dt(CI)-hoje)/DAY);
 var orc="R$ "+(ORC/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil";
 var rx='<div><b>'+nAc+' de '+tot+'</b><span>municípios confirmados</span><small>prefeitura com acordo fechado</small></div>'+
  '<div><b>'+nD+' de 5</b><span>equipes alocadas</span><small>uma por região</small></div>'+
- '<div><b>'+orc+'</b><span>orçamento previsto das viagens</span><small>duplas, 3 semanas, com reserva de 5% · passagens do Google Voos, 14/12/2026 às 17:12</small></div>'+
  '<div><b>'+(dias>0?dias:(hoje<=dt(CF)?"em campo":"concluída"))+'</b><span>'+(dias>0?"dias até a coleta":"coleta")+'</span><small>início em '+br(dt(CI))+'/'+CI.slice(0,4)+'</small></div>';
 document.querySelectorAll("[data-rx]").forEach(function(x){x.innerHTML=rx});
 /* rumo ao P2 */
