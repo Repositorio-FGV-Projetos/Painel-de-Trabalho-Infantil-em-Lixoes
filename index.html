@@ -4160,12 +4160,39 @@ if(document.readyState!=="loading")run();else document.addEventListener("DOMCont
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,60)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
 
-<style>/*SEM-ORCAMENTO-1512*/table.sem-diaria tr>:last-child{display:none}@media (min-width:901px){.rx:not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>
+<style>/*SEM-ORCAMENTO-1512*/@media (min-width:901px){.rx:not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>
 <script>/*SEM-ORCAMENTO-1512*/(function(){
 function run(){try{
  document.querySelectorAll("div").forEach(function(d){var s=d.querySelector(":scope>span");if(s&&/orçamento previsto/i.test(s.textContent))d.remove()});
  document.querySelectorAll("tr").forEach(function(r){if(/Google Voos \(via SerpApi\)/.test(r.textContent))r.remove()});
- document.querySelectorAll("th").forEach(function(x){if(/^\s*diária\s*$/i.test(x.textContent)){var t=x.closest("table");if(t)t.classList.add("sem-diaria")}});
+}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,80)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
+
+<style>/*ROTEIRO-C-1512*/#c4Rt .rte ol li small.rc{display:block;line-height:1.55;margin-top:2px}#c4Rt .rte ol li small.rc i{font-style:normal;color:var(--muted)}#c4Rt .rte .rcn{font-size:13px;margin-top:6px;color:var(--ink-2)}</style>
+<script>/*ROTEIRO-C-1512*/(function(){
+var SEM=[["11/01","15/01"],["18/01","22/01"],["25/01","29/01"]];
+var NOTA={"Norte":["A volta de Imperatriz em 15/01 é no voo direto das 03h de sexta (depois do meio-dia só há voo com pernoite).","",""]};
+function run(){try{
+ var box=document.getElementById("c4Rt");if(!box)return;
+ box.querySelectorAll(".rte").forEach(function(r){if(r.dataset.rc)return;var ol=r.querySelector("ol");if(!ol)return;
+  var reg=(r.querySelector("h4")||{}).textContent||"";reg=reg.split("·")[0].trim();
+  var lis=[].slice.call(ol.children);var w=0;
+  lis.forEach(function(li){var t=li.textContent;
+   if(/^\s*✈\s*(Ida|Volta)/.test(t)){li.remove();return}
+   var sm=li.querySelector("small");if(!sm)return;var s=sm.textContent;
+   var m=s.match(/aeroporto de (.+?) · 🚗 ([\d.,]+ km) · (\S+) até o município/);if(!m)return;
+   var d=SEM[w]||["",""],ap=m[1],nt=(NOTA[reg]||[])[w]||"";
+   sm.className="rc";
+   sm.innerHTML="<i>Seg "+d[0]+"</i> ✈ São Paulo (GRU ou CGH) → "+ap+"; retira o carro e segue "+m[2]+" ("+m[3]+") até o município<br>"+
+    "<i>Ter a Qui</i> 3 dias de coleta<br><i>Sex "+d[1]+"</i> devolve o carro no aeroporto e ✈ "+ap+" → São Paulo"+(nt?"<br><i>Obs.</i> "+nt:"");
+   w++});
+  var dr=r.querySelector(".c4d.bad");if(dr&&!r.querySelector(".rcn")){var p=document.createElement("p");p.className="rcn";p.textContent="Ninguém da dupla dirige: o carro do cenário C depende de trocar uma pessoa com outra região ou de motorista; a alternativa é ônibus + táxi, sem baldeação entre ônibus.";ol.after(p)}
+  r.dataset.rc=1});
+ var fn=box.parentElement&&box.parentElement.querySelector(".fnote");
+ if(fn&&!fn.dataset.rc){fn.dataset.rc=1;fn.textContent="Formato do cenário C (recomendado em 14/12): a dupla volta a São Paulo toda sexta e retorna na segunda; voos só de Guarulhos ou Congonhas; carro alugado no aeroporto de chegada e devolvido no mesmo lugar. Municípios, aeroportos e distâncias vêm da planilha 05; horários dos voos a confirmar na compra."}
+ var sum=document.querySelector("#c4rotas summary small");if(sum&&!sum.dataset.rc){sum.dataset.rc=1;sum.textContent="cenário C: ida na segunda, coleta de terça a quinta, volta na sexta"}
 }catch(e){}}
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,80)}).observe(document.documentElement,{childList:true,subtree:true});
