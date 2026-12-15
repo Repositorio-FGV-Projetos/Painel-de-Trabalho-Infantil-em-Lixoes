@@ -4406,62 +4406,6 @@ if(document.readyState!=="loading")run();else document.addEventListener("DOMCont
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
 
-<style>/*SEMAFORO-1512*/
-#semaf{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(11,47,71,.12);padding:18px 20px;margin:0 0 18px}
-#semaf h3{margin:0 0 4px}#semaf .smsub{margin:0 0 12px;color:var(--muted,#5b6b78)}
-#semaf .smtot{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-#semaf .smtot span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:600;background:#f1f4f7}
-#semaf .smg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-#semaf .smc{background:#f1f4f7;border-radius:10px;padding:10px;border-top:5px solid #9AA8B3}
-#semaf .smc.verde{border-top-color:#2F7D4F}#semaf .smc.amarelo{border-top-color:#E0A800}#semaf .smc.vermelho{border-top-color:#C0392B}
-#semaf .smch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 2px}#semaf .smch b{font-size:15px}#semaf .smch span{font-weight:700;font-size:20px}
-#semaf .smcd{margin:0 0 10px;font-size:12px;color:var(--muted,#5b6b78);line-height:1.4}
-#semaf .smm{background:#fff}#semaf .smvz{font-size:13px;color:var(--muted,#5b6b78);font-style:italic;padding:6px 2px}
-#semaf .smr b.smrn{display:block;margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:var(--muted,#5b6b78)}
-#semaf .smm{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:0 0 6px;border:1px solid #e3e9ee;border-left-width:6px}
-#semaf .smm small{display:block;color:var(--muted,#5b6b78);font-weight:400}
-#semaf .d{width:12px;height:12px;border-radius:50%;flex:0 0 12px;margin-top:4px}
-#semaf .verde{border-left-color:#2F7D4F}#semaf .verde .d,#semaf i.verde{background:#2F7D4F}
-#semaf .amarelo{border-left-color:#E0A800}#semaf .amarelo .d,#semaf i.amarelo{background:#E0A800}
-#semaf .vermelho{border-left-color:#C0392B}#semaf .vermelho .d,#semaf i.vermelho{background:#C0392B}
-#semaf .cinza{border-left-color:#9AA8B3}#semaf .cinza .d,#semaf i.cinza{background:#9AA8B3}
-#semaf i{display:inline-block;width:10px;height:10px;border-radius:50%}
-#semaf .smleg{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:4px;color:var(--muted,#5b6b78);font-size:13.5px}
-@media(max-width:1100px){#semaf .smg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#semaf .smg{grid-template-columns:1fr}}
-</style>
-<script>/*SEMAFORO-1512*/(function(){
-var REG=["Norte","Nordeste","Centro-Oeste","Sudeste","Sul"];
-var AM=/sem lix|n[aã]o (tem|possui|h[aá]) lix|sem catador|n[aã]o (tem|possui|h[aá]) catador|sem crian|n[aã]o (tem|h[aá]) crian/i,
-    VM=/sem (resposta|retorno|sucesso)|n[aã]o (respond|atend|retorn)|recus/i;
-var TX={verde:"Confirmado",amarelo:"Buscar outro município",vermelho:"Sem sucesso no contato",cinza:"Aguardando"},PL={verde:"confirmados",amarelo:"buscar outro município",vermelho:"sem sucesso no contato",cinza:"aguardando"};
-function cor(c){var s=(c.sem||"").toLowerCase();if(s==="amarelo"||s==="vermelho")return s;var t=(c.res||"")+" "+(c.obs||"");
- if(AM.test(t))return "amarelo";if(VM.test(t))return "vermelho";if(/^Acordado/i.test(c.sit))return "verde";if(/^Aten/i.test(c.sit))return "amarelo";return "cinza"}
-function motivo(c,k){if(k==="cinza"&&/sem sucesso/i.test(c.res||""))return "sem sucesso no contato";if(k==="verde")return "";if(k==="amarelo"){var m=(c.res||"").match(/sem (lixão|catador(es)?|crianças?)/i);return m?m[0].toLowerCase():""}if(k==="cinza")return (c.sit||"").toLowerCase();return ""}
-function dados(){var a=document.getElementById("ag6");if(!a)return null;var t=a.querySelector("table");if(!t)return null;
- var hd=[].map.call(t.rows[0].cells,function(c){return c.textContent.trim()});
- var T=[].filter.call(document.querySelectorAll("#hoje table"),function(x){return x!==t&&/AEPETI/.test(x.textContent)})[0];
- var L=[];[].slice.call(t.rows,1).forEach(function(r){var reg=r.cells[0].textContent.trim();
-  [].slice.call(r.cells,1).forEach(function(td,i){[].forEach.call(td.querySelectorAll("button[data-fc]"),function(bt){var id=bt.getAttribute("data-fc"),c={reg:reg,mun:bt.textContent.trim(),sit:hd[i+1]||"",uf:"",res:""};
-   var ob=T&&T.querySelector('[data-open="'+id+'"]');if(ob){var tr=ob.closest("tr");var u=ob.parentNode.querySelector(".muted");if(u)c.uf=u.textContent.trim();var an=tr.querySelector(".an");if(an)c.res=an.textContent}
-   L.push(c)})})});return L}
-function run(){try{if(document.getElementById("semaf"))return;var v=document.getElementById("hoje");if(!v)return;
- var vh=v.querySelector(".vh");if(!vh)return;
- var L=dados();if(!L||!L.length)return;
- var COL=[["cinza","Aguardando","contato em andamento, a iniciar ou sem resposta"],["amarelo","Buscar outro município","informou sem lixão, sem catador ou sem criança; avaliar outro no mesmo estado ou em outra região"],["verde","Confirmado","contatado, ida da equipe confirmada e com lixão (formalização pode estar pendente)"]];
- var by={verde:[],amarelo:[],vermelho:[],cinza:[]};
- L.forEach(function(c){var k=cor(c);if(k==="vermelho")k="cinza";by[k].push(c)});
- Object.keys(by).forEach(function(k){by[k].sort(function(x,y){return REG.indexOf(x.reg)-REG.indexOf(y.reg)})});
- var h='<h3>Semáforo dos 15 municípios</h3><p class="smsub">Em que fase está cada município principal, lida da planilha 04. Acompanhamento dos Municípios. Detalhes no quadro da articulação, mais abaixo.</p><div class="smg">';
- COL.forEach(function(cl){var k=cl[0],a=by[k];h+='<div class="smc '+k+'"><div class="smch"><b>'+cl[1]+'</b><span>'+a.length+'</span></div><p class="smcd">'+cl[2]+'</p>';
-  if(!a.length)h+='<div class="smvz">nenhum</div>';
-  a.forEach(function(c){var m=motivo(c,k);h+='<div class="smm '+k+'"><span class="d"></span><span><b>'+c.mun+'</b> '+c.uf+'<small>'+c.reg+(m?' · '+m:'')+'</small></span></div>'});
-  h+='</div>'});
- h+='</div>';
- var d=document.createElement("section");d.id="semaf";d.innerHTML=h;vh.parentNode.insertBefore(d,vh.nextSibling)}catch(e){}}
-if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
-var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
-})();</script>
 
 <style>/*STATUS-ENXUTO-1512*/
 #hoje .rx,#hoje #t147-hoje-2,#hoje #andK,#hoje #stk6,#hoje #ag6,#hoje #kanw,#hoje .ag6-esc{display:none!important}
@@ -4503,3 +4447,60 @@ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)})
 })();</script>
 
 <style>/*LARGURA-1480*/.in{max-width:1480px!important}@media (min-width:1500px){.gl-temas{column-count:2!important}}</style>
+
+<style>/*SEMAFORO-1512*/
+#semaf{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(11,47,71,.12);padding:18px 20px;margin:0 0 18px}
+#semaf h3{margin:0 0 4px}#semaf .smsub{margin:0 0 12px;color:var(--muted,#5b6b78)}
+#semaf .smtot{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+#semaf .smtot span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:600;background:#f1f4f7}
+#semaf .smg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+#semaf .smc{background:#f1f4f7;border-radius:10px;padding:10px;border-top:5px solid #9AA8B3}
+#semaf .smc.verde{border-top-color:#2F7D4F}#semaf .smc.amarelo{border-top-color:#E0A800}#semaf .smc.vermelho{border-top-color:#C0392B}
+#semaf .smch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 2px}#semaf .smch b{font-size:15px}#semaf .smch span{font-weight:700;font-size:20px}
+#semaf .smcd{margin:0 0 10px;font-size:12px;color:var(--muted,#5b6b78);line-height:1.4}
+#semaf .smm{background:#fff}#semaf .smvz{font-size:13px;color:var(--muted,#5b6b78);font-style:italic;padding:6px 2px}
+#semaf .smr b.smrn{display:block;margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:var(--muted,#5b6b78)}
+#semaf .smm{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:0 0 6px;border:1px solid #e3e9ee;border-left-width:6px}
+#semaf .smm small{display:block;color:var(--muted,#5b6b78);font-weight:400}
+#semaf .d{width:12px;height:12px;border-radius:50%;flex:0 0 12px;margin-top:4px}
+#semaf .verde{border-left-color:#2F7D4F}#semaf .verde .d,#semaf i.verde{background:#2F7D4F}
+#semaf .amarelo{border-left-color:#E0A800}#semaf .amarelo .d,#semaf i.amarelo{background:#E0A800}
+#semaf .vermelho{border-left-color:#C0392B}#semaf .vermelho .d,#semaf i.vermelho{background:#C0392B}
+#semaf .cinza{border-left-color:#9AA8B3}#semaf .cinza .d,#semaf i.cinza{background:#9AA8B3}
+#semaf i{display:inline-block;width:10px;height:10px;border-radius:50%}
+#semaf .smleg{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:4px;color:var(--muted,#5b6b78);font-size:13.5px}
+@media(max-width:1100px){#semaf .smg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#semaf .smg{grid-template-columns:1fr}}
+</style>
+<script>/*SEMAFORO-1512*/(function(){
+var REG=["Norte","Nordeste","Centro-Oeste","Sudeste","Sul"];
+var AM=/sem lix|n[aã]o (tem|possui|h[aá]) lix|sem catador|n[aã]o (tem|possui|h[aá]) catador/i,
+    VM=/sem (resposta|retorno|sucesso)|n[aã]o (respond|atend|retorn)|recus/i;
+var TX={verde:"Confirmado",amarelo:"Buscar outro município",vermelho:"Sem sucesso no contato",cinza:"Aguardando"},PL={verde:"confirmados",amarelo:"buscar outro município",vermelho:"sem sucesso no contato",cinza:"aguardando"};
+function cor(c){var s=(c.sem||"").toLowerCase();if(s==="amarelo"||s==="vermelho")return s;var t=(c.res||"")+" "+(c.obs||"");
+ if(AM.test(t))return "amarelo";if(VM.test(t))return "vermelho";if(/^Acordado/i.test(c.sit))return "verde";if(/^Aten/i.test(c.sit))return "amarelo";return "cinza"}
+function motivo(c,k){if(k==="cinza"&&/sem sucesso/i.test(c.res||""))return "sem sucesso no contato";if(k==="verde")return "";if(k==="amarelo"){var m=(c.res||"").match(/sem (lixão|catador(es)?)/i);return m?m[0].toLowerCase():""}if(k==="cinza")return (c.sit||"").toLowerCase();return ""}
+function dados(){var a=document.getElementById("ag6");if(!a)return null;var t=a.querySelector("table");if(!t)return null;
+ var hd=[].map.call(t.rows[0].cells,function(c){return c.textContent.trim()});
+ var T=[].filter.call(document.querySelectorAll("#hoje table"),function(x){return x!==t&&/AEPETI/.test(x.textContent)})[0];
+ var L=[];[].slice.call(t.rows,1).forEach(function(r){var reg=r.cells[0].textContent.trim();
+  [].slice.call(r.cells,1).forEach(function(td,i){[].forEach.call(td.querySelectorAll("button[data-fc]"),function(bt){var id=bt.getAttribute("data-fc"),c={reg:reg,mun:bt.textContent.trim(),sit:hd[i+1]||"",uf:"",res:""};
+   var ob=T&&T.querySelector('[data-open="'+id+'"]');if(ob){var tr=ob.closest("tr");var u=ob.parentNode.querySelector(".muted");if(u)c.uf=u.textContent.trim();var an=tr.querySelector(".an");if(an)c.res=an.textContent}
+   L.push(c)})})});return L}
+function run(){try{if(document.getElementById("semaf"))return;var v=document.getElementById("hoje");if(!v)return;
+ var vh=v.querySelector(".vh");if(!vh)return;
+ var L=dados();if(!L||!L.length)return;
+ var COL=[["cinza","Aguardando","contato em andamento, a iniciar ou sem resposta"],["amarelo","Buscar outro município","informou sem lixão ou sem catador; avaliar outro no mesmo estado ou em outra região"],["verde","Confirmado","contatado, ida da equipe confirmada e com lixão (formalização pode estar pendente)"]];
+ var by={verde:[],amarelo:[],vermelho:[],cinza:[]};
+ L.forEach(function(c){var k=cor(c);if(k==="vermelho")k="cinza";by[k].push(c)});
+ Object.keys(by).forEach(function(k){by[k].sort(function(x,y){return REG.indexOf(x.reg)-REG.indexOf(y.reg)})});
+ var h='<h3>Semáforo dos 15 municípios</h3><p class="smsub">Em que fase está cada município principal, lida da planilha 04. Acompanhamento dos Municípios. Detalhes no quadro da articulação, mais abaixo.</p><div class="smg">';
+ COL.forEach(function(cl){var k=cl[0],a=by[k];h+='<div class="smc '+k+'"><div class="smch"><b>'+cl[1]+'</b><span>'+a.length+'</span></div><p class="smcd">'+cl[2]+'</p>';
+  if(!a.length)h+='<div class="smvz">nenhum</div>';
+  a.forEach(function(c){var m=motivo(c,k);h+='<div class="smm '+k+'"><span class="d"></span><span><b>'+c.mun+'</b> '+c.uf+'<small>'+c.reg+(m?' · '+m:'')+'</small></span></div>'});
+  h+='</div>'});
+ h+='</div>';
+ var d=document.createElement("section");d.id="semaf";d.innerHTML=h;vh.parentNode.insertBefore(d,vh.nextSibling)}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
