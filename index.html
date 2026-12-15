@@ -4367,12 +4367,3 @@ function run(){try{var g=document.getElementById("dgOrg");if(!g||g.querySelector
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
-
-<script>/*GENERO-1512*/(function(){
-function run(){try{var h=document.getElementById("projeto");if(!h||h.querySelector(".genTr"))return;
- var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/uma base de dados aberta\.\s*$/.test(n.nodeValue)){
- n.nodeValue=n.nodeValue.replace(/\.\s*$/,"");var s=document.createElement("span");s.className="genTr";s.textContent=", com compromisso transversal com a equidade de gênero e a diversidade.";
- n.parentNode.insertBefore(s,n.nextSibling);break}}}catch(e){}}
-if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
-var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
-})();</script>
