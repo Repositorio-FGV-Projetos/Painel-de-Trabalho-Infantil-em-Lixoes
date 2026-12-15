@@ -4394,3 +4394,14 @@ function run(){try{var h=document.getElementById("projeto");if(!h)return;
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
+
+<script>/*SEM5-1512*/(function(){
+var RP=[["abordagem metodológica, cronograma","abordagem metodológica, delineamento do projeto, cronograma"],["parâmetros éticos da pesquisa com crianças e adolescentes.","parâmetros éticos da pesquisa com crianças e adolescentes, com equipe de consultores por região (deslocamento e hospedagem por conta da FGV)."]];
+function p1(h){var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){RP.forEach(function(r){if(n.nodeValue.indexOf(r[0])>=0&&n.nodeValue.indexOf(r[1])<0)n.nodeValue=n.nodeValue.replace(r[0],r[1])})}}
+function run(){try{var h=document.getElementById("projeto");if(!h)return;p1(h);if(document.getElementById("sem5Comp"))return;
+ var li=[].slice.call(h.querySelectorAll("li")).filter(function(x){return /^\s*Anexos obrigatórios:\s*lista de participantes, materiais, fotografias e registros/.test(x.textContent)})[0];if(!li)return;
+ var n=li.cloneNode(false);n.id="sem5Comp";n.innerHTML="<b>Compromisso da Proposta:</b> a logística é do MDHC; a FGV faz o conteúdo técnico e metodológico e participa tecnicamente do seminário, com a equipe presente quando a SNDCA pedir.";
+ li.parentNode.insertBefore(n,li.nextSibling)}catch(e){}}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,150)}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
