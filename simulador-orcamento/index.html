@@ -962,3 +962,139 @@ var CBQ={"augustinopolis-to/imperatriz-ma/2027-01-22":{"em":"15/12","st":""},"im
 
 <style id="tema-claro">/*TEMA-CLARO-v1*/html,:root{color-scheme:light only!important}</style>
 <script>document.documentElement.setAttribute("data-theme","light")</script>
+<!--SIM-UX-1612-->
+<style id="sim-ux-1612">
+/* 2: cenários incompletos em cinza */
+.dc .dv .uxinc{color:#6b7680;font-size:.72em;font-weight:700}
+.dc .dv .uxinc small{display:block;font-size:12.5px;font-weight:600;color:#a15c00;margin-top:2px}
+.dc.ux-incomp{background:#f7f8fa}
+.dc li details{margin-top:4px}.dc li details summary{cursor:pointer;color:#0b66c2;font-size:13px}
+.dc li details p{margin:4px 0 0;font-size:12.5px;color:#5b6770}
+/* 5: um seletor só (os cartões) */
+@media (min-width:901px){.side .lbl.ux-prelbl,#presets{display:none!important}}
+.dc{cursor:pointer;transition:box-shadow .15s,border-color .15s;position:relative}
+.dc:hover{box-shadow:0 0 0 3px #cfe0f2}
+.dc.ux-sel{border:2px solid #0b2f47!important;box-shadow:0 0 0 3px #f2c230!important}
+.dc .ux-selb{display:none;margin-left:4px;vertical-align:1px;background:#0b2f47;color:#fff;border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.dc.ux-sel .ux-selb{display:inline-block}
+.dc .ux-pick{display:inline-block;margin-top:8px;font-size:12.5px;color:#0b66c2;font-weight:600}
+.dc.ux-sel .ux-pick{display:none}
+/* 4: validação */
+.side input.ux-bad,#exTab input.ux-bad{border:2px solid #d2342b!important;background:#fff4f3}
+.ux-err{display:block;color:#b3261e;font-size:12px;margin:2px 0 6px;text-align:right}
+/* 6: retorno visual */
+#tot.ux-flash,#mtot.ux-flash{animation:uxf 1s ease}
+@keyframes uxf{0%{background:#fff3c4}100%{background:transparent}}
+.ux-adj{font-size:12.5px;margin:4px 0 8px;color:#0b2f47}
+.ux-adj b{color:#a15c00}
+/* 10: cotado x estimado */
+.ux-tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:10px;font-size:11px;font-weight:700;vertical-align:1px}
+.ux-tag.c{background:#e3f4ea;color:#0e6b3a}.ux-tag.e{background:#eceff2;color:#55616b}.ux-tag.p{background:#eef3fb;color:#24508a}
+.ux-sum{font-size:12.5px;color:#334;margin:8px 0 0;padding:8px 10px;background:#f4f7fa;border-radius:8px}
+/* 11: compartilhar na coluna de ajustes */
+.side .share{display:flex!important;flex-direction:column;gap:6px;margin-top:10px}
+.side .share .btn{width:100%}
+/* 3: tabela item a item no celular */
+@media (max-width:640px){
+ #exTab thead{display:none}
+ #exTab,#exTab tbody{display:block;width:100%}
+ #exTab tr{display:grid!important;grid-template-columns:1fr auto;column-gap:8px;align-items:start}
+ #exTab td{display:block;white-space:normal!important;min-width:0}
+ #exTab td:first-child{padding-left:8px!important}
+ #exTab td:last-child{text-align:right;white-space:nowrap!important;font-weight:700}
+ #exTab .exl{white-space:normal;display:inline-block;margin-top:2px}
+ #exTab .wd{display:block}
+ #exTab input.exp{width:72px}
+}
+</style>
+<script>/*SIM-UX-1612*/
+(function(){
+ var busy=false,last="";
+ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+ var num=function(t){var m=String(t||"").replace(/\./g,"").match(/R\$\s*(-?\d+)/);return m?+m[1]:NaN};
+ var brl=function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")};
+ var mil=function(v){return "R$ "+(v/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil"};
+ var LT={ficacarro:"A",ficaonibus:"B",voltacarro:"C",voltaonibus:"D"};
+ /* textos (itens 7, 8) */
+ var LAB={hotel:"Hotel por noite (só onde não há cotação)",alim:"Alimentação por dia",carro:"Diária do carro, referência Goiânia (os outros aeroportos sobem ou descem na mesma proporção)",comb:"Gasolina por litro",bag:"Bagagem despachada por voo (0 = só mala de mão, a premissa atual)",local:"Táxi na cidade, por dia (só nas opções de ônibus)",res:"Reserva para imprevistos"};
+ var TXT=[[/Qual curso de ação seguir/g,"Qual opção escolher"],[/quatro cursos de ação lado a lado/g,"quatro opções lado a lado"],[/cursos de ação/g,"opções"],[/curso de ação/g,"opção"],
+  [/cotações da planilha 06/g,"cotações de hotel da equipe"],[/cotação na planilha 06/g,"cotação de hotel da equipe"],[/planilha 06/g,"planilha de cotações de hotel"],
+  [/^Total da seleção$/,"Total do cenário escolhido"],[/^Noites e dias por formato$/,"Quantas noites e diárias cada formato conta"],[/^Voltar aos valores atualizados$/,"Desfazer meus ajustes"]];
+ function textos(){
+  Object.keys(LAB).forEach(function(k){var l=$('label[for="'+k+'"]');if(l&&l.textContent!==LAB[k])l.textContent=LAB[k]});
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
+  L.forEach(function(n){var p=n.parentNode;if(!p||/SCRIPT|STYLE/.test(p.nodeName))return;var t=n.nodeValue,o=t;
+   TXT.forEach(function(r){if(r[0].source.charAt(0)==="^"){if(t.trim().match(r[0]))t=t.replace(t.trim(),r[1])}else t=t.replace(r[0],r[1])});
+   if(t!==o)n.nodeValue=t});
+  var mb=$("#mbar span");if(mb&&/Total da seleção/.test(mb.innerHTML))mb.innerHTML=mb.innerHTML.replace("Total da seleção","Total do cenário");
+ }
+ /* itens 1, 2, 9: cartões A–D e recomendação */
+ function cartoes(){
+  var v={},inc={};
+  $$(".dc").forEach(function(d){var k=d.dataset.m+d.dataset.t,dv=$(".dv",d),dd=$(".dd",d);if(!dv)return;
+   if(!$(".ux-selb",d)){var s=document.createElement("span");s.className="ux-selb";s.textContent="Selecionado";($(".dk",d)||d).appendChild(s);var p=document.createElement("span");p.className="ux-pick";p.textContent="Escolher esta opção";d.appendChild(p)}
+   var raw=dv.querySelector(".uxinc")?dv.dataset.uxraw:dv.textContent;dv.dataset.uxraw=raw;var val=num(raw);v[k]=val;
+   var ddRaw=dd?(/^Total parcial/.test(dd.textContent)?dd.dataset.uxraw:dd.textContent):"";if(dd)dd.dataset.uxraw=ddRaw;
+   var isInc=/incompleto/.test(raw)||/incompleto/.test(ddRaw);inc[k]=isInc;d.classList.toggle("ux-incomp",isInc);
+   var ul=$$("ul",d),ok=ul[0],bad=ul[1],li=$("li.dcusto",d);
+   if(isInc){var n=(ddRaw.match(/(\d+)\s+passage/)||[])[1]||(li&&(li.textContent.match(/(\d+)\s+trecho/)||[])[1])||"";
+    if(!dv.querySelector(".uxinc"))dv.innerHTML='<span class="uxinc">'+mil(val)+'<small>+ '+n+' trecho'+(n=="1"?"":"s")+' de ônibus sem preço</small></span>';
+    if(dd&&!/^Total parcial/.test(dd.textContent)){var reg=(ddRaw.match(/\(([^)]*)\)/)||[])[1]||"";dd.textContent="Total parcial: não dá para comparar com as opções completas"+(reg?" (faltam preços em "+reg+")":"")+"."}
+    if(li&&!li.querySelector("details")){var t=li.textContent,lst=(t.split("fora da soma:")[1]||"").replace(/\.?\s*Não entra na comparação de custo\.?\s*$/,"").trim();
+     li.innerHTML="<b>Total incompleto:</b> "+n+" trecho"+(n=="1"?"":"s")+" de ônibus sem preço online na data (ClickBus e Buser); ficam fora da soma."+(lst?'<details><summary>ver quais</summary><p>'+lst.replace(/</g,"&lt;")+'</p></details>':"")}
+    if(li&&bad&&li.parentNode!==bad)bad.insertBefore(li,bad.firstChild);
+   }else if(li){var pro=/^(A mais barata|É a mais barata|Única completa|única completa|É o menor)/i.test(li.textContent.trim());var tgt=pro?ok:bad;if(tgt&&li.parentNode!==tgt)tgt.insertBefore(li,tgt.firstChild)}
+  });
+  /* seleção atual = botão de cenário ativo */
+  var on=$("#presets .on");var sk=on?on.dataset.m+on.dataset.t:"";$$(".dc").forEach(function(d){d.classList.toggle("ux-sel",d.dataset.m+d.dataset.t===sk)});
+  /* recomendação honesta (só compara opções completas) */
+  var rec=$("#dRec");if(!rec||isNaN(v.voltacarro))return;
+  var comp=Object.keys(v).filter(function(k){return!inc[k]&&!isNaN(v[k])}).sort(function(a,b){return v[a]-v[b]});
+  var lo=comp[0],C=v.voltacarro,incL=Object.keys(inc).filter(function(k){return inc[k]}).map(function(k){return LT[k]});
+  var nota=incL.length?" "+incL.join(" e ")+(incL.length>1?" ainda têm":" ainda tem")+" trechos de ônibus sem preço online, então não entra"+(incL.length>1?"m":"")+" na comparação.":"";
+  var h;
+  if(lo==="voltacarro"){var sg=comp[1];h="<b>Recomendação: C, voltar toda semana de carro.</b> É a opção mais barata com todos os preços cotados"+(sg?" ("+brl(v[sg]-C)+" abaixo de "+LT[sg]+")":"")+"."+nota+" Mantém o carro para chegar a todos os municípios e remarcar visitas, e o descanso semanal reduz o risco para as duplas. Ônibus fica como contingência numa região (por exemplo, se a dupla do Sul continuar sem CNH), sem baldeação e com táxi ou Uber nos trechos sem linha direta."}
+  else{var d=C-v[lo];h="<b>Atenção:</b> com os preços de hoje, "+LT[lo]+" ("+brl(v[lo])+") ficou "+brl(d)+" ("+(d/v[lo]*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%) abaixo de C ("+brl(C)+"), a opção recomendada. Vale rever a recomendação se a diferença persistir."+nota}
+  if(rec.dataset.ux!==h){rec.innerHTML=h;rec.dataset.ux=h}
+ }
+ /* item 5: clicar no cartão escolhe o cenário */
+ document.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest(".dc");if(!d||e.target.closest("a,summary,details,button,input"))return;
+  var b=$('#presets [data-m="'+d.dataset.m+'"][data-t="'+d.dataset.t+'"]');if(b)b.click()});
+ /* item 4: validação */
+ var LIM={hotel:[50,1500,"R$ 50 e R$ 1.500"],alim:[20,500,"R$ 20 e R$ 500"],carro:[0,1000,"R$ 0 e R$ 1.000"],comb:[3,15,"R$ 3 e R$ 15"],bag:[0,500,"R$ 0 e R$ 500"],local:[0,500,"R$ 0 e R$ 500"],res:[0,50,"0% e 50%"]};
+ function lim(el){if(LIM[el.id])return LIM[el.id];if(el.classList&&el.classList.contains("exp"))return[1,20000,"R$ 1 e R$ 20.000"];return null}
+ function msg(el,txt){var host=el.closest(".row")||el.closest("td")||el.parentNode,m=host.nextElementSibling&&host.nextElementSibling.classList&&host.nextElementSibling.classList.contains("ux-err")?host.nextElementSibling:(host.querySelector&&host.querySelector(".ux-err"));
+  if(!txt){el.classList.remove("ux-bad");if(m)m.remove();return}
+  el.classList.add("ux-bad");if(!m){m=document.createElement("small");m.className="ux-err";if(el.closest(".row"))host.parentNode.insertBefore(m,host.nextSibling);else host.appendChild(m)}m.textContent=txt}
+ function val(e){var el=e.target,l=lim(el);if(!l)return;var s=String(el.value).trim(),x=+s;
+  if(s===""||isNaN(x)||x<l[0]||x>l[1]){e.stopImmediatePropagation();msg(el,"Digite um valor entre "+l[2]+". O total não mudou.")}else msg(el,"")}
+ window.addEventListener("input",val,true);window.addEventListener("change",val,true);
+ /* item 6: retorno visual + ajustes do usuário */
+ function ajustes(){var t=$("#tot");if(!t)return;
+  if(last&&t.textContent!==last){["#tot","#mtot"].forEach(function(s){var e=$(s);if(e){e.classList.remove("ux-flash");void e.offsetWidth;e.classList.add("ux-flash")}})}last=t.textContent;
+  var box=$(".ux-adj");if(!box){box=document.createElement("div");box.className="ux-adj";var dl=$("#delta");if(dl)dl.parentNode.insertBefore(box,dl.nextSibling)}
+  try{var b=JSON.parse(JSON.stringify(DEF));b.R=JSON.parse(JSON.stringify(S.R));var lp=LP;LP=JSON.parse(JSON.stringify(L0));var t0=regTotal(b);LP=lp;var t1=regTotal(S),d=t1-t0;
+   box.innerHTML=Math.abs(d)<1?"":"Seus ajustes: <b>"+(d>0?"+":"−")+brl(Math.abs(d))+"</b> em relação aos valores atualizados."}catch(err){box.innerHTML=""}}
+ /* itens 10, 12: tabela por região */
+ function tabela(){var tb=$("#exTab tbody");if(!tb)return;var soma={c:0,e:0,p:0};
+  $$("tr.wki",tb).forEach(function(tr){var b=$("td b",tr),q=$(".q",tr),tx=tr.textContent,vl=num(tr.lastElementChild&&tr.lastElementChild.textContent);if(!b)return;
+   if(/Subtotal|Reserva para imprevistos|Total da viagem/.test(tx))return;
+   if(!b.dataset.ux){var bt=b.textContent,dt=(tx.match(/(ida|volta) em (\d\d\/\d\d)/)||[]);
+    if(/✈️\s*Voo/.test(bt)&&dt[1]){var rt=bt.replace(/✈️\s*Voo\s*/,"").replace(/\s*\(\d\d\/\d\d\)\s*$/,"");b.textContent="✈️ "+(dt[1]==="ida"?"Ida":"Volta")+" · "+rt+" · "+dt[2]}
+    $$("a.exl",tr).forEach(function(a){if(/^Pesquisar no Booking/.test(a.textContent))a.textContent="Pesquisar no Booking ↗"});
+    var k=/sem cotação|estimativa|estimado|valor padrão/i.test(tx)?"e":/consultado em|cotad|ClickBus|Buser|Localiza|cotações de hotel/i.test(tx)?"c":"p";
+    var g=document.createElement("span");g.className="ux-tag "+k;g.textContent=k==="c"?"cotado":k==="e"?"estimado":"premissa";b.parentNode.insertBefore(g,b.nextSibling);b.dataset.ux=k}
+   if(!isNaN(vl))soma[b.dataset.ux]+=vl});
+  var tot=soma.c+soma.e+soma.p,s=$(".ux-sum");if(!s){s=document.createElement("p");s.className="ux-sum";var tab=$("#exTab");tab.parentNode.insertBefore(s,tab.nextSibling)}
+  var pc=function(x){return tot?Math.round(x/tot*100)+"%":"–"};
+  s.innerHTML=tot?"Nesta região, antes da reserva: <b>"+pc(soma.c)+" cotado</b> ("+brl(soma.c)+"), "+pc(soma.p)+" premissa ("+brl(soma.p)+", alimentação) e "+pc(soma.e)+" estimado ("+brl(soma.e)+", hotel sem cotação ou táxi).":""}
+ /* item 11 */
+ function share(){var sh=$(".share"),rs=$("#reset");if(sh&&rs&&!rs.parentNode.contains(sh)){rs.parentNode.appendChild(sh)}}
+ function presetLbl(){$$(".side .lbl").forEach(function(l){if(/Cenários prontos/.test(l.textContent))l.classList.add("ux-prelbl")})}
+ function fix(){if(busy)return;busy=true;try{textos();cartoes();tabela();ajustes();share();presetLbl()}catch(e){console.warn("SIM-UX-1612",e)}mo.takeRecords();busy=false}
+ var tmr;var mo=new MutationObserver(function(){if(busy)return;clearTimeout(tmr);tmr=setTimeout(fix,40)});
+ function go(){fix();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+</script>
+<!--/SIM-UX-1612-->
