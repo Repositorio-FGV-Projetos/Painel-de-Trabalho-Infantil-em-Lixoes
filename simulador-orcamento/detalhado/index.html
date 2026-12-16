@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><!--TEMA-CLARO-v1-->
+<meta name="robots" content="noindex,nofollow">
+<title>Simulador de orçamento: viagens de campo jan/2027</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d2b3a;--mute:#5b6675;--line:#e3e0d9;--blue:#1f5f8b;--blue2:#dcebf5;--acc:#b4531a;--ok:#2f7d4f;
+--c1:#1f5f8b;--c2:#5b9bc8;--c3:#e0a040;--c4:#7a8a99;--c5:#b4531a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 28px 60px}
+.kick{color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:30px;margin:4px 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:22px;margin-top:22px;align-items:start}
+.grid>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.lbl{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{font:inherit;cursor:pointer}
+.pre{border:1px solid var(--line);background:#fafaf8;border-radius:9px;padding:8px 6px;font-size:13px;text-align:left;line-height:1.25}
+.pre b{display:block;font-size:13px}
+.pre span{color:var(--mute);font-size:12px}
+.pre.on{border-color:var(--blue);background:var(--blue2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.row label{font-size:14px}
+.num{display:flex;align-items:center;gap:4px}
+.num input{width:80px;text-align:right;font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:#fffdf4}
+.num small{color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fafaf8}
+.seg button{border:0;background:none;padding:5px 10px;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--blue);color:#fff}
+.total{font-size:40px;font-weight:700;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
+.delta{font-size:13px;color:var(--mute);margin-top:4px}
+.delta b.up{color:var(--acc)} .delta b.dn{color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.kpi{background:#fafaf8;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi div{font-size:12px;color:var(--mute)} .kpi b{font-size:17px}
+.regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.reg h3{margin:0;font-size:16px}
+.reg .city{color:var(--mute);font-size:13px;margin-bottom:10px}
+.reg .ctrls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.reg .rt{font-size:24px;font-weight:700;color:var(--ink)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#eee;margin:8px 0 10px}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse}
+.items td{padding:4px 0;font-size:13px;border-top:1px dashed var(--line);vertical-align:top}
+.items td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.items .q{color:var(--mute);font-size:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.chart .r{display:grid;grid-template-columns:150px 1fr 150px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.chart .r .bar{height:34px;margin:0;border-radius:6px}
+.chart .r .bar i{display:block;text-align:center;line-height:34px;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.chart .r .bar i.lt{color:var(--ink)}
+.chart .r .v{text-align:right;font-weight:700;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.chart .r.totr{border-top:2px solid var(--ink);padding-top:10px}
+.chart .r.totr .v{color:var(--blue);font-size:26px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
+.btn:hover{background:var(--blue2)}
+.foot{margin-top:26px;font-size:12px;color:var(--mute);text-align:center}
+@media print{.side .presets,.side input[type=range],.side details,.share,#reset,.lg a{display:none}.grid{grid-template-columns:1fr}.side{position:static}body{background:#fff}.card{break-inside:avoid}}
+.mx th,.mx td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.mx th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.mx td.cur{background:var(--blue2);font-weight:600}
+.mx td.min{color:var(--ok)}
+.lg th,.lg td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px;text-align:left}
+.lg th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.lg input{width:78px;text-align:right;font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px}
+.lg input.chg{border-color:var(--acc);background:#fff4ec}
+.lg tr.off{opacity:1}/*TRECHOS-STATUS-v1*/.st{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;vertical-align:1px;white-space:nowrap}.st.in{background:#e3f1e8;color:#1f6b3f;border:1px solid #9fd0b2}.st.alt{background:#eef2f5;color:#44586a;border:1px dashed #9fb2c1}
+.lg a{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
+.lg a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;background:#f3e6da;color:var(--acc);margin-left:6px}
+.uses{color:var(--mute);font-size:12px}
+.sec{margin-top:22px}
+.note{font-size:13px;color:var(--mute)}
+.note li{margin:3px 0}
+.link{background:none;border:0;color:var(--blue);padding:0;font-size:13px;text-decoration:underline}
+details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
+.hl{background:#fff4d6;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+@media (max-width:900px){.regs{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.chart .r{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b"}.chart .r>div:first-child{grid-area:n}.chart .r .bar{grid-area:b}.chart .r .v{grid-area:v;font-size:20px}.wrap{padding:18px 14px 40px}h1{font-size:24px}}
+</style>
+<style id="v150sim">
+.guia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.guia a{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);text-decoration:none}
+.guia a:hover{border-color:var(--blue);background:var(--blue2)}
+.guia b.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;margin-right:6px}
+.guia span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
+.cmp .r{display:grid;grid-template-columns:190px 1fr 110px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.cmp .b{height:26px;border-radius:6px;background:var(--c2);position:relative}
+.cmp .r.cur .b{background:var(--blue)} .cmp .r.min .b{box-shadow:inset 0 0 0 2px var(--ok)}
+.cmp .tag{font-size:11px;font-weight:700;color:var(--ok);margin-left:6px}
+.cmp .v{text-align:right;font-weight:700}
+.exgo{margin-top:10px;width:100%}
+.card.reg.exon{box-shadow:0 0 0 3px var(--c3)}
+.hbtn{display:flex;gap:6px;margin:4px 0 10px}.hbtn button{flex:1;font-size:12px;padding:4px 6px}
+.hbtn button.on{background:var(--blue);color:#fff}
+.prem{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
+.prem div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font-size:13.5px}
+.prem i{font-style:normal;font-size:22px;display:block}.prem b{display:block;margin:2px 0}
+.spk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);white-space:nowrap}
+#mbar{display:none}
+@media (max-width:900px){.guia{grid-template-columns:1fr}.cmp .r{grid-template-columns:1fr 90px;grid-template-areas:"n v" "b b"}
+ .cmp .r>div:first-child{grid-area:n}.cmp .b{grid-area:b}.cmp .v{grid-area:v}
+ html.solo #mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0A2E3D;color:#fff;padding:10px 14px;
+  align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 -4px 12px rgba(0,0,0,.2)}
+ html.solo body{padding-bottom:60px} #mbar b{font-size:18px} #mbar button{background:#fff;color:#0A2E3D;border:0;border-radius:8px;padding:6px 10px;font-weight:700}}
+@media print{#mbar,.guia,.exgo,.hbtn{display:none!important}}
+</style>
+<style id="orc1412css">
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dc{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.dc.rec{border:2px solid #0E6B3A;box-shadow:0 0 0 3px #DDF1E5}
+.dc h3{margin:0;font-size:15px;line-height:1.3}
+.dk{margin:0;font-weight:800;color:var(--mute);font-size:13px}
+.badge{background:#0E6B3A;color:#fff;border-radius:20px;padding:1px 9px;font-size:11.5px;margin-left:4px;vertical-align:1px}
+.dv{font-size:26px;font-weight:800;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.dd{font-size:12.5px;color:var(--mute);min-height:1.2em}
+.dc ul{margin:2px 0 6px;padding-left:18px;font-size:13px;line-height:1.4}
+.pcl{margin:6px 0 0;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.pcl.ok{color:#0E6B3A}.pcl.bad{color:#A3231C}
+.drec{margin:12px 0 0;padding:10px 14px;border-left:4px solid #0E6B3A;background:#EEF7F1;border-radius:8px;font-size:14px;line-height:1.5}
+.obq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.obq>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:12.5px;line-height:1.4}.obq b{display:block;font-size:13px;margin-bottom:2px}
+#obTab td.dn{color:#0E6B3A;font-weight:700}#obTab td.up{color:#A3231C;font-weight:700}
+@media (max-width:900px){.obq{grid-template-columns:1fr 1fr}}
+.exp{width:74px;text-align:right;font:inherit;font-size:12.5px;padding:1px 4px;border:1px solid #c3d0da;border-radius:5px;background:#fff}
+.exl{display:inline-block;margin:2px 2px 0 0;padding:1px 8px;border:1px solid #0A2E3D;border-radius:999px;background:#fff;color:#0A2E3D;font-weight:600;font-size:12px;text-decoration:none;white-space:nowrap}.exl:hover{background:#0A2E3D;color:#fff}
+ul.exb{margin:4px 0 0;padding-left:16px;line-height:1.5}
+#onibusCarro{display:none}   /* 14/12: Gabriel pediu para tirar */
+.exMain{margin-top:22px}.exMain h2{font-size:21px}
+#exReg{font-size:15px!important;padding:4px 8px!important;font-weight:600;color:#0A2E3D}
+#exReg,details.mais{display:none!important}
+.exStrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.exStrip button,.exStrip .exTot{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink);font:inherit}
+.exStrip button span,.exStrip .exTot span{font-size:12.5px;color:var(--mute)}.exStrip b{font-size:16px}.exStrip i{font-style:normal;font-size:12px;color:var(--mute)}
+.exStrip button.on{border-color:#0A2E3D;box-shadow:inset 0 -4px 0 #f2c230}.exStrip .exTot{background:#0A2E3D;color:#fff;border-color:#0A2E3D}.exStrip .exTot span{color:#cfe0ea}
+@media(max-width:760px){.exStrip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.exCen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;font-size:14px}.exCen>span{color:var(--mute);margin-right:4px}
+.exCen button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:13.5px;color:var(--ink)}
+.exCen button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue2);font-size:12px;margin-right:2px}
+.exCen button.on{border-color:#0A2E3D;background:#0A2E3D;color:#fff}.exCen button.on b{background:#f2c230;color:#1A1200}
+.exCenH{flex-basis:100%;font-size:12.5px;color:var(--mute)}
+.wrap{max-width:none!important;padding-left:clamp(14px,2.5vw,40px)!important;padding-right:clamp(14px,2.5vw,40px)!important}@media(min-width:1500px){.grid{grid-template-columns:340px 1fr!important}}
+tr.wkh td{background:#e3ebf1;padding:9px 8px;border-top:2px solid #c3d0da;font-size:14px}tr.wkh .wn{color:#0A2E3D;font-weight:700;margin-right:4px}tr.wkh .wd{color:var(--mute);font-size:12.5px}
+ol.rot{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}ol.rot li{font-size:13.5px}ol.rot .rs{display:inline-block;min-width:150px;color:var(--mute);font-size:12.5px}ol.rot .rd{color:var(--mute);font-size:12.5px}
+.dg{grid-template-columns:repeat(4,minmax(0,1fr))!important}.dg .dv{font-size:28px}@media(max-width:1250px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:640px){.dg{grid-template-columns:1fr!important}}
+.pre4{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 8px;font:inherit;font-size:13px;text-align:left;line-height:1.25;color:var(--ink);cursor:pointer}.pre4 b{display:block;font-size:13px}.pre4 span{color:var(--mute);font-size:12px;display:block}.pre4 .pv{color:var(--ink);font-weight:600}.pre4.on{border-color:var(--navy);background:var(--blue2)}
+.exCen button:disabled{opacity:.45;cursor:not-allowed}
+details.mais{margin-top:16px}
+details.mais>summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+details.mais[open]>summary{margin-bottom:12px}
+@media (max-width:900px){.dg{grid-template-columns:1fr}}
+details.sub{margin:8px 0}details.sub>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fafbfc}
+details.sub[open]>summary{margin-bottom:8px}
+@media print{details.mais:not([open]),details.sub:not([open]){display:none}}
+</style>
+<style id="visual1412">
+/* 14/12: identidade do site (fundo #dde5ec, marinho e dourado), tipografia arejada, menos ruído */
+:root{--bg:#dde5ec;--card:#f6f9fb;--ink:#0f2233;--mute:#44586a;--line:#c3d0da;--blue:#123f5e;--blue2:#e2ebf2;--acc:#9a6a00;
+ --ok:#1d7a4a;--navy:#0A2E3D;--gold:#f2c230;--c1:#123f5e;--c2:#5b8fb8;--c3:#e0a93a;--c4:#7f92a4}
+body{font-size:15.5px;line-height:1.55;background:var(--bg)}
+.wrap{max-width:1320px;padding:24px 28px 64px}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:26px 32px 24px;border-bottom:4px solid var(--gold);box-shadow:0 4px 14px rgba(10,46,61,.18)}
+.hero .kick{color:var(--gold);letter-spacing:.1em}
+.hero h1{color:#fff;font-size:32px;margin:6px 0 8px;letter-spacing:-.015em}
+.hero .sub{color:#c8d7e2;max-width:860px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 2px 6px rgba(11,47,71,.08)}
+.card h2,#decisao h2{font-size:21px;color:var(--navy);letter-spacing:-.01em;margin-bottom:10px}
+.note{color:var(--mute)}
+.side input[type=range]{display:none}
+.side .row{margin:10px 0}
+.num input{background:#fff;border-color:var(--line)}
+.total{color:var(--navy)}
+.pre{background:#fff;border-color:var(--line)}.pre.on{border-color:var(--navy);background:var(--blue2)}
+.seg{background:#fff}.seg button.on{background:var(--navy)}
+.btn{background:#fff;border-color:var(--navy);color:var(--navy)}.btn:hover{background:var(--blue2)}
+.hbtn button.on{background:var(--navy)}
+.kpi,.prem div,.guia a{background:#fff}
+.dg{gap:16px}
+.dc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;display:flex;flex-direction:column}
+.dc h3{font-size:16.5px;color:var(--navy)}
+.dk{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dc .dk{font-size:0}.dc .dk::before{content:attr(data-l);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue2);color:var(--navy);font-size:14px;font-weight:800}
+.dc.rec .dk::before{background:var(--gold);color:#1A1200}
+.badge{font-size:12px!important;background:var(--gold);color:#1A1200;font-weight:700}
+.dv{font-size:32px;color:var(--navy);margin-top:8px;letter-spacing:-.02em}
+.dd{font-size:13px;margin-bottom:6px}
+.dc ul{font-size:14px;line-height:1.5;margin-bottom:8px}.dc li{margin:3px 0}
+.dc.rec{border:2px solid var(--navy);box-shadow:0 0 0 4px rgba(242,194,48,.5)}
+.pcl{font-size:12px;margin-top:8px}
+.drec{background:#e8eff5;border-left:5px solid var(--gold);font-size:15px;padding:12px 16px;color:var(--ink)}
+#obTab th{white-space:nowrap}#obTab td:nth-child(4){white-space:nowrap}
+#obTab td:last-child,#obTab th:last-child{text-align:left;font-size:13px;white-space:normal;max-width:360px}
+.obq>div{background:#fff;font-size:13.5px;padding:10px 12px}
+details.mais>summary,details.sub>summary{background:#fff;color:var(--navy);border-color:var(--line)}
+details.mais>summary{font-size:16px;padding:12px 16px}
+.foot{color:var(--mute)}
+@media (max-width:900px){.side{order:2}.grid>main{order:1}.wrap{padding:14px 12px 70px}.hero{padding:18px 18px 16px}.hero h1{font-size:24px}.card{padding:16px}.dv{font-size:28px}.obq{grid-template-columns:1fr}}
+@media print{body{background:#fff}.hero{box-shadow:none}}
+</style>
+</head>
+<body><!--SIM-VOLTA-1612--><p style="max-width:1320px;margin:12px auto 0;padding:0 28px;font-size:14px"><a href="../" style="color:#0b66c2;font-weight:600">← Voltar à versão resumida</a></p>
+<div class="wrap">
+  <div class="kick">Coleta simultânea · 5 regiões · 11 a 29/01/2027</div>
+  <h1>Simulador de orçamento das viagens de campo</h1>
+  <p class="sub">Custo das viagens de campo de janeiro nas 5 regiões, sempre em duplas: quatro cursos de ação lado a lado e uma recomendação. Abaixo, a conta de cada região item por item.</p>
+
+  <div class="grid">
+    <aside class="side">
+      <div class="card">
+        <div class="lbl">Total da seleção</div>
+        <div class="total" id="tot">–</div>
+        <div class="delta" id="delta"></div>
+        <div class="lbl">Cenários prontos (todas as regiões)</div>
+        <div class="presets" id="presets" style="scroll-margin-top:20px"></div>
+        <div class="lbl">Valores por pessoa</div>
+        <div class="row"><label for="hotel">Hotel por noite, onde não há cotação</label><span class="num"><small>R$</small><input id="hotel" type="number" min="0" step="10"></span></div>
+        <input type="range" id="hotelR" min="150" max="600" step="10">
+        <div class="row"><label for="alim">Alimentação por dia</label><span class="num"><small>R$</small><input id="alim" type="number" min="0" step="5"></span></div>
+        <input type="range" id="alimR" min="50" max="250" step="5">
+        <div class="row"><label for="carro">Carro por dia em Goiânia (os outros aeroportos acompanham)</label><span class="num"><small>R$</small><input id="carro" type="number" min="0" step="10"></span></div>
+        <input type="range" id="carroR" min="0" max="600" step="10">
+        <div class="row"><label for="comb">Gasolina por litro</label><span class="num"><small>R$</small><input id="comb" type="number" min="0" step="0.01"></span></div>
+        <div class="row"><label for="bag">Bagagem despachada por voo</label><span class="num"><small>R$</small><input id="bag" type="number" min="0" step="10"></span></div>
+        <div class="row"><label for="local">Táxi local por dia (opção ônibus)</label><span class="num"><small>R$</small><input id="local" type="number" min="0" step="10"></span></div>
+        <input type="range" id="localR" min="0" max="400" step="10">
+        <div class="lbl">Reserva</div>
+        <div class="row" style="display:none"><label>Tarifa</label><span class="seg" id="tarifa"><button data-v="f">Flexível</button><button data-v="b">Básica</button></span></div>
+        <div class="row"><label for="res">Reserva para imprevistos</label><span class="num"><input id="res" type="number" min="0" max="50" step="1" style="width:56px"><small>%</small></span></div>
+        <details><summary>Noites e dias por formato</summary>
+          <table class="mx" style="margin-top:8px"><thead><tr><th>Formato</th><th>Noites</th><th>Dias alim.</th><th>Dias carro</th></tr></thead><tbody id="dias"></tbody></table>
+        </details>
+        <div style="margin-top:12px"><button class="link" id="reset">Voltar aos valores atualizados</button></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="card" id="decisao">
+        <h2>Qual curso de ação seguir</h2>
+        <p class="note" style="margin-top:-6px">Custo total das viagens de janeiro nas 5 regiões, sempre em duplas, com reserva de <span class="dRes"></span>. Os valores mudam junto com o painel de ajustes.</p>
+        <div class="dg">
+          <div class="dc" data-m="fica" data-t="carro"><p class="dk">A</p><h3>Ficam 3 semanas e se deslocam de carro entre os municípios</h3><div class="dv"></div><div class="dd"></div>
+            <p class="pcl ok">A favor</p><ul><li>Semana inteira em campo: segunda e sexta não se perdem em aeroporto.</li><li>Poucos voos: 2 por pessoa (4 no Norte e no Sudeste, que passam um fim de semana em casa, e no Sul, onde a troca de base passa por SP).</li><li>Continuidade com os municípios para remarcar visitas.</li></ul>
+            <p class="pcl bad">Contra</p><ul><li class="dcusto"></li><li>15 a 18 noites fora de casa: cansaço e mais risco para a dupla.</li><li>Paga hotel e alimentação também nos fins de semana.</li></ul></div>
+          <div class="dc" data-m="fica" data-t="onibus"><p class="dk">B</p><h3>Ficam 3 semanas e se deslocam de ônibus entre os municípios</h3><div class="dv"></div><div class="dd"></div>
+            <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Ninguém da dupla precisa dirigir.</li><li>Semana inteira em campo; 2 a 4 voos por pessoa.</li></ul>
+            <p class="pcl bad">Contra</p><ul><li>Táxi ou Uber nos trechos sem linha direta (estimativa por km): sem baldeação entre ônibus.</li><li>15 a 18 noites fora; paga hotel e alimentação nos fins de semana.</li><li>Viagens longas: até 9h de ônibus num trecho.</li></ul></div>
+          <div class="dc rec" data-m="volta" data-t="carro"><p class="dk">C <span class="badge">Recomendado</span></p><h3>Voltam toda semana e se deslocam de carro entre os municípios</h3><div class="dv"></div><div class="dd"></div>
+            <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Descanso em casa no fim de semana; dá para trocar ou reforçar uma dupla.</li><li>Carro chega a todos os municípios.</li></ul>
+            <p class="pcl bad">Contra</p><ul><li>6 voos por pessoa: um atraso na segunda ou sexta derruba uma visita.</li><li>Segunda e sexta em parte gastas no deslocamento.</li></ul></div>
+          <div class="dc" data-m="volta" data-t="onibus"><p class="dk">D</p><h3>Voltam toda semana e se deslocam de ônibus entre os municípios</h3><div class="dv"></div><div class="dd"></div>
+            <p class="pcl ok">A favor</p><ul><li class="dcusto"></li><li>Ninguém da dupla precisa dirigir.</li></ul>
+            <p class="pcl bad">Contra</p><ul><li>Táxi ou Uber nos trechos sem linha direta (estimativa por km): sem baldeação entre ônibus.</li><li>30% a 70% mais tempo de estrada; várias linhas com 1 saída por dia.</li></ul></div>
+        </div>
+        <p class="drec" id="dRec"></p>
+        <p class="note" id="dBase" style="margin:6px 0 0"></p>
+      </div>
+      <div class="card" id="onibusCarro">
+        <h2>Ônibus × carro alugado</h2>
+        <p class="note" style="margin-top:-6px">No cenário em que as duplas voltam toda semana (B × C), região por região.</p>
+        <div style="overflow:auto"><table class="mx" id="obTab"></table></div>
+        <div class="obq">
+          <div><b>⏱ Tempo</b><span>Carro: direto, no horário da dupla. Ônibus: 30% a 70% mais tempo, várias linhas com 1 saída por dia.</span></div>
+          <div><b>🚕 Táxi</b><span>Carro: não precisa. Ônibus: táxi local por dia já incluído; táxi nos trechos sem linha, não.</span></div>
+          <div><b>🔀 Flexibilidade</b><span>Carro: remarca visita e faz 2 lixões no mesmo dia. Ônibus: depende do horário da linha.</span></div>
+          <div><b>🛡 Segurança</b><span>Carro: alguém dirige horas em estrada do interior, com seguro. Ônibus: ninguém dirige, mas há espera em rodoviária e trechos à noite.</span></div>
+        </div>
+      </div>
+      <details class="mais"><summary>Ver detalhes: total por região, ajustes, passagens e premissas</summary>
+      <div style="margin:12px 0 4px;padding:10px 14px;border:1px solid #9fc2d1;border-left:4px solid #0A2E3D;border-radius:8px;background:#eef5f8;font-size:14px;line-height:1.5"><b>Passagens: última busca em 16/12/2026 às 02:23</b> · fonte: <b>Google Voos</b> (consulta automática diária pela SerpApi, até 08/01/2027; não é mais a Decolar) · tarifa: <b>básica</b>, a mais barata de cada voo, só com bagagem de mão. <b>Não é tarifa flexível</b>: remarcação e bagagem despachada não estão incluídas; a reserva de 5% cobre parte disso. Só voos de Guarulhos (GRU) e Congonhas (CGH); Viracopos não é considerado. Cada link abre a mesma busca do Google Voos que deu o preço (mesma data, aeroportos e horários), e ao lado do preço aparece o voo escolhido e quando foi consultado.</div><p style="display:none"></p>
+      <div class="guia" aria-label="Como usar">
+        <a href="#presets" data-go="aside"><b class="n">1</b><b>Escolha o cenário</b><span>Sempre em duplas: ficam 3 semanas ou voltam toda semana. Vale para todas as regiões, ou região por região nos cards.</span></a>
+        <a href="#hotel" data-go="aside"><b class="n">2</b><b>Ajuste os valores</b><span>Hotel, alimentação, carro, reserva e o preço de cada passagem. Tudo recalcula na hora.</span></a>
+        <a href="#exCard" data-go="ex"><b class="n">3</b><b>Veja uma viagem por dentro</b><span>Cada região mostra a viagem passo a passo, item por item, com a fonte de cada valor.</span></a>
+      </div>
+      <div class="card">
+        <h2>Resumo da seleção</h2>
+        <div class="legend" id="legend"></div>
+        <div class="chart" id="chart"></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="share"><button class="btn" id="copy">Copiar link desta simulação</button><button class="btn" id="print">Imprimir ou salvar em PDF</button><span class="note" id="copied"></span></div>
+      </div>
+
+            <div class="sec card">
+        <h2>Comparação dos cenários</h2>
+        <p class="note" style="margin-top:-6px">Total das 5 regiões em cada cenário pronto, com os valores de hotel, alimentação, carro e reserva escolhidos no painel de controles. Em azul escuro, a sua seleção; com contorno verde, o mais barato.</p>
+        <div class="cmp" id="cmp"></div>
+        <details><summary>Ver a tabela por região</summary><div style="overflow:auto;margin-top:8px"><table class="mx" id="mx"></table></div></details>
+      </div>
+
+      <div class="sec"><h2>Regiões</h2><div class="regs" id="regs"></div></div>
+
+      <div class="sec card" id="exCard">
+        <h2>Orçamento por região, item por item</h2>
+        <p class="note" style="margin-top:-6px">Clique numa região para ver a conta dela item por item, com fonte e link de cada valor. O preço das passagens pode ser alterado na própria tabela. <select id="exReg" style="font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 4px"></select></p>
+        <p id="exTxt" style="font-size:14px;line-height:1.5;margin:4px 0 12px"></p>
+        <div id="exVis"></div>
+        <div style="overflow:auto"><table id="exTab" style="width:100%;border-collapse:collapse;font-size:14px"></table></div>
+        <p class="note" id="exNota" style="margin-top:6px"></p>
+      </div>
+
+      <div class="sec card">
+        <h2>Passagens por pessoa, trecho a trecho</h2>
+        <p class="note" style="margin-top:-6px">Só ida, 1 adulto, preço final com taxas, voo direto quando existe. Datas reais: ida na segunda 11/01 e volta na sexta 29/01 (início e fim da coleta); quem volta toda semana usa esses preços nas três semanas. Você pode mudar qualquer preço e o total recalcula. Etiqueta <b>no cálculo</b>: o trecho entra no total da seleção atual. <b>Alternativa</b>: trecho de outro formato de viagem (por exemplo, voltar toda semana), fora do total agora.</p>
+        <div style="overflow:auto"><table class="lg" id="legs"></table></div>
+      </div>
+
+      <div class="sec card" id="sec-onibus">
+        <h2>Passagens de ônibus, trecho a trecho</h2>
+        <p class="note" style="margin-top:-6px">Só ida, 1 adulto. Preço só de consulta real na data (Buser ou ClickBus), com o link daquela data; sem venda online com preço, a linha mostra só o link, sem valor. Esta tabela é referência: o cálculo usa os trechos de cada semana. Etiqueta <b>no cálculo</b>: a região está marcada como ônibus e o trecho entra no total. <b>Alternativa</b>: a região está de carro; marque “Ônibus + táxi” no cartão da região para usar o trecho.</p>
+        <div style="overflow:auto"><table class="lg" id="busl"></table></div>
+      </div>
+
+      <div class="sec card note">
+        <h2 style="color:var(--ink)">Como o cálculo é feito</h2>
+        <div class="prem"><div><i>🏠</i><b>Ponto de partida</b>Todas as equipes saem de São Paulo. Cada pessoa tem as suas passagens; o carro é um por equipe.</div><div><i>🧳</i><b>Ficam no estado</b>uma ida em 11/01 e uma volta em 29/01, com hotel e alimentação também nos fins de semana. O carro é sempre retirado e devolvido no mesmo lugar: no Nordeste a dupla sai e volta por Teresina, no Sudeste por Confins, e no Sul usa um carro em Passo Fundo e outro em Cascavel. Não há taxa de devolução em outra cidade.</div><div><i>🔁</i><b>Voltam toda semana</b>três idas e voltas (segunda a sexta), sem hotel nem alimentação nos fins de semana.</div><div><i>🧮</i><b>Como soma</b>Total da região = passagens × pessoas + hotel × noites × pessoas + alimentação × dias × pessoas + carro × dias + gasolina por km + bagagem por voo.</div><div><i>🏨</i><b>Hotel</b>R$ 400 por noite é um valor conservador. As 3 diárias já cotadas (planilha 06) vão de R$ 205 a R$ 309; use o botão ao lado do hotel para simular com a média (R$ 240).</div><div><i>🚗</i><b>Carro e o que não entra</b>Carro: R$ 140 por dia (Localiza, km livre, proteção básica e taxa de 15%) mais gasolina (R$ 6.46/L, ANP) por km rodado; cotado na Localiza em 14/12. Não inclui seguro viagem das pessoas, EPI nem diárias de pessoal.</div></div>
+      </div>
+      </details>
+    </main>
+  </div>
+  <div class="foot">Hotel, alimentação e carro: planilha "07. Quadro comparativo de orçamento - v3 - 2026-12-04" · Passagens: Google Voos, 16/12/2026 às 02:23, tarifa básica (não flexível) · FGV Projetos</div>
+</div>
+
+<script>/*LINKS-EXATOS-1512*/
+var VX={"sp_imp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNJTVBAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3609 + LA 3512, 09:15 CGH→IMP, 1 parada · consultado em 16/12 02:23","a":""},"imp_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA0lNUHIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 3513 + LA 3657, 17:30 IMP→GRU, 1 parada · consultado em 16/12 02:23","a":""},"sp_pmw":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNQTVdAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3610, 08:25 GRU→PMW · consultado em 16/12 02:23","a":""},"pmw_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA1BNV3IHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 9019 + LA 3009, 14:40 PMW→CGH, 1 parada · consultado em 16/12 02:23","a":""},"imp_pmw":{"u":"https://www.buser.com.br/onibus/imperatriz-ma/palmas-to?ida=2027-01-23","e":0,"t":"ônibus Imperatriz→Palmas na Buser, 23/01, consultado em 15/12; na ClickBus, mesmo dia: R$ 188,39; o Google Voos não deu voo para 23/01","a":""},"sp_pnz":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNQTlpAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3388, 07:25 GRU→PNZ · consultado em 16/12 02:23","a":""},"pnz_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA1BOWnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"Gol G3 1687, 13:30 PNZ→GRU · consultado em 16/12 02:23","a":""},"sp_the":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNUSEVAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3842, 07:40 GRU→THE · consultado em 16/12 02:23","a":""},"the_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA1RIRXIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 3195, 18:00 THE→GRU · consultado em 16/12 02:23","a":""},"sp_gyn":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNHWU5AAUgBcAGYAQI&tfu=EgIIAQ","t":"Gol G3 1430, 07:50 CGH→GYN · consultado em 16/12 02:23","a":""},"gyn_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA0dZTnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"Gol G3 1439, 19:10 GYN→CGH · consultado em 16/12 02:23","a":""},"sp_cnf":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNDTkZAAUgBcAGYAQI&tfu=EgIIAQ","t":"Azul AD 4522, 06:00 GRU→CNF · consultado em 16/12 02:23","a":""},"cnf_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA0NORnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"Azul AD 6503, 13:40 CNF→CGH · consultado em 16/12 02:23","a":""},"sp_udi":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNVRElAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 4632, 10:30 CGH→UDI · consultado em 16/12 02:23","a":""},"udi_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA1VESXIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"Gol G3 1365, 19:00 UDI→GRU · consultado em 16/12 02:23","a":""},"sp_pfb":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNQRkJAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3514, 07:50 GRU→PFB · consultado em 16/12 02:23","a":""},"pfb_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA1BGQnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 4591, 17:55 PFB→GRU · consultado em 16/12 02:23","a":""},"sp_cac":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNDQUNAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3858, 08:10 GRU→CAC · consultado em 16/12 02:23","a":""},"cac_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA0NBQ3IHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 4599, 14:35 CAC→GRU · consultado em 16/12 02:23","a":""},"sp_mgf":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTExQAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNNR0ZAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3214, 08:45 GRU→MGF · consultado em 16/12 02:23","a":""},"mgf_sp":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTI5QAxIF2oHCAESA01HRnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"Gol G3 1135, 15:15 MGF→CGH · consultado em 16/12 02:23","a":""},"pfb_cac":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhoiEgoyMDI3LTAxLTE3QAZIFGoHCAESA1BGQnIHCAESA0NBQ0ABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 4591 + LA 3858, 17:55 PFB→CAC, 1 parada · consultado em 16/12 02:23","a":""},"imp_sp22":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTIyQAxIF2oHCAESA0lNUHIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 3513 + LA 4622, 17:30 IMP→GRU, 1 parada · consultado em 16/12 02:23","a":""},"sp_pmw25":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTI1QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNQTVdAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3006 + LA 9018, 09:50 CGH→PMW, 1 parada · consultado em 16/12 02:23","a":""},"udi_sp15":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTE1QAxIF2oHCAESA1VESXIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 3101, 20:25 UDI→CGH · consultado em 16/12 02:23","a":""},"sp_cnf18":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTE4QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNDTkZAAUgBcAGYAQI&tfu=EgIIAQ","t":"Azul AD 2825, 07:25 GRU→CNF · consultado em 16/12 02:23","a":""},"pfb_mgf":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhoiEgoyMDI3LTAxLTE3QAZIFGoHCAESA1BGQnIHCAESA01HRkABSAFwAZgBAg&tfu=EgIIAQ","t":"Azul AD 4855 + AD 2676, 10:55 PFB→MGF, 1 parada · consultado em 16/12 02:23","a":""},"imp_sp15":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhonEgoyMDI3LTAxLTE1agcIARIDSU1QcgcIARIDR1JVcgcIARIDQ0dIQAFIAXABmAEC&tfu=EgIIAQ","t":"LATAM LA 3435, 03:00 IMP→GRU · consultado em 16/12 02:23","a":""},"sp_imp18":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTE4QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNJTVBAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 4773 + LA 3512, 06:10 GRU→IMP, 1 parada · consultado em 16/12 02:23","a":""},"pnz_sp15":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTE1QAxIF2oHCAESA1BOWnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 3249, 18:25 PNZ→GRU · consultado em 16/12 02:23","a":""},"sp_the18":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTE4QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNUSEVAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3004 + LA 3850, 08:25 CGH→THE, 1 parada · consultado em 16/12 02:23","a":""},"the_sp22":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTIyQAxIF2oHCAESA1RIRXIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 3195, 18:00 THE→GRU · consultado em 16/12 02:23","a":""},"sp_the25":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTI1QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNUSEVAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3842, 07:40 GRU→THE · consultado em 16/12 02:23","a":""},"gyn_sp15":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTE1QAxIF2oHCAESA0dZTnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 3103, 15:05 GYN→CGH · consultado em 16/12 02:23","a":""},"sp_gyn18":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTE4QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNHWU5AAUgBcAGYAQI&tfu=EgIIAQ","t":"Gol G3 1430, 07:50 CGH→GYN · consultado em 16/12 02:23","a":""},"gyn_sp22":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTIyQAxIF2oHCAESA0dZTnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"Gol G3 1437, 17:05 GYN→CGH · consultado em 16/12 02:23","a":""},"sp_gyn25":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTI1QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNHWU5AAUgBcAGYAQI&tfu=EgIIAQ","t":"Gol G3 1430, 07:25 CGH→GYN · consultado em 16/12 02:23","a":""},"cnf_sp22":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTIyQAxIF2oHCAESA0NORnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"Azul AD 6077, 14:25 CNF→CGH · consultado em 16/12 02:23","a":""},"sp_cnf25":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTI1QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNDTkZAAUgBcAGYAQI&tfu=EgIIAQ","t":"Azul AD 2825, 07:25 GRU→CNF · consultado em 16/12 02:23","a":""},"pfb_sp15":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTE1QAxIF2oHCAESA1BGQnIHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 4591, 17:55 PFB→GRU · consultado em 16/12 02:23","a":""},"sp_cac18":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTE4QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNDQUNAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3858, 08:10 GRU→CAC · consultado em 16/12 02:23","a":""},"cac_sp22":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhorEgoyMDI3LTAxLTIyQAxIF2oHCAESA0NBQ3IHCAESA0dSVXIHCAESA0NHSEABSAFwAZgBAg&tfu=EgIIAQ","t":"LATAM LA 4599, 14:35 CAC→GRU · consultado em 16/12 02:23","a":""},"sp_mgf25":{"u":"https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhovEgoyMDI3LTAxLTI1QAVIC1AFWBBqBwgBEgNHUlVqBwgBEgNDR0hyBwgBEgNNR0ZAAUgBcAGYAQI&tfu=EgIIAQ","t":"LATAM LA 3214, 08:45 GRU→MGF · consultado em 16/12 02:23","a":""}},BQ={"goiania-go/porangatu-go/2027-01-11":{"p":180,"em":"16/12 02:27","a":""},"porangatu-go/campinorte-go/2027-01-17":{"p":73,"em":"16/12 02:27","a":""},"goiania-go/campinorte-go/2027-01-18":{"p":155,"em":"16/12 02:27","a":""},"campinorte-go/goiania-go/2027-01-22":{"p":155,"em":"16/12 02:27","a":""}},BLD={"imperatriz-ma/palmas-to":{"dt":"2027-01-13","em":"16/12"},"palmas-to/dianopolis-to":{"dt":"2027-01-13","em":"16/12"},"dianopolis-to/palmas-to":{"dt":"2027-01-13","em":"16/12"},"goiania-go/porangatu-go":{"dt":"2027-01-20","em":"16/12"},"porangatu-go/campinorte-go":{"dt":"2027-01-13","em":"16/12"},"campinorte-go/goiania-go":{"dt":"2027-01-13","em":"16/12"},"paineiras-mg/belo-horizonte-mg":{"dt":"2027-01-13","em":"16/12"}};
+function DXU(l){var x=VX[l.id];return x&&x.u?x.u:DEC(l.o,l.d,l.dt)}
+function DXA(l,txt){var x=VX[l.id]||{},ex=!!x.u,lab=x.e?"Ver a busca no Google Voos (não é o valor usado)":txt;
+ return '<a class="exl" href="'+DXU(l)+'"'+(ex?' data-exato="1"':'')+' target="_blank" rel="noopener">'+lab+' ↗</a>'+
+  (x.t?'<span class="vx" style="display:block;font-size:12px;color:#5b6770;margin-top:2px">'+x.t+(x.a?' · <b style="color:#a15c00">⚠ '+x.a+'</b>':'')+'</span>':'')}
+function D2X(dt){return dt?dt.slice(8)+"/"+dt.slice(5,7):""}
+function FXT(x){var f=x[5],dt=x[4],k=x[6]+"/"+x[7]+"/"+dt,q=BQ[k],c=(typeof CBQ!=="undefined"&&CBQ[k])||{};
+ if(x[1]==="t")return "táxi ou Uber, R$ 3,50/km (estimativa)";
+ if(f==="bs"&&q)return "Buser, "+D2X(dt)+", consultado em "+q.em+(q.a?" ("+q.a+")":"");
+ if(f==="cb")return "ClickBus, "+D2X(dt)+", consultado em "+(c.em||"15/12");
+ if(f==="sem")return "sem preço online em "+D2X(dt)+" (ClickBus e Buser), fora do total";
+ return "fonte não identificada"}
+function LKB(o,d,dt,f){var a=function(h,t){return '<a class="exl" href="'+h+'" target="_blank" rel="noopener">'+t+' ↗</a>'};
+ var cb=a("https://www.clickbus.com.br/onibus/"+o+"/"+d+"?departureDate="+dt,"Conferir na ClickBus ("+D2X(dt)+")"),
+     bs=a("https://www.buser.com.br/onibus/"+o+"/"+d+"?ida="+dt,"Conferir na Buser ("+D2X(dt)+")");
+ if(dt&&f==="bs")return bs; if(dt&&f==="cb")return cb; if(dt&&(f==="cbbs"||f==="sem"))return cb+" "+bs;
+ return a("https://www.buson.com.br/passagem-de-onibus/"+o+"/"+d,"Horários na Buson")}
+function BLK(o,d){var q=BLD[o+"/"+d],a=function(h,t){return '<a href="'+h+'" target="_blank" rel="noopener">'+t+' ↗</a>'};
+ return a("https://www.buson.com.br/passagem-de-onibus/"+o+"/"+d,"Horários na Buson")+" · "+
+  (q?a("https://www.buser.com.br/onibus/"+o+"/"+d+"?ida="+q.dt,"Buser ("+D2X(q.dt)+")"):a("https://www.buser.com.br/onibus/"+o+"/"+d,"Buser (sem data)"))}
+</script>
+<script>
+const BRL=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+const K=v=>"R$ "+(v/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil";
+const M=v=>(v>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil":Math.round(v).toLocaleString("pt-BR"));
+const DEC=(o,d,dt)=>`https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${encodeURIComponent(`one way flights from ${o==='SAO'?'GRU or CGH':o} to ${d==='SAO'?'GRU or CGH':d} on ${dt}`)}`;
+
+const LEGS=[
+ ["sp_imp","SP → Imperatriz","SAO","IMP","2027-01-11",1686,1686,""],
+ ["imp_sp","Imperatriz → SP","IMP","SAO","2027-01-29",1138,1138,""],
+ ["sp_pmw","SP → Palmas","SAO","PMW","2027-01-11",551,551,""],
+ ["pmw_sp","Palmas → SP","PMW","SAO","2027-01-29",577,577,""],
+ ["imp_pmw","Imperatriz → Palmas","IMP","PMW","2027-01-23",236.4,236.4,"sem voo no Google Voos em 23/01: ônibus (Buser)"],
+ ["sp_pnz","SP → Petrolina","SAO","PNZ","2027-01-11",1207,1207,""],
+ ["pnz_sp","Petrolina → SP","PNZ","SAO","2027-01-29",1226,1226,""],
+ ["sp_the","SP → Teresina","SAO","THE","2027-01-11",1164,1164,""],
+ ["the_sp","Teresina → SP","THE","SAO","2027-01-29",882,882,""],
+ ["sp_gyn","SP → Goiânia","SAO","GYN","2027-01-11",838,838,""],
+ ["gyn_sp","Goiânia → SP","GYN","SAO","2027-01-29",408,408,""],
+ ["sp_cnf","SP → Confins (BH)","SAO","CNF","2027-01-11",624,624,""],
+ ["cnf_sp","Confins (BH) → SP","CNF","SAO","2027-01-29",374,374,""],
+ ["sp_udi","SP → Uberlândia","SAO","UDI","2027-01-11",647,647,""],
+ ["udi_sp","Uberlândia → SP","UDI","SAO","2027-01-29",248,248,""],
+ ["sp_pfb","SP → Passo Fundo","SAO","PFB","2027-01-11",390,390,""],
+ ["pfb_sp","Passo Fundo → SP","PFB","SAO","2027-01-29",1330,1330,""],
+ ["sp_cac","SP → Cascavel","SAO","CAC","2027-01-11",870,870,""],
+ ["cac_sp","Cascavel → SP","CAC","SAO","2027-01-29",418,418,""],
+ ["sp_mgf","SP → Maringá","SAO","MGF","2027-01-11",836,836,""],
+ ["mgf_sp","Maringá → SP","MGF","SAO","2027-01-29",307,307,""],
+ ["pfb_cac","Passo Fundo → Cascavel","PFB","CAC","2027-01-17",3972,3972,""],
+ ["imp_sp22","Imperatriz → SP (22/01)","IMP","SAO","2027-01-22",1222,1222,""],
+ ["sp_pmw25","SP → Palmas (25/01)","SAO","PMW","2027-01-25",612,612,""],
+ ["udi_sp15","Uberlândia → SP (15/01)","UDI","SAO","2027-01-15",294,294,""],
+ ["sp_cnf18","SP → Confins (18/01)","SAO","CNF","2027-01-18",393,393,""],
+ ["pfb_mgf","Passo Fundo → Maringá","PFB","MGF","2027-01-17",792,792,""],
+ ["imp_sp15","Imperatriz → SP (15/01)","IMP","SAO","2027-01-15",1178,1178,""],
+ ["sp_imp18","SP → Imperatriz (18/01)","SAO","IMP","2027-01-18",1249,1249,""],
+ ["pnz_sp15","Petrolina → SP (15/01)","PNZ","SAO","2027-01-15",848,848,""],
+ ["sp_the18","SP → Teresina (18/01)","SAO","THE","2027-01-18",755,755,""],
+ ["the_sp22","Teresina → SP (22/01)","THE","SAO","2027-01-22",864,864,""],
+ ["sp_the25","SP → Teresina (25/01)","SAO","THE","2027-01-25",822,822,""],
+ ["gyn_sp15","Goiânia → SP (15/01)","GYN","SAO","2027-01-15",676,676,""],
+ ["sp_gyn18","SP → Goiânia (18/01)","SAO","GYN","2027-01-18",259,259,""],
+ ["gyn_sp22","Goiânia → SP (22/01)","GYN","SAO","2027-01-22",320,320,""],
+ ["sp_gyn25","SP → Goiânia (25/01)","SAO","GYN","2027-01-25",259,259,""],
+ ["cnf_sp22","Confins (BH) → SP (22/01)","CNF","SAO","2027-01-22",374,374,""],
+ ["sp_cnf25","SP → Confins (BH) (25/01)","SAO","CNF","2027-01-25",393,393,""],
+ ["pfb_sp15","Passo Fundo → SP (15/01)","PFB","SAO","2027-01-15",858,858,""],
+ ["sp_cac18","SP → Cascavel (18/01)","SAO","CAC","2027-01-18",511,511,""],
+ ["cac_sp22","Cascavel → SP (22/01)","CAC","SAO","2027-01-22",418,418,""],
+ ["sp_mgf25","SP → Maringá (25/01)","SAO","MGF","2027-01-25",640,640,""]
+].map(([id,n,o,d,dt,b,f,obs])=>({id,n,o,d,dt,b,f,obs}));
+const L0=Object.fromEntries(LEGS.map(l=>[l.id,{b:l.b,f:l.f}]));
+
+const REG=[
+ {k:"N",nome:"Norte",uf:"TO",city:"Imperatriz (MA) e Palmas (TO)",
+  fica:{legs:{sp_imp:1,imp_sp22:1,sp_pmw25:1,pmw_sp:1},drop:0,wk:{n:[7,4,4],a:[7,5,5],c:[7,5,5],casa:1,sem:["11 a 17/01","18 a 22/01","25 a 29/01"]},txt:"SP→Imperatriz (carro de Imperatriz), volta a SP no fim de semana 23-24/01, SP→Palmas (carro de Palmas)→SP"},
+  volta:{legs:{sp_imp:1,imp_sp15:1,sp_imp18:1,imp_sp22:1,sp_pmw25:1,pmw_sp:1},drop:0,txt:"2 idas e voltas a Imperatriz, 1 a Palmas"}},
+ {k:"NE",nome:"Nordeste",uf:"PI",city:"Petrolina (PE) e Teresina (PI)",
+  fica:{legs:{sp_the:1,the_sp:1},drop:0,txt:"SP→Teresina→SP; carro retirado e devolvido em Teresina (Elesbão Veloso, Oeiras, São João do Piauí e volta)"},
+  volta:{legs:{sp_pnz:1,pnz_sp15:1,sp_the18:1,the_sp22:1,sp_the25:1,the_sp:1},drop:0,txt:"1 ida e volta a Petrolina, 2 a Teresina"}},
+ {k:"CO",nome:"Centro-Oeste",uf:"GO",city:"Goiânia (GO)",
+  fica:{legs:{sp_gyn:1,gyn_sp:1},drop:0,txt:"SP→Goiânia→SP"},
+  volta:{legs:{sp_gyn:1,gyn_sp15:1,sp_gyn18:1,gyn_sp22:1,sp_gyn25:1,gyn_sp:1},drop:0,txt:"3 idas e voltas a Goiânia"}},
+ {k:"SE",nome:"Sudeste",uf:"MG",city:"Uberlândia e região de BH (MG)",
+  fica:{legs:{sp_udi:1,udi_sp15:1,sp_cnf18:1,cnf_sp:1},drop:0,wk:{n:[4,7,4],a:[5,7,5],c:[5,7,5],casa:0,sem:["11 a 15/01","18 a 24/01","25 a 29/01"]},txt:"SP→Uberlândia (Coromandel, carro de Uberlândia) e volta a SP no fim de semana; SP→Confins→SP (Paineiras e Ferros, carro de Confins)"},
+  volta:{legs:{sp_udi:1,udi_sp15:1,sp_cnf18:1,cnf_sp22:1,sp_cnf25:1,cnf_sp:1},drop:0,txt:"1 ida e volta a Uberlândia, 2 a Confins"}},
+ {k:"S",nome:"Sul",uf:"RS/PR",city:"Passo Fundo (RS), Cascavel e Maringá (PR)",
+  fica:{legs:{sp_pfb:1,pfb_mgf:1,mgf_sp:1},drop:0,txt:"SP→Passo Fundo, Passo Fundo→Maringá, Maringá→SP; um carro em Passo Fundo e outro em Maringá, cada um devolvido onde foi retirado"},
+  volta:{legs:{sp_pfb:1,pfb_sp15:1,sp_cac18:1,cac_sp22:1,sp_mgf25:1,mgf_sp:1},drop:0,txt:"1 ida e volta a cada cidade"}}
+];
+
+/*ONIBUS-v1*/ /* Ônibus rodoviário: valor = soma dos trechos do BW (Buser/ClickBus na data); sem preço online = fora da soma. */
+const BUS_FONTE="Buser ou ClickBus na data real de cada trecho; sem venda online com preço, o trecho fica sem valor";
+const BUS={
+ N:{fica:{v:241,tx:65,txt:"Imperatriz→Augustinópolis (1h15) · Imperatriz→Palmas (12h20, troca o voo) · Palmas⇄Dianópolis (6h)",gap:""},
+    volta:{v:266,tx:36,txt:"Imperatriz⇄Augustinópolis · Palmas⇄Dianópolis",gap:""}},
+ NE:{fica:{v:372,tx:176,drop0:1,legs:{sp_pnz:1,the_sp:1},txt:"Petrolina→São João do Piauí via Patos do Piauí · S. João→Oeiras (2h40–3h30) · Oeiras→Elesbão Veloso (3h) · Elesbão→Teresina (2h30)",gap:""},
+     volta:{v:780,tx:352,txt:"Petrolina⇄S. João do Piauí · Teresina⇄Oeiras (5h30) · Teresina⇄Elesbão",gap:""}},
+ CO:{fica:{v:392,tx:338,txt:"Goiânia→Porangatu (8h50) · Porangatu→Campinorte (2h15) · Campinorte→Goiânia (6h55) · Goiânia⇄Britânia (6h25–7h35)",gap:""},
+     volta:{v:954,tx:0,txt:"Goiânia⇄Porangatu · Goiânia⇄Campinorte · Goiânia⇄Britânia",gap:""}},
+ SE:{fica:{v:297,tx:510,drop0:1,legs:{sp_udi:1,cnf_sp:1},txt:"Uberlândia→Coromandel (3h15) · Paineiras→BH (5h–6h) · BH⇄Ferros (4h15)",gap:""},
+     volta:{v:608,tx:0,txt:"Uberlândia⇄Coromandel · BH⇄Paineiras · BH⇄Ferros",gap:""}},
+ S:{fica:{v:322,tx:514,txt:"",gap:""},
+    volta:{v:322,tx:346,txt:"",gap:""}}
+};
+const TR={carro:"Carro",onibus:"Ônibus + táxi"};
+const MODE={fica:"Ficam 3 semanas",volta:"Voltam toda semana"};
+const DEF={hotel:300,alim:120,carro:140,seg:0,comb:6.46,bag:0,local:100,tarifa:"b",res:5,
+  D:{fica:{n:18,a:19,c:19},volta:{n:12,a:15,c:15}},
+  R:Object.fromEntries(REG.map(r=>[r.k,{p:2,m:"volta",t:"carro"}]))};
+let S=JSON.parse(JSON.stringify(DEF)); let LP=JSON.parse(JSON.stringify(L0));
+try{const h=location.hash.slice(1);if(h.startsWith("s=")){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(2)))));S=Object.assign(JSON.parse(JSON.stringify(DEF)),o.S);LP=Object.assign(JSON.parse(JSON.stringify(L0)),o.LP||{});for(const k in S.R)if(S.R[k].m==="par")S.R[k].m="fica";delete S.D.par;}}catch(e){}  // 10/12: MG sem "3 em paralelo"
+for(const k in S.R)S.R[k].p=2;  // 14/12: só duplas
+const save=()=>{};  // sem memória local: todo mundo abre com os valores da v3
+function shareURL(){const d={};for(const id in LP)if(LP[id].b!==L0[id].b||LP[id].f!==L0[id].f)d[id]=LP[id];
+  return location.href.split("#")[0]+"#s="+btoa(unescape(encodeURIComponent(JSON.stringify({S,LP:d}))))}
+document.getElementById("copy").onclick=async()=>{const u=shareURL(),m=document.getElementById("copied");
+  try{await navigator.clipboard.writeText(u);m.textContent="Link copiado. Quem abrir vê exatamente esta simulação."}catch(e){m.textContent=u}};
+document.getElementById("print").onclick=()=>window.print();
+
+const CAT=[["pas","Passagens","var(--c1)"],["hotel","Hotel","var(--c2)"],["alim","Alimentação","var(--c3)"],["carro","Carro","var(--c4)"],["onib","Ônibus rodoviário","#2f7d4f"],["local","Táxi local","#8a6fb0"]];
+const fare=(legs,t)=>Object.entries(legs).reduce((s,[id,q])=>s+q*LP[id][t],0);
+
+const ROT={"N": [["São Miguel do Tocantins", "TO", "Imperatriz", 19, "0h24"], ["Augustinópolis", "TO", "Imperatriz", 64, "1h12"], ["Dianópolis", "TO", "Palmas", 335, "4h21"]], "NE": [["São João do Piauí", "PI", "Petrolina", 272, "4h13"], ["Oeiras", "PI", "Teresina", 283, "4h21"], ["Elesbão Veloso", "PI", "Teresina", 167, "2h26"]], "CO": [["Porangatu", "GO", "Goiânia", 427, "5h52"], ["Campinorte", "GO", "Goiânia", 321, "4h11"], ["Britânia", "GO", "Goiânia", 334, "5h18"]], "SE": [["Coromandel", "MG", "Uberlândia", 161, "2h19"], ["Paineiras", "MG", "Confins", 245, "3h45"], ["Ferros", "MG", "Confins", 196, "3h20"]], "S": [["Fortaleza dos Valos", "RS", "Passo Fundo", 133, "2h13"], ["Formosa do Oeste", "PR", "Cascavel", 115, "1h35"], ["Guaraci", "PR", "Maringá", 86, "1h24"]]},RF={"NE": {"0": ["Teresina", 457, "7h04"]}, "S": {"1": ["Maringá", 200, "3h07"]}},HQ={"Paineiras": [213], "Ferros": [309, 205]},CR={"Imperatriz": 140, "Palmas": 140, "Petrolina": 140, "Teresina": 140, "Goiânia": 140, "Uberlândia": 144, "Confins": 129, "Passo Fundo": 129, "Cascavel": 293, "Maringá": 129},BAG2={"pfb_cac": 1, "pfb_mgf": 1},KML=12,KMDIA=40,ANP="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas";
+/*DIAG-1412-KM*/const KMF={N:[9.5,56,null],NE:[228.5,85.5,145],CO:[213.5,53,330.5],SE:[null,122.5,317],S:[null,100,189]},
+KMTX={N:["aeroporto de Imperatriz → São Miguel do Tocantins","São Miguel → Augustinópolis → aeroporto de Imperatriz",null],NE:["aeroporto de Teresina → São João do Piauí","São João do Piauí → Oeiras","Oeiras → Elesbão Veloso → aeroporto de Teresina"],CO:["aeroporto de Goiânia → Porangatu","Porangatu → Campinorte","Campinorte → Britânia → aeroporto de Goiânia"],SE:[null,"aeroporto de Confins → Paineiras","Paineiras → Ferros → aeroporto de Confins"],S:[null,"aeroporto de Maringá → Formosa do Oeste","Formosa do Oeste → Guaraci → aeroporto de Maringá"]},
+KMC=(k,m,bu,i,km)=>(m==="fica"&&!bu&&KMF[k]&&KMF[k][i]!=null)?KMF[k][i]:km,
+KMT=(k,m,bu,i)=>(m==="fica"&&!bu&&KMTX[k]&&KMTX[k][i])?"trajeto "+KMTX[k][i]:"ida e volta ao aeroporto";
+const rotW=(k,m,bu)=>(ROT[k]||[]).map((x,i)=>{const ov=m==="fica"&&(!bu||k==="S")&&(RF[k]||{})[i];return ov?[x[0],x[1],ov[0],ov[1],ov[2]]:x});
+const carP=(ae,st)=>CR[ae]?Math.round(st.carro*CR[ae]/CR["Goiânia"]):st.carro;
+const hotelP=(mu,st)=>HQ[mu]?Math.round(HQ[mu].reduce((a,b)=>a+b,0)/HQ[mu].length*1.15):st.hotel;
+const kmW=(km,d)=>d?2*km+KMDIA*d:0, fuelW=(km,d,st)=>Math.round(kmW(km,d)/KML*(st.comb||0));
+const bagN=(lg,rm)=>Object.entries(lg).reduce((s,[id,n])=>s+((rm||[]).includes(id)?0:n*(BAG2[id]?2:1)),0);
+const semW=(r,m,bu,D)=>{const wk=(bu&&bu.legs)?null:(r[m]||{}).wk,f=m==="fica",sp=(tot,wt)=>{const s0=wt.reduce((a,b)=>a+b,0);const a=wt.map(x=>Math.floor(tot*x/s0));a[2]+=tot-a.reduce((x,y)=>x+y,0);return a};return {wk,n:wk?wk.n:sp(D.n,f?[7,7,4]:[1,1,1]),a:wk?wk.a:sp(D.a,f?[7,7,5]:[1,1,1]),c:wk?wk.c:sp(D.c,f?[7,7,5]:[1,1,1])}};
+const legsOf=(r,m,bu)=>(bu&&bu.legs)||r[m].legs;
+function calc(r,p,m,st=S){
+  const t=st.tarifa; let D=st.D[m];
+  let teams, pasPer;
+  if(m==="par"){teams=r.par.teams.length; pasPer=r.par.teams.reduce((s,l)=>s+fare(l,t),0)}
+  const tr=((st.R||{})[r.k]||{}).t||"carro", bu=tr==="onibus"&&BUS[r.k]&&BUS[r.k][m];
+  if(m!=="par"){teams=1; pasPer=fare(legsOf(r,m,bu),t)}
+  const wk=(bu&&bu.legs)?null:(r[m]||{}).wk; if(wk){const S3=x=>x.reduce((a,b)=>a+b,0);D={n:S3(wk.n),a:S3(wk.a),c:S3(wk.c)}}
+  if(bu&&bu.rm)bu.rm.forEach(id=>{pasPer-=(r[m].legs[id]||0)*LP[id][t]});
+  const people=p*teams;
+  const o={pas:p*pasPer, hotel:people*D.n*st.hotel, alim:people*D.a*st.alim, carro:teams*D.c*(st.carro+(st.seg||0)), drop:0, people, teams};
+  if(m!=="par"){const W3=rotW(r.k,m,bu),sw=semW(r,m,bu,st.D[m]);if(W3.length===3){o.hotel=people*W3.reduce((s,x,i)=>s+sw.n[i]*hotelP(x[0],st),0);o.carro=teams*W3.reduce((s,x,i)=>s+sw.c[i]*(carP(x[2],st)+(st.seg||0))+fuelW(KMC(r.k,m,bu,i,x[3]),sw.c[i],st),0)}o.pas+=p*(st.bag||0)*bagN(legsOf(r,m,bu),bu&&bu.rm)}
+  o.onib=0;o.local=0;o.tr=bu?"onibus":"carro";if(bu){o.carro=0;o.drop=0;o.onib=people*bu.v+teams*(bu.tx||0)*TXR;o.local=teams*D.c*st.local;}
+  o.base=o.pas+o.hotel+o.alim+o.carro+o.drop+o.onib+o.local; o.total=o.base*(1+st.res/100); return o;
+}
+const regTotal=(st,ov)=>REG.reduce((s,r)=>{const x=ov?ov(r):st.R[r.k]; return s+calc(r,x.p,x.m,st).total},0);
+
+/* ---- controls ---- */
+const PRE=[[2,"fica","Duplas","ficam 3 semanas"],[2,"volta","Duplas","voltam toda semana"]];
+function bindNum(id){const a=document.getElementById(id),b=document.getElementById(id+"R");
+  const set=v=>{S[id]=Math.max(0,+v||0);upd()}; a.oninput=e=>set(e.target.value); if(b)b.oninput=e=>set(e.target.value)}
+["hotel","alim","carro","comb","bag","local","res"].forEach(bindNum);
+document.querySelectorAll("#tarifa button").forEach(b=>b.onclick=()=>{S.tarifa=b.dataset.v;upd()});
+document.getElementById("reset").onclick=()=>{S=JSON.parse(JSON.stringify(DEF));LP=JSON.parse(JSON.stringify(L0));upd()};
+document.getElementById("presets").innerHTML=PRE.map(([p,m,a,b],i)=>`<button class="pre" data-i="${i}"><b>${a}</b><span>${b}</span><br><span class="pv"></span></button>`).join("");
+document.querySelectorAll(".pre").forEach(b=>b.onclick=()=>{const [p,m]=PRE[b.dataset.i];REG.forEach(r=>S.R[r.k]={p,m});upd()});
+document.getElementById("legend").innerHTML=CAT.map(c=>`<span><i class="dot" style="background:${c[2]}"></i>${c[1]}</span>`).join("");
+
+function renderDias(){
+  document.getElementById("dias").innerHTML=Object.keys(MODE).map(m=>`<tr><td>${MODE[m]}</td>`+["n","a","c"].map(f=>`<td><input type="number" min="0" data-m="${m}" data-f="${f}" value="${S.D[m][f]}" style="width:52px;text-align:right;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 4px"></td>`).join("")+"</tr>").join("");
+  document.querySelectorAll("#dias input").forEach(i=>i.oninput=()=>{S.D[i.dataset.m][i.dataset.f]=Math.max(0,+i.value||0);upd(true)});
+}
+
+function renderRegs(){
+  document.getElementById("regs").innerHTML=REG.map(r=>{
+    const st=S.R[r.k], o=calc(r,st.p,st.m), modes=r.par?["fica","volta","par"]:["fica","volta"];
+    const pl=st.p===2?"duplas":"trios", D=(()=>{const sw=semW(r,st.m,st.t==="onibus"&&BUS[r.k]&&BUS[r.k][st.m],S.D[st.m]),s3=x=>x.reduce((a,b)=>a+b,0);return {n:s3(sw.n),a:s3(sw.a),c:s3(sw.c)}})();
+    const who=st.m==="par"?`${o.teams} ${pl} (${o.people} pessoas)`:`${st.p} pessoas`;
+    const txt=(r[st.m]||{}).txt, bu0=BUS[r.k]&&BUS[r.k][st.m];
+    const items=[
+      ["pas",`Passagens · ${who}`,txt],
+      ["hotel",`Hotel · ${D.n} noites × ${o.people} pessoas`,`${BRL(S.hotel)} por noite`],
+      ["alim",`Alimentação · ${D.a} dias × ${o.people} pessoas`,`${BRL(S.alim)} por dia`],
+      ["carro",`Carro e gasolina · ${D.c} dias${o.teams>1?" × "+o.teams+" carros":""}`,`${BRL(S.carro)} por dia (km livre, proteção básica e taxa) + gasolina · retirado e devolvido no mesmo lugar`],
+      ["drop","Devolução do carro em outra cidade",""],
+      ["onib",`Ônibus rodoviário · ${o.people} pessoas`,bu0?bu0.txt:""],
+      ["local",`Táxi local · ${D.c} dias${o.teams>1?" × "+o.teams+" equipes":""}`,`${BRL(S.local)} por dia (estimativa)`]].filter(x=>o[x[0]]>0);
+    const bar=CAT.map(c=>`<i style="width:${o.base?o[c[0]]/o.base*100:0}%;background:${c[2]}" title="${c[1]}: ${BRL(o[c[0]])}"></i>`).join("");
+    return `<div class="card reg"><h3>${r.nome} <span style="color:var(--mute);font-weight:500">(${r.uf})</span></h3><div class="city">${r.city}</div>
+      <div class="ctrls"><span class="seg" data-r="${r.k}" data-f="p"><button data-v="2" class="${st.p==2?"on":""}">Dupla</button></span>
+      <span class="seg" data-r="${r.k}" data-f="t">${BUS[r.k]?Object.keys(TR).map(t=>`<button data-v="${t}" class="${(st.t||"carro")==t?"on":""}">${TR[t]}</button>`).join(""):`<span class="q" title="Sem linha de ônibus nos trechos entre os municípios">Só carro</span>`}</span>
+      <span class="seg" data-r="${r.k}" data-f="m">${modes.map(m=>`<button data-v="${m}" class="${st.m==m?"on":""}">${m==="fica"?"Ficam":m==="volta"?"Voltam":"3 em paralelo"}</button>`).join("")}</span></div>
+      <div class="rt">${BRL(o.total)}</div><div class="bar">${bar}</div>
+      <table class="items">${items.map(([k,a,b])=>`<tr><td><i class="dot" style="background:${CAT.find(c=>c[0]==k)[2]}"></i>${a}${b?`<div class="q">${b}</div>`:""}</td><td>${BRL(o[k])}</td></tr>`).join("")}
+      ${o.tr==="onibus"&&bu0&&bu0.gap?`<tr><td colspan="2" style="white-space:normal;text-align:left"><div class="q" style="color:var(--acc)">⚠ ${bu0.gap}</div></td></tr>`:""}${o.tr==="onibus"?`<tr><td colspan="2" style="white-space:normal;text-align:left"><div class="q">Fonte: ${BUS_FONTE}. Ônibus leva 30% a 70% mais tempo que o carro.</div></td></tr>`:""}${S.res?`<tr><td>Reserva de ${S.res}%</td><td>${BRL(o.total-o.base)}</td></tr>`:""}</table></div>`}).join("");
+  document.querySelectorAll("#regs .seg button").forEach(b=>b.onclick=()=>{const s=b.parentElement,k=s.dataset.r,f=s.dataset.f;S.R[k][f]=f==="p"?+b.dataset.v:b.dataset.v;upd()});
+}
+
+function fitLabels(){document.querySelectorAll("#chart .bar i span").forEach(s=>{s.style.visibility=s.offsetWidth>s.parentElement.clientWidth-8?"hidden":"visible"})}
+addEventListener("resize",fitLabels);
+function renderSummary(){
+  const res=REG.map(r=>({r,o:calc(r,S.R[r.k].p,S.R[r.k].m)}));
+  const tot=res.reduce((s,x)=>s+x.o.total,0), max=Math.max(...res.map(x=>x.o.total));
+  document.getElementById("tot").textContent=BRL(tot);
+  const PT=PRE.map(([p,m,a,b])=>[regTotal(S,()=>({p,m})),a.toLowerCase()+" que "+b]).sort((x,y)=>x[0]-y[0]), ref=PT[0][0], d=tot-ref;
+  document.getElementById("delta").innerHTML=Math.abs(d)<1?`É o cenário mais barato (${PT[0][1]}).`:`<b class="${d>0?"up":"dn"}">${d>0?"+":"−"}${BRL(Math.abs(d))}</b> em relação ao cenário mais barato: ${PT[0][1]} (${BRL(ref)}).`;
+  const seg=(o,scale)=>CAT.map(c=>{const sh=o.base?o[c[0]]/o.base:0, vis=sh>0;
+    return `<i class="${c[0]==="alim"?"lt":""}" style="width:${sh*100}%;background:${c[2]}" title="${c[1]}: ${BRL(o[c[0]])}">${vis?`<span>${M(o[c[0]])}</span>`:""}</i>`}).join("");
+  document.getElementById("chart").innerHTML=res.map(({r,o})=>`<div class="r"><div><b>${r.nome}</b><div class="q" style="color:var(--mute);font-size:12px">${o.people} pessoas · ${MODE[S.R[r.k].m].toLowerCase()}</div></div>
+    <div class="bar" style="width:${o.total/max*100}%">${seg(o,o.total/max)}</div><div class="v">${BRL(o.total)}</div></div>`).join("")+
+    `<div class="r totr"><div><b>Total</b><div class="q" style="color:var(--mute);font-size:12px">5 regiões${S.res?` · com ${S.res}% de reserva`:""}</div></div><div></div><div class="v">${BRL(tot)}</div></div>`;
+  fitLabels();
+  const sum=k=>res.reduce((s,x)=>s+x.o[k],0), ppl=sum("people");
+  document.getElementById("kpis").innerHTML=[["Passagens",sum("pas")],["Hotel e alimentação",sum("hotel")+sum("alim")],["Transporte terrestre",sum("carro")+sum("drop")+sum("onib")+sum("local")],["Por pessoa (média)",tot/ppl]]
+    .map(([a,v])=>`<div class="kpi"><div>${a}</div><b>${BRL(v)}</b></div>`).join("")+`<div class="kpi" style="grid-column:1/-1"><div>Pessoas em campo</div><b>${ppl}</b> <span class="note">· ${sum("teams")} equipes</span></div>`;
+  document.querySelectorAll(".pre").forEach((b,i)=>{const [p,m]=PRE[i];b.querySelector(".pv").textContent=K(regTotal(S,()=>({p,m})));
+    b.classList.toggle("on",REG.every(r=>S.R[r.k].p===p&&S.R[r.k].m===m))});
+}
+
+function renderMatrix(){
+  const cols=PRE.map(([p,m,a,b])=>({p,m,h:`${a}<br>${b}`}));
+  const cur=REG.map(r=>S.R[r.k]);
+  let h=`<thead><tr><th>Região</th>${cols.map(c=>`<th>${c.h}</th>`).join("")}<th>Sua seleção</th></tr></thead><tbody>`;
+  REG.forEach((r,i)=>{const v=cols.map(c=>calc(r,c.p,c.m).total), mn=Math.min(...v), s=cur[i];
+    h+=`<tr><td>${r.nome}</td>${v.map((x,j)=>`<td class="${x===mn?"min":""} ${cols[j].p===s.p&&cols[j].m===s.m?"cur":""}">${BRL(x)}</td>`).join("")}<td><b>${BRL(calc(r,s.p,s.m).total)}</b><div class="uses">${s.p===2?"dupla":"trio"}${s.m==="par"?"s":""} · ${MODE[s.m].toLowerCase()}</div></td></tr>`});
+  const t=cols.map(c=>regTotal(S,()=>({p:c.p,m:c.m}))), mn=Math.min(...t);
+  h+=`<tr class="tot"><td>Total 5 regiões</td>${t.map(x=>`<td class="${x===mn?"min":""}">${BRL(x)}</td>`).join("")}<td>${BRL(regTotal(S))}</td></tr></tbody>`;
+  document.getElementById("mx").innerHTML=h;
+}
+
+
+/*ONIBUS-LINKS-v1*/
+const BL=[ /* região, trecho, origem, destino (slug cidade-uf), (preço: só consulta real na data, em BLR), tempo, obs */
+ ["N","Imperatriz → Augustinópolis","imperatriz-ma","augustinopolis-to","","1h15",""],
+ ["N","Imperatriz → Palmas","imperatriz-ma","palmas-to","","12h20","troca o voo Imperatriz→Palmas"],
+ ["N","Palmas → Dianópolis","palmas-to","dianopolis-to","","6h",""],
+ ["N","Dianópolis → Palmas","dianopolis-to","palmas-to","","6h",""],
+ ["N","Augustinópolis → São Miguel do Tocantins","augustinopolis-to","sao-miguel-do-tocantins-to","","–","sem linha encontrada: táxi"],
+ ["NE","Petrolina → Patos do Piauí (rumo a São João do Piauí)","petrolina-pe","patos-do-piaui-pi","","3h50","sem linha direta até São João do Piauí"],
+ ["NE","São João do Piauí → Oeiras","sao-joao-do-piaui-pi","oeiras-pi","","2h40–3h30",""],
+ ["NE","Oeiras → Elesbão Veloso","oeiras-pi","elesbao-veloso-pi","","3h",""],
+ ["NE","Elesbão Veloso → Teresina","elesbao-veloso-pi","teresina-pi","","2h30",""],
+ ["NE","Teresina → Oeiras","teresina-pi","oeiras-pi","","5h30","quem volta toda semana"],
+ ["CO","Goiânia → Porangatu","goiania-go","porangatu-go","","8h50",""],
+ ["CO","Porangatu → Campinorte","porangatu-go","campinorte-go","","2h15",""],
+ ["CO","Campinorte → Goiânia","campinorte-go","goiania-go","","6h55",""],
+ ["CO","Goiânia → Britânia","goiania-go","britania-go","","6h25",""],
+ ["CO","Britânia → Goiânia","britania-go","goiania-go","","7h35",""],
+ ["SE","Uberlândia → Coromandel","uberlandia-mg","coromandel-mg","","3h15",""],
+ ["SE","Coromandel → Paineiras","coromandel-mg","paineiras-mg","","–","sem linha encontrada"],
+ ["SE","Paineiras → Belo Horizonte","paineiras-mg","belo-horizonte-mg","","5h–6h15",""],
+ ["SE","Belo Horizonte → Paineiras","belo-horizonte-mg","paineiras-mg","","5h40","quem volta toda semana"],
+ ["SE","Belo Horizonte → Ferros","belo-horizonte-mg","ferros-mg","","4h15",""],
+ ["SE","Ferros → Belo Horizonte","ferros-mg","belo-horizonte-mg","","4h15",""],
+ ["S","Passo Fundo → Cruz Alta (rumo a Fortaleza dos Valos)","passo-fundo-rs","cruz-alta-rs","","3h05","sem linha até Fortaleza dos Valos"],
+ ["S","Cascavel → Formosa do Oeste","cascavel-pr","formosa-do-oeste-pr","","–","rota na Buser, sem preço visível"],
+ ["S","Maringá → Guaraci","maringa-pr","guaraci-pr","","2h55","1 saída por dia (15h30)"]
+];
+const TXR=3.5;const BCOMP={"N": {"fica": [["Táxi ou Uber aeroporto de Imperatriz → São Miguel do Tocantins", 63, "18 km · 0h23", "R$ 3,50/km (estimativa)", "Aeroporto de Imperatriz, MA", "São Miguel do Tocantins, TO", "t"], ["Táxi ou Uber São Miguel do Tocantins → Augustinópolis", 164, "47 km · 0h53", "R$ 3,50/km (estimativa)", "São Miguel do Tocantins, TO", "Augustinópolis, TO", "t"], ["Augustinópolis → Imperatriz", 25, "1h15", "", "augustinopolis-to", "imperatriz-ma", "b"], ["Palmas → Dianópolis", 108, "6h", "", "palmas-to", "dianopolis-to", "b"], ["Dianópolis → Palmas", 108, "6h", "", "dianopolis-to", "palmas-to", "b"]], "volta": [["Táxi ou Uber aeroporto de Imperatriz → São Miguel do Tocantins", 63, "18 km · 0h23", "R$ 3,50/km (estimativa)", "Aeroporto de Imperatriz, MA", "São Miguel do Tocantins, TO", "t"], ["Táxi ou Uber São Miguel do Tocantins → aeroporto de Imperatriz", 63, "18 km · 0h23", "R$ 3,50/km (estimativa)", "São Miguel do Tocantins, TO", "Aeroporto de Imperatriz, MA", "t"], ["Imperatriz → Augustinópolis", 25, "1h15", "", "imperatriz-ma", "augustinopolis-to", "b"], ["Augustinópolis → Imperatriz", 25, "1h15", "", "augustinopolis-to", "imperatriz-ma", "b"], ["Palmas → Dianópolis", 108, "6h", "", "palmas-to", "dianopolis-to", "b"], ["Dianópolis → Palmas", 108, "6h", "", "dianopolis-to", "palmas-to", "b"]]}, "NE": {"fica": [["Petrolina → Patos do Piauí", 145, "3h50", "", "petrolina-pe", "patos-do-piaui-pi", "b"], ["Táxi ou Uber Patos do Piauí → São João do Piauí", 616, "176 km · 2h49", "R$ 3,50/km (estimativa)", "Patos do Piauí, PI", "São João do Piauí, PI", "t"], ["São João do Piauí → Oeiras", 62, "2h40–3h30", "", "sao-joao-do-piaui-pi", "oeiras-pi", "b"], ["Oeiras → Elesbão Veloso", 70, "3h", "", "oeiras-pi", "elesbao-veloso-pi", "b"], ["Elesbão Veloso → Teresina", 95, "2h30", "", "elesbao-veloso-pi", "teresina-pi", "b"]], "volta": [["Petrolina → Patos do Piauí", 145, "3h50", "", "petrolina-pe", "patos-do-piaui-pi", "b"], ["Táxi ou Uber Patos do Piauí → São João do Piauí", 616, "176 km · 2h49", "R$ 3,50/km (estimativa)", "Patos do Piauí, PI", "São João do Piauí, PI", "t"], ["Táxi ou Uber São João do Piauí → Patos do Piauí", 616, "176 km · 2h49", "R$ 3,50/km (estimativa)", "São João do Piauí, PI", "Patos do Piauí, PI", "t"], ["Patos do Piauí → Petrolina", 145, "3h50", "", "patos-do-piaui-pi", "petrolina-pe", "b"], ["Teresina → Oeiras", 150, "5h30", "", "teresina-pi", "oeiras-pi", "b"], ["Oeiras → Teresina", 150, "5h30", "", "oeiras-pi", "teresina-pi", "b"], ["Teresina → Elesbão Veloso", 95, "2h30", "", "teresina-pi", "elesbao-veloso-pi", "b"], ["Elesbão Veloso → Teresina", 95, "2h30", "", "elesbao-veloso-pi", "teresina-pi", "b"]]}, "CO": {"fica": [["Goiânia → Porangatu", 180, "8h50", "", "goiania-go", "porangatu-go", "b"], ["Porangatu → Campinorte", 73, "2h15", "", "porangatu-go", "campinorte-go", "b"], ["Táxi ou Uber Campinorte → Britânia", 1183, "338 km · 6h31", "R$ 3,50/km (estimativa)", "Campinorte, GO", "Britânia, GO", "t"], ["Britânia → Goiânia", 139, "7h35", "", "britania-go", "goiania-go", "b"]], "volta": [["Goiânia → Porangatu", 180, "8h50", "", "goiania-go", "porangatu-go", "b"], ["Porangatu → Goiânia", 180, "8h50", "", "porangatu-go", "goiania-go", "b"], ["Goiânia → Campinorte", 155, "6h55", "", "goiania-go", "campinorte-go", "b"], ["Campinorte → Goiânia", 155, "6h55", "", "campinorte-go", "goiania-go", "b"], ["Goiânia → Britânia", 145, "6h25", "", "goiania-go", "britania-go", "b"], ["Britânia → Goiânia", 139, "7h35", "", "britania-go", "goiania-go", "b"]]}, "SE": {"fica": [["Uberlândia → Coromandel", 63, "3h15", "", "uberlandia-mg", "coromandel-mg", "b"], ["Táxi ou Uber Coromandel → Paineiras", 1162, "332 km · 5h59", "R$ 3,50/km (estimativa)", "Coromandel, MG", "Paineiras, MG", "t"], ["Paineiras → Belo Horizonte", 150, "5h–6h15", "", "paineiras-mg", "belo-horizonte-mg", "b"], ["Táxi ou Uber Rodoviária de Belo Horizonte → Ferros", 623, "178 km · 3h03", "R$ 3,50/km (estimativa)", "Rodoviária de Belo Horizonte, MG", "Ferros, MG", "t"], ["Ferros → Belo Horizonte", 84, "4h15", "", "ferros-mg", "belo-horizonte-mg", "b"]], "volta": [["Uberlândia → Coromandel", 63, "3h15", "", "uberlandia-mg", "coromandel-mg", "b"], ["Coromandel → Uberlândia", 63, "3h15", "", "coromandel-mg", "uberlandia-mg", "b"], ["Belo Horizonte → Paineiras", 154, "5h40", "", "belo-horizonte-mg", "paineiras-mg", "b"], ["Paineiras → Belo Horizonte", 150, "5h–6h15", "", "paineiras-mg", "belo-horizonte-mg", "b"], ["Belo Horizonte → Ferros", 94, "4h15", "", "belo-horizonte-mg", "ferros-mg", "b"], ["Ferros → Belo Horizonte", 84, "4h15", "", "ferros-mg", "belo-horizonte-mg", "b"]]}, "S": {"fica": [["Passo Fundo → Cruz Alta", 99, "3h05", "", "passo-fundo-rs", "cruz-alta-rs", "b"], ["Táxi ou Uber Cruz Alta → Fortaleza dos Valos", 200, "57 km · 1h07", "R$ 3,50/km (estimativa)", "Cruz Alta, RS", "Fortaleza dos Valos, RS", "t"], ["Táxi ou Uber Fortaleza dos Valos → Cruz Alta", 200, "57 km · 1h07", "R$ 3,50/km (estimativa)", "Fortaleza dos Valos, RS", "Cruz Alta, RS", "t"], ["Cruz Alta → Passo Fundo", 99, "3h05", "", "cruz-alta-rs", "passo-fundo-rs", "b"], ["Táxi ou Uber aeroporto de Maringá → Formosa do Oeste", 700, "200 km · 3h07", "R$ 3,50/km (estimativa)", "Aeroporto de Maringá, PR", "Formosa do Oeste, PR", "t"], ["Táxi ou Uber Formosa do Oeste → Maringá", 700, "200 km · 3h07", "R$ 3,50/km (estimativa)", "Formosa do Oeste, PR", "Maringá, PR", "t"], ["Maringá → Guaraci", 62, "2h55", "1 saída por dia (15h30)", "maringa-pr", "guaraci-pr", "b"], ["Guaraci → Maringá", 62, "2h55", "", "guaraci-pr", "maringa-pr", "b"]], "volta": [["Passo Fundo → Cruz Alta", 99, "3h05", "", "passo-fundo-rs", "cruz-alta-rs", "b"], ["Táxi ou Uber Cruz Alta → Fortaleza dos Valos", 200, "57 km · 1h07", "R$ 3,50/km (estimativa)", "Cruz Alta, RS", "Fortaleza dos Valos, RS", "t"], ["Táxi ou Uber Fortaleza dos Valos → Cruz Alta", 200, "57 km · 1h07", "R$ 3,50/km (estimativa)", "Fortaleza dos Valos, RS", "Cruz Alta, RS", "t"], ["Cruz Alta → Passo Fundo", 99, "3h05", "", "cruz-alta-rs", "passo-fundo-rs", "b"], ["Táxi ou Uber aeroporto de Cascavel → Formosa do Oeste", 406, "116 km · 1h37", "R$ 3,50/km (estimativa)", "Aeroporto de Cascavel, PR", "Formosa do Oeste, PR", "t"], ["Táxi ou Uber Formosa do Oeste → aeroporto de Cascavel", 406, "116 km · 1h37", "R$ 3,50/km (estimativa)", "Formosa do Oeste, PR", "Aeroporto de Cascavel, PR", "t"], ["Maringá → Guaraci", 62, "2h55", "1 saída por dia (15h30)", "maringa-pr", "guaraci-pr", "b"], ["Guaraci → Maringá", 62, "2h55", "", "guaraci-pr", "maringa-pr", "b"]]}};  /* v56: ônibus sem baldeação + táxi nos trechos sem linha */
+var BLR={"palmas-to/dianopolis-to":[[107.5,"bs","2027-01-25"]],"dianopolis-to/palmas-to":[[108.0,"bs","2027-01-29"]],"goiania-go/porangatu-go":[[180.0,"bs","2027-01-11"]],"porangatu-go/campinorte-go":[[73.0,"bs","2027-01-17"]],"goiania-go/campinorte-go":[[155.0,"bs","2027-01-18"]],"campinorte-go/goiania-go":[[155.0,"bs","2027-01-22"]],"paineiras-mg/belo-horizonte-mg":[[150.09,"bs","2027-01-22"],[150.09,"bs","2027-01-23"]],"augustinopolis-to/imperatriz-ma":[[144.68,"cb","2027-01-22"]],"petrolina-pe/patos-do-piaui-pi":[[114.0,"cb","2027-01-11"]],"patos-do-piaui-pi/petrolina-pe":[[105.0,"cb","2027-01-15"]],"abaete-mg/belo-horizonte-mg":[[128.19,"cb","2027-01-22"],[128.19,"cb","2027-01-23"]],"ferros-mg/belo-horizonte-mg":[[76.45,"cb","2027-01-29"]],"belo-horizonte-mg/abaete-mg":[[135.88,"cb","2027-01-18"]],"belo-horizonte-mg/ferros-mg":[[84.3,"cb","2027-01-25"]],"passo-fundo-rs/cruz-alta-rs":[[86.35,"cb","2027-01-11"]],"imperatriz-ma/palmas-to":[[188.39,"cb","2027-01-23"]]};
+function BLP(o,d){var L=BLR[o+"/"+d]||[];if(!L.length)return '<span class="uses">sem preço online com data; veja o link</span>';
+ return L.map(function(x){var u=x[1]==="bs"?"https://www.buser.com.br/onibus/"+o+"/"+d+"?ida="+x[2]:"https://www.clickbus.com.br/onibus/"+o+"/"+d+"?departureDate="+x[2];
+  return 'R$ '+x[0].toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+' <a href="'+u+'" target="_blank" rel="noopener">'+(x[1]==="bs"?"Buser":"ClickBus")+' '+D2X(x[2])+' ↗</a>'}).join("<br>")}
+function renderBus(){const el=document.getElementById("busl");if(!el)return;
+ el.innerHTML=`<thead><tr><th>Trecho</th><th>Preço real na data (R$/pessoa)</th><th>Tempo</th><th>Região</th><th>Onde ver</th></tr></thead><tbody>`+
+ [...BL].sort((a,b)=>(((S.R[b[0]]||{}).t==="onibus")?1:0)-(((S.R[a[0]]||{}).t==="onibus")?1:0)).map(([k,n,o,d,p,h,obs])=>{const r=REG.find(x=>x.k===k), on=(S.R[k]||{}).t==="onibus";
+  return `<tr class="${on?"":"off"}"><td>${n}${on?'<span class="st in">no cálculo</span>':'<span class="st alt">alternativa</span>'}${obs?`<div class="uses">${obs}</div>`:""}</td><td>${BLP(o,d)}</td><td>${h}</td><td class="uses">${r?r.nome:k}</td>`+
+  `<td style="white-space:nowrap">${BLK(o,d)}</td></tr>`}).join("")+"</tbody>";}
+function renderLegs(){renderBus();
+  const used={}; REG.forEach(r=>{const st=S.R[r.k];const ls=st.m==="par"?r.par.teams:[legsOf(r,st.m,st.t==="onibus"&&BUS[r.k]&&BUS[r.k][st.m])];ls.forEach(l=>Object.keys(l).forEach(id=>{const bu=st.t==="onibus"&&BUS[r.k]&&BUS[r.k][st.m];if(bu&&(bu.rm||[]).includes(id))return;(used[id]=used[id]||new Set()).add(r.nome)}))});
+  const all={}; REG.forEach(r=>["fica","volta","par"].forEach(m=>{if(!r[m])return;(m==="par"?r.par.teams:[r[m].legs]).forEach(l=>Object.keys(l).forEach(id=>(all[id]=all[id]||new Set()).add(r.nome)))}));
+  const fd=dt=>dt.slice(8)+"/"+dt.slice(5,7);
+  document.getElementById("legs").innerHTML=`<thead><tr><th>Trecho</th><th>Data</th><th>Preço (tarifa básica)</th><th>Região</th><th>Variação diária</th><th>Conferir</th></tr></thead><tbody>`+
+   [...LEGS].sort((a,b)=>(used[b.id]?1:0)-(used[a.id]?1:0)).map(l=>`<tr class="${used[l.id]?"":"off"}"><td>${l.n}${used[l.id]?'<span class="st in">no cálculo</span>':'<span class="st alt">alternativa</span>'}${l.obs?`<span class="tag" title="${l.obs}">estimativa</span><div class="uses">${l.obs}</div>`:""}</td><td>${fd(l.dt)}</td>`+
+    ["b"].map(t=>`<td><input type="number" min="0" data-id="${l.id}" data-t="${t}" value="${LP[l.id][t]}" class="${LP[l.id][t]!==L0[l.id][t]?"chg":""}"></td>`).join("")+
+    `<td class="uses">${[...(all[l.id]||[])].join(", ")}</td><td>${spark(l.id)}</td><td>${DXA(l,"Ver no Google Voos")}</td></tr>`).join("")+"</tbody>";
+  document.querySelectorAll("#legs input").forEach(i=>i.onchange=()=>{LP[i.dataset.id][i.dataset.t]=Math.max(0,+i.value||0);upd()});
+}
+
+const DMY=dt=>dt.slice(8)+"/"+dt.slice(5,7);
+function renderEx(){
+  const sel=document.getElementById("exReg"); if(!sel)return;
+  if(!sel.options.length){sel.innerHTML=REG.map(r=>`<option value="${r.k}">${r.nome}: ${r.city}</option>`).join("");sel.onchange=()=>{S.ex=sel.value;upd(true)};}
+  sel.value=S.ex||"CO";
+  const r=REG.find(x=>x.k===sel.value), st=S.R[r.k], o=calc(r,st.p,st.m), D=S.D[st.m], t=S.tarifa;
+  document.querySelectorAll("#regs .card.reg").forEach((c,i)=>{const k=REG[i].k;c.classList.toggle("exon",k===r.k);
+    if(!c.querySelector(".exgo")){const b=document.createElement("button");b.className="btn exgo";b.type="button";b.textContent="Ver a viagem passo a passo ↓";
+      b.onclick=()=>{S.ex=k;upd(true);document.getElementById("exCard").scrollIntoView({behavior:"smooth",block:"start"})};c.appendChild(b)}});
+  const IC={pas:"✈️",hotel:"🏨",alim:"🍽️",carro:"🚗",drop:"🔁",onib:"🚌",local:"🚕"};
+  const RES="#9aa5ad", COR=k=>(CAT.find(c=>c[0]===k)||[0,0,RES])[2];
+  const PLAN="planilha 07, v3", ALT="valor alterado no simulador", QUANDO="16/12/2026 às 02:23";
+  const q={}; (st.m==="par"?r.par.teams:[legsOf(r,st.m,st.t==="onibus"&&BUS[r.k]&&BUS[r.k][st.m])]).forEach(l=>Object.entries(l).forEach(([id,n])=>q[id]=(q[id]||0)+n));
+  const pp=st.p, eq=o.teams, quem=st.p===2?"dupla":"trio";
+  const rows=Object.entries(q).map(([id,n])=>{const l=LEGS.find(x=>x.id===id), v=LP[id][t];
+    return ["Passagem "+l.n, `${n>1?n+(st.m==="par"?" equipes × ":" viagens × "):""}${pp} pessoas × R$ <input class="exp" type="number" min="0" step="1" data-id="${id}" value="${Math.round(v)}" title="Preço por pessoa: mude para simular"> · voo de ${DMY(l.dt)} · ${DXA(l,"Conferir no Google Voos")}`+(l.obs?` · ${l.obs}`:""),
+      LP[id][t]!==L0[id][t]?ALT:"Google Voos, "+QUANDO, n*pp*v,"pas"]});
+  rows.push(["Hotel",`${D.n} noites × ${o.people} pessoas × ${BRL(S.hotel)} por noite`,S.hotel!==DEF.hotel?(S.hotel===HOT.m?`média das cotações (planilha 06)`:ALT):PLAN,o.hotel,"hotel"]);
+  rows.push(["Alimentação (diária)",`${D.a} dias × ${o.people} pessoas × ${BRL(S.alim)} por dia`,S.alim!==DEF.alim?ALT:PLAN,o.alim,"alim"]);
+  if(o.carro>0)rows.push(["Carro alugado e gasolina",`${D.c} dias × ${eq} carro${eq>1?"s":""} × ${BRL(S.carro)} por dia + gasolina; retirado e devolvido no mesmo lugar`,S.carro!==DEF.carro?ALT:PLAN,o.carro,"carro"]);
+  if(o.drop>0)rows.push(["Devolução do carro em outra cidade","taxa única",PLAN+" (estimativa)",o.drop,"drop"]);
+  if(o.onib>0)rows.push(["Ônibus e táxi entre municípios",`ônibus: ${o.people} pessoas × ${BRL(BUS[r.k][st.m].v)}; táxi ou Uber nos trechos sem linha direta: ${BRL((BUS[r.k][st.m].tx||0)*TXR)} por dupla (R$ ${TXR.toLocaleString("pt-BR",{minimumFractionDigits:2})}/km, estimativa). Sem baldeação entre ônibus.`+`<ul class="exb">${((BCOMP[r.k]||{})[st.m]||[]).map(([n2,p2,h2,ob2,oo,dd,kd,dt9,f9])=>kd==="t"?`<li>🚕 ${n2} · <b>${BRL(p2)}</b> por dupla · ${h2} · ${ob2} · <a class="exl" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent(oo)}&destination=${encodeURIComponent(dd)}" target="_blank" rel="noopener">Maps ↗</a> <a class="exl" href="https://www.uber.com/global/pt-br/price-estimate/" target="_blank" rel="noopener" title="pede login no Uber para mostrar o preço">Estimar no Uber ↗</a></li>`:`<li>🚌 ${n2} · <b>${BRL(p2)}</b>${h2&&h2!=="–"?" · "+h2:""}${ob2?" · "+ob2:""} · ${LKB(oo,dd,dt9,f9)}</li>`).join("")}${BUS[r.k]&&BUS[r.k][st.m]&&BUS[r.k][st.m].gap?`<li>⚠ ${BUS[r.k][st.m].gap}${/não incluíd/.test(BUS[r.k][st.m].gap)?"":" (não incluído na soma)"}</li>`:""}</ul>`,BUS_FONTE,o.onib,"onib"]);
+  if(o.local>0)rows.push(["Táxi local",`${D.c} dias × ${BRL(S.local)}`,"estimativa",o.local,"local"]);
+  const td="padding:7px 8px;border-top:1px solid var(--line)", R="text-align:right;white-space:nowrap";
+  let h=`<thead><tr style="text-align:left"><th style="padding:7px 8px">Item e cálculo</th><th style="padding:7px 8px;${R}">Valor</th></tr></thead><tbody>`+
+    rows.map(([a,b,f,v,k])=>`<tr><td style="${td}"><b><i class="dot" style="background:${COR(k)}"></i>${IC[k]||""} ${a}</b><div class="q" style="font-size:12.5px;color:var(--mute)">${b}</div></td><td style="${td};${R}">${BRL(v)}<div style="height:5px;border-radius:3px;background:#eee;margin-top:4px;width:90px;margin-left:auto"><i style="display:block;height:100%;border-radius:3px;width:${o.total?Math.round(v/o.total*100):0}%;background:${COR(k)}"></i></div></td></tr>`).join("")+
+    `<tr><td style="${td};border-top:2px solid var(--line)">Subtotal</td><td style="${td};border-top:2px solid var(--line);${R}">${BRL(o.base)}</td></tr>`+
+    `<tr><td style="${td}"><b>🛟 Reserva para imprevistos</b><div class="q" style="font-size:12.5px;color:var(--mute)">${S.res}% do subtotal (remarcação, bagagem, dias extras)</div></td><td style="${td};${R}">${BRL(o.total-o.base)}</td></tr>`+
+    `<tr style="background:#0A2E3D;color:#fff"><td style="padding:9px 8px"><b>Total da viagem</b></td><td style="padding:9px 8px;${R};font-size:17px"><b>${BRL(o.total)}</b></td></tr></tbody>`;
+  document.getElementById("exTab").innerHTML=h;
+  document.querySelectorAll("#exTab input.exp").forEach(i=>i.onchange=()=>{LP[i.dataset.id][S.tarifa]=Math.max(0,+i.value||0);upd(true)});
+  const cats=CAT.map(c=>[c[1],c[2],o[c[0]]]).concat([["Reserva",RES,o.total-o.base]]).filter(c=>c[2]>0);
+  const dias=Math.max(D.a,1), tile=(a,v,s)=>`<div class="kpi"><div>${a}</div><b style="font-size:20px">${v}</b>${s?`<div>${s}</div>`:""}</div>`;
+  const wk=st.m==="par"?`<div class="note" style="margin:6px 0 0">${eq} equipes trabalham ao mesmo tempo, cada uma num município, numa única semana.</div>`:
+    `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">${[1,2,3].map(w=>`<div style="border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;background:#fafaf8"><b>Semana ${w}</b> <span style="color:var(--mute)">${["11 a 17/01","18 a 24/01","25 a 31/01"][w-1]}</span><div style="display:flex;gap:3px;margin-top:5px">${["S","T","Q","Q","S","S","D"].map((d,j)=>{const fds=j>4, fora=fds&&(st.m==="volta"||w===3), campo=!fds;return `<span title="${fora?"em casa (São Paulo)":campo?"campo":"fim de semana no estado"}" style="flex:1;text-align:center;border-radius:4px;padding:2px 0;font-size:11px;background:${fora?"#eee":campo?"var(--c2)":"#cfe0ea"};color:${fora?"#999":campo?"#fff":"#335"}">${d}</span>`}).join("")}</div><div style="color:var(--mute);margin-top:4px">${st.m==="volta"?"✈️ ida na segunda, volta na sexta":w===1?"✈️ ida na segunda, 11/01":w===3?"✈️ volta na sexta, 29/01":"fim de semana no estado"}</div></div>`).join("")}</div>
+    <div class="note" style="margin-top:4px">Azul: dias de campo · azul claro: fim de semana no estado (hotel e alimentação continuam) · cinza: em casa.</div>`;
+  const passo=(i,t,d,v,k)=>`<div style="border:1px solid var(--line);border-top:4px solid ${COR(k)};border-radius:10px;padding:8px 10px;background:#fff"><div style="font-size:22px">${i}</div><b style="font-size:13.5px">${t}</b><div style="font-size:12px;color:var(--mute);margin:2px 0 4px">${d}</div><b>${BRL(v)}</b></div>`;
+  const flowH=`<div style="font:600 12px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:2px 0 6px">O roteiro, passo a passo</div>`+
+    `<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:6px">`+
+    [passo("✈️","1. Viajar",`${Object.values(q).reduce((a,b)=>a+b,0)} trechos de avião por pessoa`,o.pas,"pas"),
+     passo("🏨","2. Hospedar",`${D.n} noites em hotel`,o.hotel,"hotel"),
+     passo("🍽️","3. Comer",`${D.a} dias de alimentação`,o.alim,"alim"),
+     passo("🚗","4. Deslocar em campo",(o.tr==="onibus"?`ônibus + ${D.c} dias de táxi local`:`${D.c} dias de carro${o.drop?" + devolução":""}`),(o.carro+o.drop+o.onib+o.local),o.tr==="onibus"?"onib":"carro"),
+     passo("🛟","5. Reservar",`${S.res}% para imprevistos`,o.total-o.base,"res")].join("")+`</div>`+wk+`<div style="height:14px"></div>`;
+  document.getElementById("exVis").innerHTML=
+    `<div class="kpis" style="margin:0 0 12px">${tile("Total da viagem",BRL(o.total),`${S.res}% de reserva incluída`)}${tile("Por pessoa",BRL(o.total/o.people),`${o.people} pessoas`)}${tile("Por dia de campo",BRL(o.total/dias),`${dias} dias`)}${tile("Equipe",`${o.people} pessoas`,`${o.tr==="onibus"?"ônibus":eq+" carro"+(eq>1?"s":"")} · ${D.n} noites`)}</div>`+wk+`<div style="height:12px"></div>`;
+  const fmt=st.m==="fica"?"fica as 3 semanas direto no estado (11 a 29/01)":st.m==="volta"?"volta para São Paulo toda semana":"trabalha em 3 equipes na mesma semana";
+  document.getElementById("exTxt").innerHTML=`<b>${r.nome}</b>: ${eq>1?`${eq} ${quem}s (${o.people} pessoas)`:(st.p===2?"uma dupla":"um trio")} ${eq>1?"saem":"sai"} de São Paulo e ${eq>1?fmt.replace("trabalha","trabalham"):fmt}, em <b>${r.city}</b>. Roteiro: ${r[st.m].txt}. Passagens cotadas em <b>${QUANDO}</b>.`;
+  document.getElementById("exNota").textContent="Passagem em tarifa básica (só bagagem de mão, sem remarcação), cotada nas datas reais de ida (11/01) e volta (29/01)"+(st.m==="volta"?"; quem volta toda semana usa esse mesmo preço nas três semanas":"")+". O total é o mesmo do card da região. Mude o preço de qualquer passagem no campo da tabela e tudo recalcula; cada link de passagem abre a mesma busca do Google Voos que deu o preço.";
+}
+function renderCmp(){
+  const el=document.getElementById("cmp"); if(!el)return;
+  const v=PRE.map(([p,m,a,b])=>({p,m,n:`${a} ${b}`,t:regTotal(S,()=>({p,m}))})), mn=Math.min(...v.map(x=>x.t)), mx=Math.max(...v.map(x=>x.t));
+  const cur=v.find(x=>REG.every(r=>S.R[r.k].p===x.p&&S.R[r.k].m===x.m)), sel=regTotal(S);
+  el.innerHTML=v.map(x=>`<div class="r ${x===cur?"cur":""} ${x.t===mn?"min":""}"><div>${x.n}${x.t===mn?'<span class="tag">mais barato</span>':""}</div><div class="b" style="width:${x.t/mx*100}%"></div><div class="v">${BRL(x.t)}</div></div>`).join("")+
+    (cur?"":`<div class="r cur"><div>Sua seleção (região por região)</div><div class="b" style="width:${Math.min(100,sel/mx*100)}%"></div><div class="v">${BRL(sel)}</div></div>`);
+}
+function renderHot(){document.querySelectorAll(".hbtn button").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.hotel))}
+const HOT={"m": 240, "min": 205, "max": 309, "n": 3}, HIST={"imp_pmw": [["2026-12-10", 1574], ["2026-12-11", 1574], ["2026-12-14", 1752], ["2026-12-15", 1752], ["2026-12-16", 1752]], "sp_imp": [["2026-12-10", 1124], ["2026-12-11", 1124], ["2026-12-14", 1540], ["2026-12-15", 1686], ["2026-12-16", 1686]], "imp_sp": [["2026-12-10", 601], ["2026-12-11", 601], ["2026-12-14", 1040], ["2026-12-15", 1138], ["2026-12-16", 1138]], "sp_pmw": [["2026-12-10", 473], ["2026-12-11", 615], ["2026-12-14", 435], ["2026-12-15", 500], ["2026-12-16", 551]], "pmw_sp": [["2026-12-10", 449], ["2026-12-11", 449], ["2026-12-14", 530], ["2026-12-15", 577], ["2026-12-16", 577]], "sp_pnz": [["2026-12-10", 675], ["2026-12-11", 510], ["2026-12-14", 763], ["2026-12-15", 1090], ["2026-12-16", 1207]], "pnz_sp": [["2026-12-10", 896], ["2026-12-11", 896], ["2026-12-14", 1019], ["2026-12-15", 1008], ["2026-12-16", 1226]], "sp_the": [["2026-12-10", 796], ["2026-12-11", 977], ["2026-12-14", 1079], ["2026-12-15", 1088], ["2026-12-16", 1164]], "the_sp": [["2026-12-10", 892], ["2026-12-11", 892], ["2026-12-14", 808], ["2026-12-15", 820], ["2026-12-16", 882]], "sp_gyn": [["2026-12-10", 607], ["2026-12-11", 607], ["2026-12-14", 285], ["2026-12-15", 769], ["2026-12-16", 838]], "gyn_sp": [["2026-12-10", 487], ["2026-12-11", 408], ["2026-12-14", 408], ["2026-12-15", 408], ["2026-12-16", 408]], "sp_cnf": [["2026-12-10", 346], ["2026-12-11", 385], ["2026-12-14", 369], ["2026-12-15", 392], ["2026-12-16", 624]], "cnf_sp": [["2026-12-10", 317], ["2026-12-11", 356], ["2026-12-14", 341], ["2026-12-15", 338], ["2026-12-16", 374]], "sp_udi": [["2026-12-10", 254], ["2026-12-11", 293], ["2026-12-14", 293], ["2026-12-15", 588], ["2026-12-16", 647]], "udi_sp": [["2026-12-10", 231], ["2026-12-11", 231], ["2026-12-14", 231], ["2026-12-15", 231], ["2026-12-16", 248]], "sp_pfb": [["2026-12-10", 191], ["2026-12-11", 191], ["2026-12-14", 191], ["2026-12-15", 355], ["2026-12-16", 390]], "pfb_sp": [["2026-12-10", 247], ["2026-12-11", 348], ["2026-12-14", 400], ["2026-12-15", 400], ["2026-12-16", 1330]], "sp_cac": [["2026-12-10", 377], ["2026-12-11", 377], ["2026-12-14", 747], ["2026-12-15", 787], ["2026-12-16", 870]], "cac_sp": [["2026-12-10", 282], ["2026-12-11", 386], ["2026-12-14", 386], ["2026-12-15", 381], ["2026-12-16", 418]], "sp_mgf": [["2026-12-10", 292], ["2026-12-11", 559], ["2026-12-14", 587], ["2026-12-15", 756], ["2026-12-16", 836]], "mgf_sp": [["2026-12-10", 286], ["2026-12-11", 286], ["2026-12-14", 286], ["2026-12-15", 286], ["2026-12-16", 307]], "imp_sp22": [["2026-12-14", 1154], ["2026-12-15", 1222], ["2026-12-16", 1222]], "sp_pmw25": [["2026-12-14", 564], ["2026-12-15", 591], ["2026-12-16", 612]], "udi_sp15": [["2026-12-14", 231], ["2026-12-15", 269], ["2026-12-16", 294]], "sp_cnf18": [["2026-12-14", 369], ["2026-12-15", 365], ["2026-12-16", 393]], "pfb_mgf": [["2026-12-14", 764], ["2026-12-15", 755], ["2026-12-16", 792]], "imp_sp15": [["2026-12-14", 1077], ["2026-12-15", 1178], ["2026-12-16", 1178]], "sp_imp18": [["2026-12-14", 1140], ["2026-12-15", 1249], ["2026-12-16", 1249]], "pnz_sp15": [["2026-12-14", 777], ["2026-12-15", 768], ["2026-12-16", 848]], "sp_the18": [["2026-12-14", 705], ["2026-12-15", 938], ["2026-12-16", 755]], "the_sp22": [["2026-12-14", 792], ["2026-12-15", 783], ["2026-12-16", 864]], "sp_the25": [["2026-12-14", 705], ["2026-12-15", 755], ["2026-12-16", 822]], "gyn_sp15": [["2026-12-14", 620], ["2026-12-15", 613], ["2026-12-16", 676]], "sp_gyn18": [["2026-12-14", 259], ["2026-12-15", 259], ["2026-12-16", 259]], "gyn_sp22": [["2026-12-14", 320], ["2026-12-15", 320], ["2026-12-16", 320]], "sp_gyn25": [["2026-12-14", 259], ["2026-12-15", 259], ["2026-12-16", 259]], "cnf_sp22": [["2026-12-14", 341], ["2026-12-15", 338], ["2026-12-16", 374]], "sp_cnf25": [["2026-12-14", 369], ["2026-12-15", 365], ["2026-12-16", 393]], "pfb_sp15": [["2026-12-14", 787], ["2026-12-15", 778], ["2026-12-16", 858]], "sp_cac18": [["2026-12-14", 377], ["2026-12-15", 464], ["2026-12-16", 511]], "cac_sp22": [["2026-12-14", 386], ["2026-12-15", 381], ["2026-12-16", 418]], "sp_mgf25": [["2026-12-14", 469], ["2026-12-15", 580], ["2026-12-16", 640]], "pfb_cac": [["2026-12-15", 1443]]};
+function spark(id){const h=HIST[id]||[];if(h.length<2)return `<span class="spk">${h.length?"desde "+DMY(h[0][0]):"—"}</span>`;
+  const v=h.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v),W=70,H=20,P=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(b===a?H/2:H-(y-a)/(b-a)*H).toFixed(1)}`).join(" ");
+  const ult=v[v.length-1],ant=v[v.length-2],s=ult>ant?"▲":ult<ant?"▼":"=";
+  return `<span class="spk" title="${h.map(x=>DMY(x[0])+": "+BRL(x[1])).join(" · ")}"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><polyline points="${P}" fill="none" stroke="var(--blue)" stroke-width="1.6"/></svg>${s} ${BRL(a)}–${BRL(b)}</span>`}
+if(window.top===window)document.documentElement.classList.add("solo");
+document.querySelectorAll(".hbtn button").forEach(b=>b.onclick=()=>{S.hotel=+b.dataset.v;upd()});
+document.querySelectorAll(".guia a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=a.dataset.go==="ex"?document.getElementById("exCard"):document.querySelector("aside.side");t.scrollIntoView({behavior:"smooth",block:"start"})});
+(function(){const g=document.getElementById("mgo");if(g)g.onclick=()=>document.querySelector("aside.side").scrollIntoView({behavior:"smooth"})})();
+function upd(skipDias){
+  ["hotel","alim","carro","comb","bag","local","res"].forEach(id=>{const a=document.getElementById(id),b=document.getElementById(id+"R");if(document.activeElement!==a)a.value=S[id];if(b&&document.activeElement!==b)b.value=S[id]});
+  document.querySelectorAll("#tarifa button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tarifa));
+  if(!skipDias)renderDias(); renderSummary(); renderRegs(); renderMatrix(); renderLegs(); renderEx(); renderCmp(); renderHot(); {const t=document.getElementById("mtot");if(t)t.textContent=document.getElementById("tot").textContent} save();
+}
+upd();
+</script>
+<div id="mbar"><span>Total da seleção<br><b id="mtot">–</b></span><button type="button" id="mgo">Ajustar ↑</button></div>
+<script>/*ORC-1412*/
+(function(){
+ const tot=(m,t)=>REG.reduce((s,r)=>s+calc(r,2,m,Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m,t}})})).total,0);
+ function pc(){try{
+  const v={};document.querySelectorAll("#decisao .dc").forEach(c=>{const x=tot(c.dataset.m,c.dataset.t);v[c.dataset.m+c.dataset.t]=x;c.querySelector(".dv").textContent=BRL(x)});
+  const A=v.ficacarro,B=v.voltacarro,C=v.voltaonibus;
+  const dif=(x,y)=>x<y?`${BRL(y-x)} a menos`:`${BRL(x-y)} a mais`;
+  document.querySelectorAll("#decisao .dc").forEach(c=>{const x=v[c.dataset.m+c.dataset.t],cu=c.querySelector(".dcusto"),dd=c.querySelector(".dd");
+   const LT={ficacarro:"A",ficaonibus:"B",voltacarro:"C",voltaonibus:"D"},me=c.dataset.m+c.dataset.t,ks=Object.keys(v).sort((a,b)=>v[a]-v[b]),lo=ks[0],hi=ks[ks.length-1];
+   dd.textContent=me===lo?`a mais barata das quatro`:`${dif(x,v[lo])} que ${LT[lo]}`;
+   cu.innerHTML=me===lo?`<b>A mais barata das quatro</b> com os valores atuais (${BRL(v[ks[1]]-x)} abaixo de ${LT[ks[1]]}).`:me===hi?`<b>A mais cara das quatro:</b> ${BRL(x-v[lo])} acima de ${LT[lo]}.`:`<b>${BRL(x-v[lo])} acima de ${LT[lo]}</b>, que é a opção de menor custo.`});
+  /* v58: o item de custo vai para "A favor" quando a opção sai mais barata e para "Contra" quando não sai */
+  document.querySelectorAll("#decisao .dc").forEach(c=>{const cu=c.querySelector(".dcusto"),ul=c.querySelectorAll("ul");if(!cu||ul.length<2)return;
+   const ok=/mais barat|menor valor/i.test(cu.textContent)&&!/mais cara|quase o mesmo|acima de/i.test(cu.textContent);(ok?ul[0]:ul[1]).prepend(cu)});
+  const OBS={N:"Imperatriz⇄São Miguel do Tocantins (18 km) sem linha: táxi",NE:"Sem linha direta Petrolina→São João do Piauí (baldeação); Teresina⇄Oeiras 5h30",
+   CO:"Britânia não tem linha para Porangatu e Campinorte: passa por Goiânia (6h a 9h por trecho)",SE:"Coromandel→Paineiras sem linha (de carro, 5h40)",S:"Sem linha até Fortaleza dos Valos e Formosa do Oeste: só carro"};
+  const rc=(r,t)=>calc(r,2,"volta",Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m:"volta",t}})})).total;
+  let tc=0,tb=0,h="<thead><tr><th>Região</th><th>Carro alugado</th><th>Ônibus + táxi</th><th>Diferença</th><th>Onde não há linha</th></tr></thead><tbody>";
+  REG.forEach(r=>{const c=rc(r,"carro"),b=BUS[r.k]?rc(r,"onibus"):null;tc+=c;tb+=(b??c);
+   h+=`<tr><td>${r.nome}</td><td>${BRL(c)}</td><td>${b==null?"só carro":BRL(b)}</td><td class="${b==null?"":(b<c?"dn":"up")}">${b==null?"–":(b<c?"−":"+")+BRL(Math.abs(b-c))}</td><td class="uses" style="white-space:normal">${OBS[r.k]||""}</td></tr>`});
+  h+=`<tr class="tot"><td>Total</td><td>${BRL(tc)}</td><td>${BRL(tb)}</td><td class="${tb<tc?"dn":"up"}">${(tb<tc?"−":"+")+BRL(Math.abs(tb-tc))}</td><td class="uses">ônibus sem o táxi dos trechos sem linha</td></tr></tbody>`;
+  document.getElementById("obTab").innerHTML=h;
+  {const ec=document.getElementById("exCard"),sel=document.getElementById("exReg");
+   if(ec&&sel){let bx=document.getElementById("exCen");
+    let sp=document.getElementById("exStrip");if(!sp){sp=document.createElement("div");sp.id="exStrip";sp.className="exStrip";const anc0=document.getElementById("exTxt");anc0.parentNode.insertBefore(sp,anc0)}
+    {const L={fica:"A",volta:"B"},cur=sel.value;let tt=0;
+     sp.innerHTML=REG.map(r=>{const s2=S.R[r.k],o2=calc(r,s2.p,s2.m);tt+=o2.total;const bu=s2.t==="onibus"&&BUS[r.k],l=s2.m==="fica"?(bu?"B":"A"):(bu?"D":"C");
+      return `<button type="button" data-k="${r.k}" class="${r.k===cur?"on":""}"><span>${r.nome}</span><b>${K(o2.total)}</b><i>cenário ${l}</i></button>`}).join("")+`<div class="exTot"><span>Total</span><b>${K(tt)}</b></div>`;
+     sp.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.ex=b.dataset.k;sel.value=b.dataset.k;upd(true)})}
+    /* 14/12: seletor "Cenário desta região" retirado (Gabriel); a região segue os Cenários prontos */}}
+  {const pr=document.getElementById("presets");if(pr){
+    const OP=[["A","fica","carro","ficam 3 semanas, carro"],["B","fica","onibus","ficam 3 semanas, ônibus"],["C","volta","carro","voltam toda semana, carro"],["D","volta","onibus","voltam toda semana, ônibus"]];
+    if(!pr.dataset.q){pr.dataset.q=1;pr.innerHTML=OP.map(([l,m,t,n])=>`<button type="button" class="pre4" data-m="${m}" data-t="${t}"><b>${l} · Duplas</b><span>${n}</span><span class="pv"></span></button>`).join("");
+     pr.querySelectorAll(".pre4").forEach(b=>b.onclick=()=>{REG.forEach(r=>{S.R[r.k]=Object.assign({},S.R[r.k],{p:2,m:b.dataset.m,t:BUS[r.k]?b.dataset.t:"carro"})});upd(true)})}
+    pr.querySelectorAll(".pre4").forEach(b=>{b.querySelector(".pv").textContent=K(v[b.dataset.m+b.dataset.t]);
+     b.classList.toggle("on",REG.every(r=>{const s4=S.R[r.k],tt=BUS[r.k]?b.dataset.t:"carro";return s4.m===b.dataset.m&&(s4.t==="onibus"&&BUS[r.k]?"onibus":"carro")===tt}))})}}
+  {
+   /* 14/12: tabela na ordem da viagem, semana a semana */
+   const tb=document.querySelector("#exTab tbody"),sel=document.getElementById("exReg"),k=sel&&sel.value,rr=ROT[k]&&rotW(k,S.R[k].m,S.R[k].t==="onibus"&&BUS[k]&&BUS[k][S.R[k].m]),r=REG.find(x=>x.k===k);
+   if(tb&&rr&&r&&!tb.querySelector(".wkh")){
+    const st=S.R[k],m=st.m,D=S.D[m],o=calc(r,st.p,m),pp=st.p,eq=o.teams||1,t=S.tarifa,bu=st.t==="onibus"&&BUS[k]&&BUS[k][m];
+    const AP={IMP:"Imperatriz",PMW:"Palmas",PNZ:"Petrolina",THE:"Teresina",GYN:"Goiânia",UDI:"Uberlândia",CNF:"Confins",PFB:"Passo Fundo",CAC:"Cascavel",MGF:"Maringá"};
+    const q=Object.assign({},legsOf(r,m,bu)),inst=[];((bu&&bu.rm)||[]).forEach(id=>delete q[id]);Object.entries(q).forEach(([id,n])=>{for(let i=0;i<n;i++)inst.push(LEGS.find(x=>x.id===id))});
+    const W=[0,1,2].map(()=>({ida:[],meio:[],volta:[]})),ap=i=>rr[i][2],wd=(dt,kd)=>{const d=+dt.slice(8);return kd==="meio"?(d<=17?1:2):(d<=17?0:d<=24?1:2)};
+    inst.filter(l=>l.o==="SAO").forEach(l=>{let w=wd(l.dt,"ida");W[w??0].ida.push(l)});
+    inst.filter(l=>l.d==="SAO").forEach(l=>{let w=wd(l.dt,"volta");W[w??2].volta.push(l)});
+    inst.filter(l=>l.o!=="SAO"&&l.d!=="SAO").forEach(l=>{let w=wd(l.dt,"meio");W[w??1].meio.push(l)});
+    const split=(tot,wt)=>{const s0=wt.reduce((a,b)=>a+b,0);const a=wt.map(x=>Math.floor(tot*x/s0));a[2]+=tot-a.reduce((x,y)=>x+y,0);return a};
+    const fica=m==="fica",sw0=semW(r,m,bu,D),wk=sw0.wk,nN=sw0.n,nA=sw0.a,nC=sw0.c;
+    const SEM=(wk&&wk.sem)||(fica?["11 a 17/01","18 a 24/01","25 a 29/01"]:["11 a 15/01","18 a 22/01","25 a 29/01"]),IDA=["11/01","18/01","25/01"],VOL=["15/01","22/01","29/01"];
+    const mp=(a,d)=>`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent("Aeroporto de "+a)}&destination=${encodeURIComponent(d)}`;
+    const td="padding:6px 8px 6px 26px;border-top:1px solid var(--line)",R="text-align:right;white-space:nowrap;padding:6px 8px;border-top:1px solid var(--line)";
+    const row=(ic,ti,sub,v)=>`<tr class="wki"><td style="${td}"><b>${ic} ${ti}</b><div class="q" style="font-size:12.5px;color:var(--mute)">${sub}</div></td><td style="${R}">${BRL(v)}</td></tr>`;
+    const voo=(l,quando)=>{const f=LP[l.id][t],bg=(S.bag||0)*(BAG2[l.id]?2:1),v=f+bg;return [row("✈️","Voo "+l.n,`${pp} pessoas × ${bg?"(":""}R$ <input class="exp" type="number" min="0" step="1" data-id="${l.id}" value="${Math.round(f)}" title="Preço por pessoa: mude para simular">${bg?` + ${BRL(bg)} de bagagem despachada${BAG2[l.id]?", 2 voos":""})`:""} · ${quando}${quando.indexOf(DMY(l.dt))<0?` (preço cotado para ${DMY(l.dt)})`:""} · ${DXA(l,"Conferir no Google Voos")}`,pp*v),pp*v]};
+    const bk=(mu,uf,d,n)=>`https://www.booking.com/searchresults.pt-br.html?ss=${encodeURIComponent(mu+", "+uf)}&checkin=2027-01-${String(d).padStart(2,"0")}&checkout=2027-01-${String(d+n).padStart(2,"0")}&group_adults=1&no_rooms=1`;
+    let h="",acc=0;
+    W.forEach((w,i)=>{const [mu,uf,ae,km,du]=rr[i],dist=km+" km · "+du;let body="",sw=0;const add=([x,v])=>{body+=x;sw+=v};
+     w.ida.forEach(l=>add(voo(l,"ida em "+DMY(l.dt))));
+     w.meio.forEach(l=>add(voo(l,"troca de base em "+DMY(l.dt))));
+     if(!bu&&o.carro>0){const kk=kmW(KMC(k,m,bu,i,km),nC[i]),fu=fuelW(KMC(k,m,bu,i,km),nC[i],S),cp=carP(ae,S),v=eq*(nC[i]*(cp+(S.seg||0))+fu);add([row("🚗","Carro alugado e gasolina",`${nC[i]} diárias × ${BRL(cp)} (Localiza no aeroporto de ${ae}: econômico, km livre, proteção básica e taxa) + gasolina: ${kk} km (${KMT(k,m,bu,i)} e ${KMDIA} km/dia na cidade) ÷ ${KML} km/L × R$ ${(+S.comb).toLocaleString("pt-BR",{minimumFractionDigits:2})} (média ANP de 6 a 12/12) = ${BRL(fu)} · <a class="exl" href="https://www.localiza.com/brasil/pt-br" target="_blank" rel="noopener">Localiza (cotado em 14/12) ↗</a>`,v),v])}
+     {const hp=hotelP(mu,S),v=nN[i]*o.people*hp,d0=parseInt(SEM[i]);add([row("🏨","Hotel",`${nN[i]} noites × ${o.people} pessoas × ${BRL(hp)} · ${HQ[mu]?`média das cotações da planilha 06 (${HQ[mu].map(BRL).join(" e ")}) + 15%`:"sem cotação na planilha 06: valor padrão"}`+(fica&&i<2?(wk&&wk.casa===i?" · fim de semana em casa":" · inclui o fim de semana"):"")+(nN[i]?` · <a class="exl" href="${bk(mu,uf,d0,nN[i])}" target="_blank" rel="noopener">Pesquisar no Booking (preço do dia varia; usamos a média das cotações da planilha 06) ↗</a>`:""),v),v])}
+     {const v=nA[i]*o.people*S.alim;add([row("🍽️","Alimentação",`${nA[i]} dias × ${o.people} pessoas × ${BRL(S.alim)}`,v),v])}
+     w.volta.forEach(l=>add(voo(l,"volta em "+DMY(l.dt))));
+     acc+=sw;
+     h+=`<tr class="wkh"><td><span class="wn">Semana ${i+1} · ${SEM[i]}</span> <b>${mu} (${uf})</b> <span class="wd">a ${dist} do aeroporto de ${ae}</span> <a class="exl" href="${mp(ae,mu+", "+uf)}" target="_blank" rel="noopener">Ver rota no Maps ↗</a></td><td style="text-align:right;white-space:nowrap"><b>${BRL(sw)}</b></td></tr>`+body});
+    const keep=[...tb.children].filter(tr=>/Ônibus rodoviário|Ônibus e táxi|Táxi local|Subtotal|Reserva para imprevistos|Total da viagem/.test(tr.textContent));
+    const sep=keep.some(tr=>/Ônibus rodoviário|Ônibus e táxi|Táxi local/.test(tr.textContent))?`<tr class="wkh"><td><b>Deslocamento na região, nas 3 semanas</b></td><td></td></tr>`:"";
+    tb.innerHTML=h+sep;keep.forEach(tr=>tb.appendChild(tr));
+    const th=document.querySelector("#exTab thead th");if(th)th.textContent="Semana a semana, na ordem da viagem";
+    tb.querySelectorAll("input.exp").forEach(i=>i.onchange=()=>{LP[i.dataset.id][S.tarifa]=Math.max(0,+i.value||0);upd(true)})}}
+  {const mt=document.getElementById("mtot");if(mt)mt.textContent=document.getElementById("tot").textContent}
+  document.querySelectorAll(".dRes").forEach(e=>e.textContent=S.res+"%");
+  document.getElementById("dRec").innerHTML=B<=A&&B<=C*1.01
+   ?`<b>Recomendação: C, voltar toda semana de carro.</b> ${C>=B?`É o menor custo calculado: ${BRL(A-B)} a menos que A e ${BRL(C-B)} a menos que D.`:`Custa ${BRL(A-B)} a menos que A e praticamente empata com D (${BRL(B-C)} a mais, menos de 1%).`} Mantém o carro para chegar a todos os municípios e remarcar visitas, e o descanso semanal reduz o risco para as duplas. Ônibus (B e D) não sai mais barato que o carro de forma relevante e gasta mais tempo de estrada; fica como contingência numa região (por exemplo, se a dupla do Sul continuar sem CNH), sem baldeação e com táxi ou Uber nos trechos sem linha direta.`
+   :`<b>Atenção:</b> com os valores atuais, C (${BRL(B)}) deixou de ser a mais barata (A ${BRL(A)}, D ${BRL(C)}); a recomendação de C precisa ser revista.`;
+  document.getElementById("dBase").innerHTML=`Premissas: hotel pela média das cotações da planilha 06 + 15% (Paineiras e Ferros); onde não há cotação, ${BRL(S.hotel)} por noite. Alimentação ${BRL(S.alim)} por dia. Carro: diária da Localiza em cada aeroporto (grupo econômico, km livre, proteção básica e taxa de 15%, cotada em 14/12 para uma semana de janeiro): de R$ 129 em Confins, Passo Fundo e Maringá a R$ 293 em Cascavel; R$ 140 em Goiânia, que é a referência do campo ao lado + gasolina a R$ ${(+S.comb).toLocaleString("pt-BR",{minimumFractionDigits:2})}/L (média ANP de 6 a 12/12), ${KML} km/L e ${KMDIA} km/dia na cidade. ${S.bag?`Bagagem despachada ${BRL(S.bag)} por voo.`:"Só mala de mão, sem bagagem despachada."} Passagens: Google Voos, tarifa básica, nas datas reais de cada voo. Ônibus sem baldeação; onde não há linha direta, táxi ou Uber a R$ 3,50/km (estimativa). <a class="exl" href="https://www.localiza.com/brasil/pt-br" target="_blank" rel="noopener">Localiza (cotado em 14/12) ↗</a>`;
+ }catch(e){}}
+ const u0=upd;upd=function(a){u0(a);pc()};pc();
+ (function(){const w=document.querySelector(".wrap"),k=w&&w.querySelector(":scope>.kick"),h=w&&w.querySelector(":scope>h1"),sb=w&&w.querySelector(":scope>.sub");
+  if(k&&h){const d=document.createElement("header");d.className="hero";w.insertBefore(d,k);d.append(k,h);if(sb)d.append(sb)}
+  document.querySelectorAll("#decisao .dk").forEach(e=>{e.dataset.l=e.firstChild.textContent.trim()})})();
+ /* detalhes enxutos: cada bloco vira um sub-bloco recolhido; o que repete a decisão fica escondido */
+ const mais=document.querySelector("details.mais");
+ if(mais){
+  mais.querySelectorAll(".guia").forEach(e=>e.style.display="none");
+  const NOMES={"Regiões":"Ajustar região por região (formato e transporte)",
+   "Passagens por pessoa, trecho a trecho":"Passagens de avião, trecho a trecho","Passagens de ônibus, trecho a trecho":"Passagens de ônibus, trecho a trecho",
+   "Como o cálculo é feito":"Premissas e fontes"};
+  [...mais.querySelectorAll(".sec")].forEach(sec=>{const h=sec.querySelector("h2");if(!h)return;const t=h.textContent.trim();
+   if(sec.id==="exCard"){document.getElementById("decisao").after(sec);sec.classList.add("exMain");return}   /* 14/12: instrumento principal, logo após a decisão */
+   if(/Comparação dos cenários/.test(t)){sec.style.display="none";return}
+   const d=document.createElement("details");d.className="sub";const su=document.createElement("summary");su.textContent=NOMES[t]||t;d.appendChild(su);
+   sec.parentNode.insertBefore(d,sec);d.appendChild(sec);h.style.display="none";
+   if(/^Passagens (por pessoa|de ônibus)|^Como o cálculo é feito/.test(t))d.style.display="none";});
+  const box=mais.querySelector(':scope > div[style*="9fc2d1"]'),prem=[...mais.querySelectorAll(".sec")].find(x=>/Como o cálculo/.test(x.textContent));
+  if(box&&prem)prem.appendChild(box);
+  const rs=[...mais.querySelectorAll("h2")].find(h=>/Resumo da seleção/.test(h.textContent));
+  if(rs)rs.textContent="Total por região no cenário marcado à esquerda";
+ }
+ /* links para algo dentro dos blocos recolhidos: abre os blocos antes de rolar */
+ document.addEventListener("click",function(e){const a=e.target.closest('a[href^="#"],[data-go],button');if(!a)return;
+  let id=(a.getAttribute("href")||"").slice(1)||(a.dataset.go==="ex"?"exCard":"");if(!id&&/passo a passo/i.test(a.textContent))id="exCard";
+  const el=id&&document.getElementById(id);for(let p=el;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true},true);
+})();
+</script>
+<script>/*DIAG-1412*/
+(function(){
+/* Ônibus e táxi por semana. [semana, tipo b=ônibus t=táxi, trecho, R$ (ônibus por pessoa, táxi por dupla), data, fonte, origem, destino, detalhe]
+   fonte: cb=ClickBus com data, bs=Buser com data, cbbs=os dois, sem=sem preço online na data, km=táxi R$ 3,50/km */
+const BW={
+ N:{fica:[[0,"t","Aeroporto de Imperatriz → São Miguel do Tocantins",63,"2027-01-11","km","Aeroporto de Imperatriz, MA","São Miguel do Tocantins, TO","18 km · 0h23"],
+   [1,"t","São Miguel do Tocantins → Augustinópolis",164,"2027-01-16","km","São Miguel do Tocantins, TO","Augustinópolis, TO","47 km · 0h53"],
+   [1,"b","Augustinópolis → Imperatriz",144.68,"2027-01-22","cb","augustinopolis-to","imperatriz-ma","00:50 → 03:00 · Cruzeiro do Norte · única saída"],
+   [2,"t","Aeroporto de Palmas → Dianópolis",1177,"2027-01-25","km","Aeroporto de Palmas, TO","Dianópolis, TO","336 km · 4h23 · o único ônibus (09:30) sai antes de o voo chegar"],
+   [2,"t","Dianópolis → aeroporto de Palmas",1177,"2027-01-29","km","Dianópolis, TO","Aeroporto de Palmas, TO","336 km · 4h23 · o ônibus (09:51, 6h) chega depois do voo"]],
+  volta:[[0,"t","Aeroporto de Imperatriz → São Miguel do Tocantins",63,"2027-01-11","km","Aeroporto de Imperatriz, MA","São Miguel do Tocantins, TO","18 km · 0h23"],
+   [0,"t","São Miguel do Tocantins → aeroporto de Imperatriz",63,"2027-01-15","km","São Miguel do Tocantins, TO","Aeroporto de Imperatriz, MA","18 km · 0h23"],
+   [1,"b","Imperatriz → Augustinópolis",0,"2027-01-18","sem","imperatriz-ma","augustinopolis-to","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [1,"b","Augustinópolis → Imperatriz",144.68,"2027-01-22","cb","augustinopolis-to","imperatriz-ma","00:50 → 03:00 · Cruzeiro do Norte · única saída"],
+   [2,"t","Aeroporto de Palmas → Dianópolis",1177,"2027-01-25","km","Aeroporto de Palmas, TO","Dianópolis, TO","336 km · 4h23 · o único ônibus (09:30) sai antes de o voo chegar"],
+   [2,"t","Dianópolis → aeroporto de Palmas",1177,"2027-01-29","km","Dianópolis, TO","Aeroporto de Palmas, TO","336 km · 4h23 · o ônibus (09:51, 6h) chega depois do voo"]]},
+ NE:{fica:[[0,"b","Petrolina → Patos do Piauí",114,"2027-01-11","cb","petrolina-pe","patos-do-piaui-pi","menor de 5 viagens (Gontijo)"],
+   [0,"t","Patos do Piauí → São João do Piauí",616,"2027-01-11","km","Patos do Piauí, PI","São João do Piauí, PI","176 km · 2h49 · sem ônibus direto"],
+   [1,"b","São João do Piauí → Oeiras",0,"2027-01-16","sem","sao-joao-do-piaui-pi","oeiras-pi","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [2,"b","Oeiras → Elesbão Veloso",0,"2027-01-23","sem","oeiras-pi","elesbao-veloso-pi","sem preço online: rota não vendida; trecho por táxi/carro ou a confirmar"],
+   [2,"b","Elesbão Veloso → Teresina",0,"2027-01-29","sem","elesbao-veloso-pi","teresina-pi","sem preço online: rota não vendida; trecho por táxi/carro ou a confirmar"]],
+  volta:[[0,"b","Petrolina → Patos do Piauí",114,"2027-01-11","cb","petrolina-pe","patos-do-piaui-pi","menor de 5 viagens (Gontijo)"],
+   [0,"t","Patos do Piauí → São João do Piauí",616,"2027-01-11","km","Patos do Piauí, PI","São João do Piauí, PI","176 km · 2h49 · sem ônibus direto"],
+   [0,"t","São João do Piauí → Patos do Piauí",616,"2027-01-15","km","São João do Piauí, PI","Patos do Piauí, PI","176 km · 2h49"],
+   [0,"b","Patos do Piauí → Petrolina",105,"2027-01-15","cb","patos-do-piaui-pi","petrolina-pe","menor de 5 viagens (Gontijo)"],
+   [1,"b","Teresina → Oeiras",0,"2027-01-18","sem","teresina-pi","oeiras-pi","sem preço online: só com conexão (baldeação), a partir de R$ 567,39; trecho por táxi/carro ou a confirmar"],
+   [1,"b","Oeiras → Teresina",0,"2027-01-22","sem","oeiras-pi","teresina-pi","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [2,"b","Teresina → Elesbão Veloso",0,"2027-01-25","sem","teresina-pi","elesbao-veloso-pi","sem preço online: rota não vendida; trecho por táxi/carro ou a confirmar"],
+   [2,"b","Elesbão Veloso → Teresina",0,"2027-01-29","sem","elesbao-veloso-pi","teresina-pi","sem preço online: rota não vendida; trecho por táxi/carro ou a confirmar"]]},
+ CO:{fica:[[0,"b","Goiânia → Porangatu",180,"2027-01-11","bs","goiania-go","porangatu-go","12:00 → 18:30 · Expresso Marly (o das 06:00 sai antes de o voo chegar)"],
+   [1,"b","Porangatu → Campinorte",73,"2027-01-17","bs","porangatu-go","campinorte-go","06:30 · Expresso Marly"],
+   [2,"t","Campinorte → Britânia",1183,"2027-01-24","km","Campinorte, GO","Britânia, GO","338 km · 6h31 · sem ônibus direto"],
+   [2,"b","Britânia → Goiânia",0,"2027-01-29","sem","britania-go","goiania-go","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"]],
+  volta:[[0,"b","Goiânia → Porangatu",180,"2027-01-11","bs","goiania-go","porangatu-go","12:00 → 18:30 · Expresso Marly (o das 06:00 sai antes de o voo chegar)"],
+   [0,"b","Porangatu → Goiânia",0,"2027-01-15","sem","porangatu-go","goiania-go","sem preço online: só com conexão em Brasília (baldeação), a partir de R$ 219,98; trecho por táxi/carro ou a confirmar"],
+   [1,"b","Goiânia → Campinorte",155,"2027-01-18","bs","goiania-go","campinorte-go","06:00 ou 08:00"],
+   [1,"b","Campinorte → Goiânia",155,"2027-01-22","bs","campinorte-go","goiania-go","saída 00:43"],
+   [2,"b","Goiânia → Britânia",0,"2027-01-25","sem","goiania-go","britania-go","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [2,"b","Britânia → Goiânia",0,"2027-01-29","sem","britania-go","goiania-go","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"]]},
+ SE:{fica:[[0,"b","Uberlândia → Coromandel",0,"2027-01-11","sem","uberlandia-mg","coromandel-mg","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [1,"t","Coromandel → Paineiras",1162,"2027-01-17","km","Coromandel, MG","Paineiras, MG","332 km · 5h59 · sem ônibus direto"],
+   [2,"t","Paineiras → Abaeté",128,"2027-01-23","km","Paineiras, MG","Abaeté, MG","37 km · 0h41"],
+   [2,"b","Abaeté → Belo Horizonte",128.19,"2027-01-23","cb","abaete-mg","belo-horizonte-mg","07:00 → 11:20"],
+   [2,"t","Rodoviária de Belo Horizonte → Ferros",623,"2027-01-23","km","Rodoviária de Belo Horizonte, MG","Ferros, MG","178 km · 3h03 · sem 2º ônibus no mesmo dia"],
+   [2,"b","Ferros → Belo Horizonte",76.45,"2027-01-29","cb","ferros-mg","belo-horizonte-mg","07:00 → 11:10"]],
+  volta:[[0,"b","Uberlândia → Coromandel",0,"2027-01-11","sem","uberlandia-mg","coromandel-mg","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [0,"b","Coromandel → Uberlândia",0,"2027-01-15","sem","coromandel-mg","uberlandia-mg","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [1,"b","Belo Horizonte → Abaeté",135.88,"2027-01-18","cb","belo-horizonte-mg","abaete-mg","menor de 4 viagens"],
+   [1,"t","Abaeté → Paineiras",128,"2027-01-18","km","Abaeté, MG","Paineiras, MG","37 km · 0h41"],
+   [1,"t","Paineiras → Abaeté",128,"2027-01-22","km","Paineiras, MG","Abaeté, MG","37 km · 0h41"],
+   [1,"b","Abaeté → Belo Horizonte",128.19,"2027-01-22","cb","abaete-mg","belo-horizonte-mg","07:00 → 11:20"],
+   [2,"b","Belo Horizonte → Ferros",84.3,"2027-01-25","cb","belo-horizonte-mg","ferros-mg","09:00 → 13:15 · Saritur"],
+   [2,"b","Ferros → Belo Horizonte",76.45,"2027-01-29","cb","ferros-mg","belo-horizonte-mg","07:00 → 11:10"]]},
+ S:{fica:[[0,"b","Passo Fundo → Cruz Alta",86.35,"2027-01-11","cb","passo-fundo-rs","cruz-alta-rs","10:00 → 13:05"],
+   [0,"t","Cruz Alta → Fortaleza dos Valos",200,"2027-01-11","km","Cruz Alta, RS","Fortaleza dos Valos, RS","57 km · 1h07 · sem ônibus"],
+   [0,"t","Fortaleza dos Valos → Cruz Alta",200,"2027-01-16","km","Fortaleza dos Valos, RS","Cruz Alta, RS","57 km · 1h07"],
+   [0,"b","Cruz Alta → Passo Fundo",0,"2027-01-16","sem","cruz-alta-rs","passo-fundo-rs","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [1,"t","Aeroporto de Maringá → Formosa do Oeste",700,"2027-01-17","km","Aeroporto de Maringá, PR","Formosa do Oeste, PR","200 km · 3h07"],
+   [2,"t","Formosa do Oeste → Maringá",700,"2027-01-24","km","Formosa do Oeste, PR","Maringá, PR","200 km · 3h07"],
+   [2,"b","Maringá → Guaraci",0,"2027-01-25","sem","maringa-pr","guaraci-pr","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [2,"b","Guaraci → Maringá",0,"2027-01-29","sem","guaraci-pr","maringa-pr","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"]],
+  volta:[[0,"b","Passo Fundo → Cruz Alta",86.35,"2027-01-11","cb","passo-fundo-rs","cruz-alta-rs","10:00 → 13:05"],
+   [0,"t","Cruz Alta → Fortaleza dos Valos",200,"2027-01-11","km","Cruz Alta, RS","Fortaleza dos Valos, RS","57 km · 1h07 · sem ônibus"],
+   [0,"t","Fortaleza dos Valos → Cruz Alta",200,"2027-01-15","km","Fortaleza dos Valos, RS","Cruz Alta, RS","57 km · 1h07"],
+   [0,"b","Cruz Alta → Passo Fundo",0,"2027-01-15","sem","cruz-alta-rs","passo-fundo-rs","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [1,"t","Aeroporto de Cascavel → Formosa do Oeste",406,"2027-01-18","km","Aeroporto de Cascavel, PR","Formosa do Oeste, PR","116 km · 1h37"],
+   [1,"t","Formosa do Oeste → aeroporto de Cascavel",406,"2027-01-22","km","Formosa do Oeste, PR","Aeroporto de Cascavel, PR","116 km · 1h37"],
+   [2,"b","Maringá → Guaraci",0,"2027-01-25","sem","maringa-pr","guaraci-pr","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"],
+   [2,"b","Guaraci → Maringá",0,"2027-01-29","sem","guaraci-pr","maringa-pr","sem preço online: sem viagem na data; trecho por táxi/carro ou a confirmar"]]}};
+const FN={cb:"ClickBus",bs:"Buser",cbbs:"ClickBus e Buser",sem:"sem preço online",km:"táxi ou Uber, R$ 3,50/km (estimativa)"};
+const R2=v=>"R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const d2=dt=>dt.slice(8)+"/"+dt.slice(5,7);
+const lk=(h,t)=>`<a class="exl" href="${h}" target="_blank" rel="noopener">${t} ↗</a>`;
+const LKS=x=>{const [w,kd,n,p,dt,f,o,d]=x;if(kd==="t")return lk(`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}`,"Ver rota no Maps");
+ const cb=lk(`https://www.clickbus.com.br/onibus/${o}/${d}?departureDate=${dt}`,"Conferir na ClickBus ("+d2(dt)+")"),bs=lk(`https://www.buser.com.br/onibus/${o}/${d}?ida=${dt}`,"Conferir na Buser ("+d2(dt)+")"),bn=lk(`https://www.buson.com.br/passagem-de-onibus/${o}/${d}`,"Horários na Buson");
+ return f==="cb"?cb:f==="bs"?bs:(f==="cbbs"||f==="sem")?cb+" "+bs:bn};
+/* 1) o cálculo usa exatamente a soma dos trechos acima */
+try{for(const k in BW)for(const m in BW[k]){const b=BUS[k]&&BUS[k][m];if(!b)continue;const L=BW[k][m];
+  b.v=Math.round(L.filter(x=>x[1]==="b").reduce((s,x)=>s+x[3],0)*100)/100;b.tx=L.filter(x=>x[1]==="t").reduce((s,x)=>s+x[3],0)/TXR;
+  b.txt=L.map(x=>`${x[2]} ${x[1]==="t"?"(táxi) ":""}${x[1]==="b"&&x[5]==="sem"?"sem preço online":"R$ "+Math.round(x[3])}`).join(" · ");
+  if(typeof BCOMP!=="undefined"){BCOMP[k]=BCOMP[k]||{};BCOMP[k][m]=L.map(x=>[x[1]==="t"?"Táxi ou Uber "+x[2]:x[2],Math.round(x[3]),x[8],FXT(x),x[6],x[7],x[1],x[4],x[5]])}}
+}catch(e){console.warn("DIAG bus",e)}
+/* 5) Passo Fundo → Maringá: preço real de 17/01 (1 parada) no lugar da soma estimada */
+try{const l=LEGS.find(x=>x.id==="pfb_mgf");if(l&&/sem voo direto/.test(l.obs||"")){l.b=l.f=764;l.obs="1 parada (via SP), Google Voos 14/12/2026";L0.pfb_mgf={b:764,f:764};if(LP.pfb_mgf&&LP.pfb_mgf.b===539)LP.pfb_mgf={b:764,f:764};}}catch(e){}
+const tot4=(m,t)=>REG.reduce((s,r)=>s+calc(r,2,m,Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m,t}})})).total,0);
+const NOME={ficacarro:"A, ficam 3 semanas de carro",ficaonibus:"B, ficam 3 semanas de ônibus",voltacarro:"C, voltam toda semana de carro",voltaonibus:"D, voltam toda semana de ônibus"};
+function post(){try{
+ /* 3) comparação com os 4 cenários */
+ {const v=Object.keys(NOME).map(k=>[k,tot4(k.startsWith("fica")?"fica":"volta",k.endsWith("carro")?"carro":"onibus")]).sort((a,b)=>a[1]-b[1]);
+  const tot=regTotal(S),d=tot-v[0][1],el=document.getElementById("delta");
+  if(el)el.innerHTML=Math.abs(d)<1?`É o cenário mais barato (${NOME[v[0][0]]}).`:`<b class="${d>0?"up":"dn"}">${d>0?"+":"−"}${BRL(Math.abs(d))}</b> em relação ao cenário mais barato: ${NOME[v[0][0]]} (${BRL(v[0][1])}).`;}
+ const sel=document.getElementById("exReg");if(!sel)return;const k=sel.value,r=REG.find(x=>x.k===k),st=S.R[k],m=st.m,bu=st.t==="onibus"&&BUS[k]&&BUS[k][m],o=calc(r,st.p,m),sw=semW(r,m,bu,S.D[m]),s3=a=>a.reduce((x,y)=>x+y,0);
+ const N=s3(sw.n),A=s3(sw.a),C=s3(sw.c);
+ /* 4) cartões e calendário */
+ {const ex=document.getElementById("exVis");if(ex){const kp=ex.querySelectorAll(".kpi");
+   if(kp[2])kp[2].innerHTML=`<div>Por dia de viagem</div><b style="font-size:20px">${BRL(o.total/Math.max(A,1))}</b><div>${A} dias</div>`;
+   if(kp[3])kp[3].innerHTML=`<div>Equipe</div><b style="font-size:20px">${o.people} pessoas</b><div>${o.tr==="onibus"?"ônibus e táxi":o.teams+" carro"+(o.teams>1?"s":"")} · ${N} noites</div>`;
+   const g=[...ex.querySelectorAll("div")].find(d=>/repeat\(3, ?1fr\)/.test(d.getAttribute("style")||""));
+   if(g){const f=m==="fica",wk=sw.wk,SEM=(wk&&wk.sem)||(f?["11 a 17/01","18 a 24/01","25 a 29/01"]:["11 a 15/01","18 a 22/01","25 a 29/01"]);
+    g.innerHTML=[0,1,2].map(w=>{const casaFds=!f||w===2||(wk&&wk.casa===w);
+     const tx=!f?"✈️ ida na segunda, volta na sexta":w===0?(casaFds?"✈️ ida na segunda, volta na sexta":"✈️ ida na segunda, 11/01"):w===2?(wk&&wk.casa===1?"✈️ ida na segunda, volta na sexta, 29/01":"✈️ volta na sexta, 29/01"):(casaFds?"✈️ volta na sexta (fim de semana em casa)":(wk&&wk.casa===0?"✈️ ida na segunda":"fim de semana no estado"));
+     return `<div style="border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;background:#fafaf8"><b>Semana ${w+1}</b> <span style="color:var(--mute)">${SEM[w]}</span><div style="display:flex;gap:3px;margin-top:5px">${["S","T","Q","Q","S","S","D"].map((dd,j)=>{const fds=j>4,casa=fds&&casaFds;return `<span title="${casa?"em casa (São Paulo)":fds?"fim de semana no estado":"campo"}" style="flex:1;text-align:center;border-radius:4px;padding:2px 0;font-size:11px;background:${casa?"#eee":fds?"#cfe0ec":"var(--c2)"};color:${casa?"#999":fds?"#1d4a66":"#fff"}">${dd}</span>`}).join("")}</div><div style="margin-top:4px;color:var(--mute);font-size:11.5px">${tx}</div></div>`}).join("");}}}
+ /* 1) ônibus e táxi dentro de cada semana */
+ const tb=document.querySelector("#exTab tbody");
+ if(tb&&bu&&BW[k]&&BW[k][m]&&!tb.querySelector(".busw")){const L=BW[k][m],pp=st.p,eq=o.teams||1,hs=[...tb.querySelectorAll("tr.wkh")];
+  const td="padding:6px 8px 6px 26px;border-top:1px solid var(--line)",R="text-align:right;white-space:nowrap;padding:6px 8px;border-top:1px solid var(--line)";
+  const row=(ic,ti,sub,v)=>`<tr class="wki busw"><td style="${td}"><b>${ic} ${ti}</b><div class="q" style="font-size:12.5px;color:var(--mute)">${sub}</div></td><td style="${R}">${(v===0&&ic==="🚌")?"sem preço":BRL(v)}</td></tr>`;
+  const hW=hs.filter(h=>/Semana \d/.test(h.textContent));
+  hW.forEach((h,i)=>{let rows=[];for(let n=h.nextElementSibling;n&&!n.classList.contains("wkh");n=n.nextElementSibling)rows.push(n);
+   const its=L.filter(x=>x[0]===i);let add=0;
+   const html=its.map(x=>{const [w,kd,n,p,dt,f,oo,dd,det]=x,v=kd==="t"?p*eq:p*pp;add+=v;
+    return row(kd==="t"?"🚕":"🚌",(kd==="t"?"Táxi ou Uber ":"Ônibus ")+n,`${d2(dt)} · ${kd==="t"?`${R2(p)} por dupla · ${det} · ${FN.km}`:`${f==="sem"?"":pp+" pessoas × "+R2(p)+" · "}${det} · fonte: ${FXT(x)}`} · ${LKS(x)}`,v)}).join("");
+   const loc=sw.c[i]*eq*(S.local||0);add+=loc;
+   const locH=loc?row("🚕","Táxi local na cidade",`${sw.c[i]} dias × ${BRL(S.local)} por dia (estimativa) · deslocamentos curtos: aeroporto, rodoviária, hotel e lixão`,loc):"";
+   const ancora=rows.find(x=>/Hotel/.test(x.textContent));const fim=rows.find(x=>/volta em/.test(x.textContent));
+   const tmp=document.createElement("tbody");tmp.innerHTML=html+locH;const nodes=[...tmp.children];
+   nodes.forEach(nd=>{const dtxt=(nd.textContent.match(/(\d\d)\/01/)||[0,"0"])[1],late=+dtxt>=(i===0?15:i===1?22:29)-0&&fim;
+     if(late)fim.before(nd);else if(ancora)ancora.before(nd);else (rows[rows.length-1]||h).after(nd)});
+   const vc=h.querySelector("td:last-child b");if(vc){const cur=+(vc.textContent.replace(/[^\d]/g,""));vc.textContent=BRL(cur+add)}});
+  [...tb.querySelectorAll("tr")].filter(tr=>!tr.classList.contains("busw")&&/Deslocamento na região|Ônibus e táxi entre municípios|^🚕 Táxi local|Táxi local\d/.test(tr.textContent.trim())).forEach(tr=>tr.remove());}
+ /* 5) notas e rodapé */
+ {const n=document.getElementById("exNota");if(n)n.textContent="Passagens aéreas em tarifa básica (só bagagem de mão, sem remarcação), cotadas no Google Voos na data real de cada voo. Ônibus: preço da própria data na ClickBus ou na Buser quando há venda online; onde não há venda online com preço naquela data, o trecho fica sem valor e o cenário de ônibus da região aparece como incompleto. Táxi ou Uber nos trechos sem ônibus: R$ 3,50/km (estimativa). Cada link de passagem abre a mesma busca do Google Voos que deu o preço. Mude o preço de qualquer passagem no campo da tabela e tudo recalcula.";
+  const ft=document.querySelector(".foot");if(ft&&/planilha "07/.test(ft.textContent))ft.innerHTML=ft.innerHTML.replace(/Hotel, alimentação e carro: planilha "07[^·]*·/,"Hotel: cotações da planilha 06 + 15% (R$ 300 onde não há cotação) · Carro: Localiza por aeroporto, 14/12/2026 · Ônibus: ClickBus, Buser e Buson, conferidos em 14/12/2026 ·");}
+}catch(e){console.warn("DIAG post",e)}}
+const u1=upd;upd=function(a){u1(a);post()};upd();
+})();
+</script>
+<script>/*DIAG2-1412*/(function(){
+const BTX={N:{fica:"SP→Imperatriz de avião; táxi até São Miguel do Tocantins e depois Augustinópolis; ônibus Augustinópolis→Imperatriz e volta a SP no fim de semana 23-24/01; SP→Palmas e táxi até Dianópolis (o único ônibus sai antes de o voo chegar), volta de táxi a Palmas e Palmas→SP"},
+ NE:{fica:"SP→Petrolina de avião; ônibus até Patos do Piauí e táxi até São João do Piauí; ônibus para Oeiras e Elesbão Veloso; ônibus até Teresina; Teresina→SP"},
+ CO:{fica:"SP→Goiânia de avião; ônibus para Porangatu e Campinorte; táxi Campinorte→Britânia (sem linha direta); ônibus Britânia→Goiânia; Goiânia→SP"},
+ SE:{fica:"SP→Uberlândia de avião e ônibus até Coromandel; táxi Coromandel→Paineiras (sem ônibus direto), sem voltar a SP no fim de semana; táxi Paineiras→Abaeté, ônibus Abaeté→BH e táxi até Ferros; ônibus Ferros→BH; Confins→SP"},
+ S:{fica:"SP→Passo Fundo de avião; ônibus até Cruz Alta e táxi até Fortaleza dos Valos; voo Passo Fundo→Maringá e táxi até Formosa do Oeste; táxi a Maringá e ônibus a Guaraci; Maringá→SP"}};
+function gv(o,d,dt){return `https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${encodeURIComponent(`one way flights from ${o} to ${d} on ${dt}`)}`}
+function fix(){try{
+ document.querySelectorAll('a[href*="GRU%20or%20CGH"]:not([data-exato])').forEach(a=>{if(a.dataset.d2||a.dataset.exato)return;const q=decodeURIComponent(a.href.split("q=")[1]||""),m=q.match(/from (.+?) to (.+?) on (\d{4}-\d\d-\d\d)/);if(!m)return;
+  const mk=ap=>{const b=a.cloneNode(true);b.dataset.d2=1;b.href=gv(m[1]==="GRU or CGH"?ap:m[1],m[2]==="GRU or CGH"?ap:m[2],m[3]);b.textContent=(a.textContent.replace(/↗/,"").trim()||"Google Voos")+" ("+ap+") ↗";return b};
+  const g=mk("GRU"),c=mk("CGH");a.replaceWith(g," ",c)});
+ const sel=document.getElementById("exReg"),k=sel&&sel.value,st=k&&S.R[k];
+ if(st&&st.t==="onibus"&&BTX[k]&&BTX[k][st.m]){const el=document.getElementById("exTxt");if(el&&!el.innerHTML.includes(BTX[k][st.m]))el.innerHTML=el.innerHTML.replace(/Roteiro: [\s\S]*?\.( Passagens|$)/,"Roteiro: "+BTX[k][st.m]+".$1")}
+}catch(e){console.warn("DIAG2",e)}}
+const u2=upd;upd=function(a){u2(a);fix()};upd();
+new MutationObserver(()=>fix()).observe(document.body,{childList:true,subtree:true});
+})();</script>
+<script>/*PASSAGENS-REAIS-1512*/
+var CBQ={"augustinopolis-to/imperatriz-ma/2027-01-22":{"em":"15/12","st":""},"imperatriz-ma/augustinopolis-to/2027-01-18":{"em":"15/12","st":"sem viagem na data"},"petrolina-pe/patos-do-piaui-pi/2027-01-11":{"em":"15/12","st":""},"sao-joao-do-piaui-pi/oeiras-pi/2027-01-16":{"em":"15/12","st":"sem viagem na data"},"oeiras-pi/elesbao-veloso-pi/2027-01-23":{"em":"15/12","st":"rota não vendida"},"elesbao-veloso-pi/teresina-pi/2027-01-29":{"em":"15/12","st":"rota não vendida"},"patos-do-piaui-pi/petrolina-pe/2027-01-15":{"em":"15/12","st":""},"teresina-pi/oeiras-pi/2027-01-18":{"em":"15/12","st":"só com conexão (baldeação), a partir de R$ 567,39"},"oeiras-pi/teresina-pi/2027-01-22":{"em":"15/12","st":"sem viagem na data"},"teresina-pi/elesbao-veloso-pi/2027-01-25":{"em":"15/12","st":"rota não vendida"},"goiania-go/porangatu-go/2027-01-11":{"em":"15/12","st":""},"porangatu-go/campinorte-go/2027-01-17":{"em":"15/12","st":""},"britania-go/goiania-go/2027-01-29":{"em":"15/12","st":"sem viagem na data"},"porangatu-go/goiania-go/2027-01-15":{"em":"15/12","st":"só com conexão em Brasília (baldeação), a partir de R$ 219,98"},"goiania-go/campinorte-go/2027-01-18":{"em":"15/12","st":""},"campinorte-go/goiania-go/2027-01-22":{"em":"15/12","st":"só com conexão (baldeação), a partir de R$ 234,99"},"goiania-go/britania-go/2027-01-25":{"em":"15/12","st":"sem viagem na data"},"uberlandia-mg/coromandel-mg/2027-01-11":{"em":"15/12","st":"sem viagem na data"},"abaete-mg/belo-horizonte-mg/2027-01-23":{"em":"15/12","st":""},"ferros-mg/belo-horizonte-mg/2027-01-29":{"em":"15/12","st":""},"coromandel-mg/uberlandia-mg/2027-01-15":{"em":"15/12","st":"sem viagem na data"},"belo-horizonte-mg/abaete-mg/2027-01-18":{"em":"15/12","st":""},"abaete-mg/belo-horizonte-mg/2027-01-22":{"em":"15/12","st":""},"belo-horizonte-mg/ferros-mg/2027-01-25":{"em":"15/12","st":""},"passo-fundo-rs/cruz-alta-rs/2027-01-11":{"em":"15/12","st":""},"cruz-alta-rs/passo-fundo-rs/2027-01-16":{"em":"15/12","st":"sem viagem na data"},"cruz-alta-rs/passo-fundo-rs/2027-01-15":{"em":"15/12","st":"sem viagem na data"},"maringa-pr/guaraci-pr/2027-01-25":{"em":"15/12","st":"sem viagem na data"},"guaraci-pr/maringa-pr/2027-01-29":{"em":"15/12","st":"sem viagem na data"},"palmas-to/dianopolis-to/2027-01-25":{"em":"15/12","st":""},"dianopolis-to/palmas-to/2027-01-29":{"em":"15/12","st":""},"imperatriz-ma/palmas-to/2027-01-23":{"em":"15/12","st":""}},INC={"N":{"volta":["Imperatriz → Augustinópolis (18/01)"]},"NE":{"fica":["São João do Piauí → Oeiras (16/01)","Oeiras → Elesbão Veloso (23/01)","Elesbão Veloso → Teresina (29/01)"],"volta":["Teresina → Oeiras (18/01)","Oeiras → Teresina (22/01)","Teresina → Elesbão Veloso (25/01)","Elesbão Veloso → Teresina (29/01)"]},"CO":{"fica":["Britânia → Goiânia (29/01)"],"volta":["Porangatu → Goiânia (15/01)","Goiânia → Britânia (25/01)","Britânia → Goiânia (29/01)"]},"SE":{"fica":["Uberlândia → Coromandel (11/01)"],"volta":["Uberlândia → Coromandel (11/01)","Coromandel → Uberlândia (15/01)"]},"S":{"fica":["Cruz Alta → Passo Fundo (16/01)","Maringá → Guaraci (25/01)","Guaraci → Maringá (29/01)"],"volta":["Cruz Alta → Passo Fundo (15/01)","Maringá → Guaraci (25/01)","Guaraci → Maringá (29/01)"]}},RNM={"N":"Norte","NE":"Nordeste","CO":"Centro-Oeste","SE":"Sudeste","S":"Sul"};
+(function(){
+ const T=(m,t)=>REG.reduce((s,r)=>s+calc(r,2,m,Object.assign({},S,{R:Object.assign({},S.R,{[r.k]:{p:2,m,t}})})).total,0);
+ const LT={ficacarro:"A",ficaonibus:"B",voltacarro:"C",voltaonibus:"D"};
+ const falta=(m,t)=>t==="onibus"?Object.keys(INC).filter(k=>(INC[k][m]||[]).length):[];
+ function fx(){try{
+  const v={},bad={};
+  document.querySelectorAll("#decisao .dc").forEach(c=>{const k=c.dataset.m+c.dataset.t;v[k]=T(c.dataset.m,c.dataset.t);bad[k]=falta(c.dataset.m,c.dataset.t)});
+  const ok=Object.keys(v).filter(k=>!bad[k].length).sort((a,b)=>v[a]-v[b]),lo=ok[0];
+  document.querySelectorAll("#decisao .dc").forEach(c=>{const m=c.dataset.m,k=m+c.dataset.t,x=v[k],dv=c.querySelector(".dv"),dd=c.querySelector(".dd"),cu=c.querySelector(".dcusto");
+   if(bad[k].length){const n=bad[k].reduce((s,r)=>s+INC[r][m].length,0);
+    if(dv)dv.innerHTML=BRL(x)+' <small style="font-size:12px;color:#a15c00">incompleto</small>';
+    if(dd)dd.textContent=`incompleto: ${n} passage${n>1?"ns":"m"} de ônibus sem preço online (${bad[k].map(r=>RNM[r]).join(", ")})`;
+    if(cu)cu.innerHTML=`<b>Total incompleto:</b> ${n} trecho${n>1?"s":""} de ônibus sem venda online com preço na data (ClickBus e Buser), fora da soma: ${bad[k].map(r=>RNM[r]+": "+INC[r][m].join(", ")).join("; ")}. Não entra na comparação de custo.`;}
+   else if(lo){const sg=ok.filter(z=>z!==k);
+    if(dd)dd.textContent=k===lo?(sg.length?`a mais barata das completas`:`única completa`):`${BRL(x-v[lo])} a mais que ${LT[lo]}`;
+    if(cu)cu.innerHTML=k===lo?`<b>A mais barata entre as opções com todas as passagens cotadas</b>${sg.length?` (${BRL(v[sg[0]]-x)} abaixo de ${LT[sg[0]]})`:""}.`:`<b>${BRL(x-v[lo])} acima de ${LT[lo]}</b>, a opção completa de menor custo.`;}});
+  document.querySelectorAll("button.pre4").forEach(b=>{const k=b.dataset.m+b.dataset.t,pv=b.querySelector(".pv");if(pv&&bad[k]&&bad[k].length&&!/incompleto/.test(pv.textContent))pv.textContent+=" · incompleto"});
+  const el=document.getElementById("delta");
+  if(el&&lo&&typeof regTotal==="function"){const tot=regTotal(S),d=tot-v[lo],sb=Object.keys(S.R).filter(r=>S.R[r].t==="onibus"&&(INC[r]&&(INC[r][S.R[r].m]||[]).length));
+   el.innerHTML=(sb.length?`<b style="color:#a15c00">Seleção incompleta</b> (ônibus sem preço online em ${sb.map(r=>RNM[r]).join(", ")}). `:"")+
+    (Math.abs(d)<1?`É o cenário completo mais barato (${LT[lo]}).`:`<b class="${d>0?"up":"dn"}">${d>0?"+":"−"}${BRL(Math.abs(d))}</b> em relação ao cenário completo mais barato: ${LT[lo]} (${BRL(v[lo])}).`)}
+ }catch(e){console.warn("PASSAGENS-REAIS",e)}}
+ const u0=upd;upd=function(a){u0(a);fx()};fx();
+})();
+</script>
+</body>
+</html>
+
+<style id="tema-claro">/*TEMA-CLARO-v1*/html,:root{color-scheme:light only!important}</style>
+<script>document.documentElement.setAttribute("data-theme","light")</script>
+<!--SIM-UX-1612-->
+<style id="sim-ux-1612">
+/* 2: cenários incompletos em cinza */
+.dc .dv .uxinc{color:#6b7680;font-size:.72em;font-weight:700}
+.dc .dv .uxinc small{display:block;font-size:12.5px;font-weight:600;color:#a15c00;margin-top:2px}
+.dc.ux-incomp{background:#f7f8fa}
+.dc li details{margin-top:4px}.dc li details summary{cursor:pointer;color:#0b66c2;font-size:13px}
+.dc li details p{margin:4px 0 0;font-size:12.5px;color:#5b6770}
+/* 5: um seletor só (os cartões) */
+@media (min-width:901px){.side .lbl.ux-prelbl,#presets{display:none!important}}
+.dc{cursor:pointer;transition:box-shadow .15s,border-color .15s;position:relative}
+.dc:hover{box-shadow:0 0 0 3px #cfe0f2}
+.dc.ux-sel{border:2px solid #0b2f47!important;box-shadow:0 0 0 3px #f2c230!important}
+.dc .ux-selb{display:none;margin-left:4px;vertical-align:1px;background:#0b2f47;color:#fff;border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.dc.ux-sel .ux-selb{display:inline-block}
+.dc .ux-pick{display:inline-block;margin-top:8px;font-size:12.5px;color:#0b66c2;font-weight:600}
+.dc.ux-sel .ux-pick{display:none}
+/* 4: validação */
+.side input.ux-bad,#exTab input.ux-bad{border:2px solid #d2342b!important;background:#fff4f3}
+.ux-err{display:block;color:#b3261e;font-size:12px;margin:2px 0 6px;text-align:right}
+/* 6: retorno visual */
+#tot.ux-flash,#mtot.ux-flash{animation:uxf 1s ease}
+@keyframes uxf{0%{background:#fff3c4}100%{background:transparent}}
+.ux-adj{font-size:12.5px;margin:4px 0 8px;color:#0b2f47}
+.ux-adj b{color:#a15c00}
+/* 10: cotado x estimado */
+.ux-tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:10px;font-size:11px;font-weight:700;vertical-align:1px}
+.ux-tag.c{background:#e3f4ea;color:#0e6b3a}.ux-tag.e{background:#eceff2;color:#55616b}.ux-tag.p{background:#eef3fb;color:#24508a}
+.ux-sum{font-size:12.5px;color:#334;margin:8px 0 0;padding:8px 10px;background:#f4f7fa;border-radius:8px}
+/* 11: compartilhar na coluna de ajustes */
+.side .share{display:flex!important;flex-direction:column;gap:6px;margin-top:10px}
+.side .share .btn{width:100%}
+/* 3: tabela item a item no celular */
+@media (max-width:640px){
+ #exTab thead{display:none}
+ #exTab,#exTab tbody{display:block;width:100%}
+ #exTab tr{display:grid!important;grid-template-columns:1fr auto;column-gap:8px;align-items:start}
+ #exTab td{display:block;white-space:normal!important;min-width:0}
+ #exTab td:first-child{padding-left:8px!important}
+ #exTab td:last-child{text-align:right;white-space:nowrap!important;font-weight:700}
+ #exTab .exl{white-space:normal;display:inline-block;margin-top:2px}
+ #exTab .wd{display:block}
+ #exTab input.exp{width:72px}
+}
+</style>
+<script>/*SIM-UX-1612*/
+(function(){
+ var busy=false,last="";
+ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+ var num=function(t){var m=String(t||"").replace(/\./g,"").match(/R\$\s*(-?\d+)/);return m?+m[1]:NaN};
+ var brl=function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")};
+ var mil=function(v){return "R$ "+(v/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil"};
+ var LT={ficacarro:"A",ficaonibus:"B",voltacarro:"C",voltaonibus:"D"};
+ /* textos (itens 7, 8) */
+ var LAB={hotel:"Hotel por noite (só onde não há cotação)",alim:"Alimentação por dia",carro:"Diária do carro, referência Goiânia (os outros aeroportos sobem ou descem na mesma proporção)",comb:"Gasolina por litro",bag:"Bagagem despachada por voo (0 = só mala de mão, a premissa atual)",local:"Táxi na cidade, por dia (só nas opções de ônibus)",res:"Reserva para imprevistos"};
+ var TXT=[[/Qual curso de ação seguir/g,"Qual opção escolher"],[/quatro cursos de ação lado a lado/g,"quatro opções lado a lado"],[/cursos de ação/g,"opções"],[/curso de ação/g,"opção"],
+  [/cotações da planilha 06/g,"cotações de hotel da equipe"],[/cotação na planilha 06/g,"cotação de hotel da equipe"],[/planilha 06/g,"planilha de cotações de hotel"],
+  [/^Total da seleção$/,"Total do cenário escolhido"],[/^Noites e dias por formato$/,"Quantas noites e diárias cada formato conta"],[/^Voltar aos valores atualizados$/,"Desfazer meus ajustes"]];
+ function textos(){
+  Object.keys(LAB).forEach(function(k){var l=$('label[for="'+k+'"]');if(l&&l.textContent!==LAB[k])l.textContent=LAB[k]});
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
+  L.forEach(function(n){var p=n.parentNode;if(!p||/SCRIPT|STYLE/.test(p.nodeName))return;var t=n.nodeValue,o=t;
+   TXT.forEach(function(r){if(r[0].source.charAt(0)==="^"){if(t.trim().match(r[0]))t=t.replace(t.trim(),r[1])}else t=t.replace(r[0],r[1])});
+   if(t!==o)n.nodeValue=t});
+  var mb=$("#mbar span");if(mb&&/Total da seleção/.test(mb.innerHTML))mb.innerHTML=mb.innerHTML.replace("Total da seleção","Total do cenário");
+ }
+ /* itens 1, 2, 9: cartões A–D e recomendação */
+ function cartoes(){
+  var v={},inc={};
+  $$(".dc").forEach(function(d){var k=d.dataset.m+d.dataset.t,dv=$(".dv",d),dd=$(".dd",d);if(!dv)return;
+   if(!$(".ux-selb",d)){var s=document.createElement("span");s.className="ux-selb";s.textContent="Selecionado";($(".dk",d)||d).appendChild(s);var p=document.createElement("span");p.className="ux-pick";p.textContent="Escolher esta opção";d.appendChild(p)}
+   var raw=dv.querySelector(".uxinc")?dv.dataset.uxraw:dv.textContent;dv.dataset.uxraw=raw;var val=num(raw);v[k]=val;
+   var ddRaw=dd?(/^Total parcial/.test(dd.textContent)?dd.dataset.uxraw:dd.textContent):"";if(dd)dd.dataset.uxraw=ddRaw;
+   var isInc=/incompleto/.test(raw)||/incompleto/.test(ddRaw);inc[k]=isInc;d.classList.toggle("ux-incomp",isInc);
+   var ul=$$("ul",d),ok=ul[0],bad=ul[1],li=$("li.dcusto",d);
+   if(isInc){var n=(ddRaw.match(/(\d+)\s+passage/)||[])[1]||(li&&(li.textContent.match(/(\d+)\s+trecho/)||[])[1])||"";
+    if(!dv.querySelector(".uxinc"))dv.innerHTML='<span class="uxinc">'+mil(val)+'<small>+ '+n+' trecho'+(n=="1"?"":"s")+' de ônibus sem preço</small></span>';
+    if(dd&&!/^Total parcial/.test(dd.textContent)){var reg=(ddRaw.match(/\(([^)]*)\)/)||[])[1]||"";dd.textContent="Total parcial: não dá para comparar com as opções completas"+(reg?" (faltam preços em "+reg+")":"")+"."}
+    if(li&&!li.querySelector("details")){var t=li.textContent,lst=(t.split("fora da soma:")[1]||"").replace(/\.?\s*Não entra na comparação de custo\.?\s*$/,"").trim();
+     li.innerHTML="<b>Total incompleto:</b> "+n+" trecho"+(n=="1"?"":"s")+" de ônibus sem preço online na data (ClickBus e Buser); ficam fora da soma."+(lst?'<details><summary>ver quais</summary><p>'+lst.replace(/</g,"&lt;")+'</p></details>':"")}
+    if(li&&bad&&li.parentNode!==bad)bad.insertBefore(li,bad.firstChild);
+   }else if(li){var pro=/^(A mais barata|É a mais barata|Única completa|única completa|É o menor)/i.test(li.textContent.trim());var tgt=pro?ok:bad;if(tgt&&li.parentNode!==tgt)tgt.insertBefore(li,tgt.firstChild)}
+  });
+  /* seleção atual = botão de cenário ativo */
+  var on=$("#presets .on");var sk=on?on.dataset.m+on.dataset.t:"";$$(".dc").forEach(function(d){d.classList.toggle("ux-sel",d.dataset.m+d.dataset.t===sk)});
+  /* recomendação honesta (só compara opções completas) */
+  var rec=$("#dRec");if(!rec||isNaN(v.voltacarro))return;
+  var comp=Object.keys(v).filter(function(k){return!inc[k]&&!isNaN(v[k])}).sort(function(a,b){return v[a]-v[b]});
+  var lo=comp[0],C=v.voltacarro,incL=Object.keys(inc).filter(function(k){return inc[k]}).map(function(k){return LT[k]});
+  var nota=incL.length?" "+incL.join(" e ")+(incL.length>1?" ainda têm":" ainda tem")+" trechos de ônibus sem preço online, então não entra"+(incL.length>1?"m":"")+" na comparação.":"";
+  var h;
+  var cust;if(lo==="voltacarro"){var sg=comp[1];cust=" É a opção mais barata com todos os preços cotados"+(sg?" ("+brl(v[sg]-C)+" abaixo de "+LT[sg]+")":"")+"."}
+  else{var d=C-v[lo];cust=' <span style="color:#5b6770">Com os preços de hoje, '+LT[lo]+" sai "+brl(d)+" ("+(d/v[lo]*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%) mais barata; a diferença é pequena e não muda a escolha.</span>"}
+  h="<b>Recomendação: C, voltar toda semana de carro.</b>"+cust+nota+" Mantém o carro para chegar a todos os municípios e remarcar visitas, e o descanso semanal reduz o risco para as duplas. Ônibus fica como contingência numa região (por exemplo, se a dupla do Sul continuar sem CNH), sem baldeação e com táxi ou Uber nos trechos sem linha direta.";
+  if(rec.dataset.ux!==h){rec.innerHTML=h;rec.dataset.ux=h}
+ }
+ /* item 5: clicar no cartão escolhe o cenário */
+ document.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest(".dc");if(!d||e.target.closest("a,summary,details,button,input"))return;
+  var b=$('#presets [data-m="'+d.dataset.m+'"][data-t="'+d.dataset.t+'"]');if(b)b.click()});
+ /* item 4: validação */
+ var LIM={hotel:[50,1500,"R$ 50 e R$ 1.500"],alim:[20,500,"R$ 20 e R$ 500"],carro:[0,1000,"R$ 0 e R$ 1.000"],comb:[3,15,"R$ 3 e R$ 15"],bag:[0,500,"R$ 0 e R$ 500"],local:[0,500,"R$ 0 e R$ 500"],res:[0,50,"0% e 50%"]};
+ function lim(el){if(LIM[el.id])return LIM[el.id];if(el.classList&&el.classList.contains("exp"))return[1,20000,"R$ 1 e R$ 20.000"];return null}
+ function msg(el,txt){var host=el.closest(".row")||el.closest("td")||el.parentNode,m=host.nextElementSibling&&host.nextElementSibling.classList&&host.nextElementSibling.classList.contains("ux-err")?host.nextElementSibling:(host.querySelector&&host.querySelector(".ux-err"));
+  if(!txt){el.classList.remove("ux-bad");if(m)m.remove();return}
+  el.classList.add("ux-bad");if(!m){m=document.createElement("small");m.className="ux-err";if(el.closest(".row"))host.parentNode.insertBefore(m,host.nextSibling);else host.appendChild(m)}m.textContent=txt}
+ function val(e){var el=e.target,l=lim(el);if(!l)return;var s=String(el.value).trim(),x=+s;
+  if(s===""||isNaN(x)||x<l[0]||x>l[1]){e.stopImmediatePropagation();msg(el,"Digite um valor entre "+l[2]+". O total não mudou.")}else msg(el,"")}
+ window.addEventListener("input",val,true);window.addEventListener("change",val,true);
+ /* item 6: retorno visual + ajustes do usuário */
+ function ajustes(){var t=$("#tot");if(!t)return;
+  if(last&&t.textContent!==last){["#tot","#mtot"].forEach(function(s){var e=$(s);if(e){e.classList.remove("ux-flash");void e.offsetWidth;e.classList.add("ux-flash")}})}last=t.textContent;
+  var box=$(".ux-adj");if(!box){box=document.createElement("div");box.className="ux-adj";var dl=$("#delta");if(dl)dl.parentNode.insertBefore(box,dl.nextSibling)}
+  try{var b=JSON.parse(JSON.stringify(DEF));b.R=JSON.parse(JSON.stringify(S.R));var lp=LP;LP=JSON.parse(JSON.stringify(L0));var t0=regTotal(b);LP=lp;var t1=regTotal(S),d=t1-t0;
+   box.innerHTML=Math.abs(d)<1?"":"Seus ajustes: <b>"+(d>0?"+":"−")+brl(Math.abs(d))+"</b> em relação aos valores atualizados."}catch(err){box.innerHTML=""}}
+ /* itens 10, 12: tabela por região */
+ function tabela(){var tb=$("#exTab tbody");if(!tb)return;var soma={c:0,e:0,p:0};
+  $$("tr.wki",tb).forEach(function(tr){var b=$("td b",tr),q=$(".q",tr),tx=tr.textContent,vl=num(tr.lastElementChild&&tr.lastElementChild.textContent);if(!b)return;
+   if(/Subtotal|Reserva para imprevistos|Total da viagem/.test(tx))return;
+   if(!b.dataset.ux){var bt=b.textContent,dt=(tx.match(/(ida|volta) em (\d\d\/\d\d)/)||[]);
+    if(/✈️\s*Voo/.test(bt)&&dt[1]){var rt=bt.replace(/✈️\s*Voo\s*/,"").replace(/\s*\(\d\d\/\d\d\)\s*$/,"");b.textContent="✈️ "+(dt[1]==="ida"?"Ida":"Volta")+" · "+rt+" · "+dt[2]}
+    $$("a.exl",tr).forEach(function(a){if(/^Pesquisar no Booking/.test(a.textContent))a.textContent="Pesquisar no Booking ↗"});
+    var k=/sem cotação|estimativa|estimado|valor padrão/i.test(tx)?"e":/consultado em|cotad|ClickBus|Buser|Localiza|cotações de hotel/i.test(tx)?"c":"p";
+    var g=document.createElement("span");g.className="ux-tag "+k;g.textContent=k==="c"?"cotado":k==="e"?"estimado":"premissa";b.parentNode.insertBefore(g,b.nextSibling);b.dataset.ux=k}
+   if(!isNaN(vl))soma[b.dataset.ux]+=vl});
+  var tot=soma.c+soma.e+soma.p,s=$(".ux-sum");if(!s){s=document.createElement("p");s.className="ux-sum";var tab=$("#exTab");tab.parentNode.insertBefore(s,tab.nextSibling)}
+  var pc=function(x){return tot?Math.round(x/tot*100)+"%":"–"};
+  s.innerHTML=tot?"Nesta região, antes da reserva: <b>"+pc(soma.c)+" cotado</b> ("+brl(soma.c)+"), "+pc(soma.p)+" premissa ("+brl(soma.p)+", alimentação) e "+pc(soma.e)+" estimado ("+brl(soma.e)+", hotel sem cotação ou táxi).":""}
+ /* item 11 */
+ function share(){var sh=$(".share"),rs=$("#reset");if(sh&&rs&&!rs.parentNode.contains(sh)){rs.parentNode.appendChild(sh)}}
+ function presetLbl(){$$(".side .lbl").forEach(function(l){if(/Cenários prontos/.test(l.textContent))l.classList.add("ux-prelbl")})}
+ function fix(){if(busy)return;busy=true;try{textos();cartoes();tabela();ajustes();share();presetLbl()}catch(e){console.warn("SIM-UX-1612",e)}mo.takeRecords();busy=false}
+ var tmr;var mo=new MutationObserver(function(){if(busy)return;clearTimeout(tmr);tmr=setTimeout(fix,40)});
+ function go(){fix();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+</script>
+<!--/SIM-UX-1612-->
