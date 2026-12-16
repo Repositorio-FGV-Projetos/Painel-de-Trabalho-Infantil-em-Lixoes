@@ -995,7 +995,11 @@ body{background:#dde5ec}
 #simp .mx small.w{color:#a15c00;font-weight:600}
 #simp .mx .rec{margin:0 0 4px;font-size:11px;padding:2px 8px}
 #simp .mxn{font-size:12.5px;color:#44586a;margin:2px 0 14px}
-#simp .pr{margin-top:16px}
+#simp .pr{margin-top:16px}#sReg{display:none}
+#simp .rgb{margin-top:14px}#simp .rgb:first-child{margin-top:0}
+#simp .rgb h2{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid #0A2E3D;padding-bottom:4px}
+#simp .rgb h2 span{color:#44586a;font-weight:500;font-size:14px}#simp .rgb h2 b{margin-left:auto;font-variant-numeric:tabular-nums}
+#simp .pr tr.sb td{border-top:0;padding-top:8px;font-weight:700;color:#44586a;font-size:12px;text-align:left}
 #simp .pr h2{font-size:17px;margin:14px 0 4px;color:#0A2E3D}#simp .pr h2:first-child{margin-top:0}
 #simp .pr table{font-size:13.5px}#simp .pr td{padding:5px 4px}
 #simp .pr td:last-child{font-weight:400;white-space:nowrap}
@@ -1057,24 +1061,25 @@ body{background:#dde5ec}
  function V(x){return "R$ "+Math.round(x).toLocaleString("pt-BR")}
  function E(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
  function precos(st){
-  var av="",bs="",cr="",ws={},cars={};
+  /* 16/12: tudo agrupado por região: total da região, passagens de avião e ônibus ou carro */
+  var out="",sub=function(t){return "<tr class='sb'><td colspan='4'>"+t+"</td></tr>"};
   REG.forEach(function(r){
-   var bu=C.t==="onibus"&&BUS[r.k]&&BUS[r.k][C.m],lg=legsOf(r,C.m,bu),rm=(bu&&bu.rm)||[],h="";
+   var bu=C.t==="onibus"&&BUS[r.k]&&BUS[r.k][C.m],lg=legsOf(r,C.m,bu),rm=(bu&&bu.rm)||[],h="",o=calc(r,2,C.m,st);
    Object.keys(lg).forEach(function(id){if(rm.indexOf(id)>=0||!lg[id])return;var l=LEGS.find(function(x){return x.id===id});if(!l)return;
     h+="<tr><td>"+E(l.n.replace(/\s*\(\d\d\/\d\d\)$/,""))+(lg[id]>1?" (×"+lg[id]+")":"")+"</td><td class='dt'>"+D2X(l.dt)+"</td><td class='v'>"+V(LP[id][st.tarifa])+"</td><td>"+A(DXU(l),"Google Voos")+"</td></tr>"});
-   if(h)av+="<tr class='rg'><td colspan='4'>"+r.nome+"</td></tr>"+h;
-   if(C.t==="onibus"){var b="";((BCOMP[r.k]||{})[C.m]||[]).forEach(function(x){
+   var t="";
+   if(C.t==="onibus"){((BCOMP[r.k]||{})[C.m]||[]).forEach(function(x){
      var lk=x[6]==="t"?A("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(x[4])+"&destination="+encodeURIComponent(x[5]),"Mapa")
       :x[8]==="cb"?A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+"?departureDate="+x[7],"ClickBus")
       :x[8]==="bs"?A("https://www.buser.com.br/onibus/"+x[4]+"/"+x[5]+"?ida="+x[7],"Buser"):A("https://www.buser.com.br/onibus/"+x[4]+"/"+x[5],"Buser");
-     b+="<tr><td>"+E(x[0])+"</td><td class='dt'>"+(x[7]?D2X(x[7]):"")+"</td><td class='v'>"+(x[8]==="sem"?"<span class='sem'>sem preço</span>":V(x[1])+(x[6]==="t"?"*":""))+"</td><td>"+lk+"</td></tr>"});
-    if(b)bs+="<tr class='rg'><td colspan='4'>"+r.nome+"</td></tr>"+b}
-   else rotW(r.k,C.m,null).forEach(function(x){var a=x[2];if(!cars[a])cars[a]={v:carP(a,st),r:[]};if(cars[a].r.indexOf(r.nome)<0)cars[a].r.push(r.nome)});
-  });
-  Object.keys(cars).forEach(function(a){cr+="<tr><td>"+E(a)+" <span style='color:#44586a'>("+cars[a].r.join(", ")+")</span></td><td class='v'>"+V(cars[a].v)+" /dia</td><td>"+A("https://www.localiza.com/brasil/pt-br","Localiza")+"</td></tr>"});
-  document.getElementById("sPr").innerHTML="<h2>Passagens de avião (por pessoa, tarifa básica)</h2><table>"+av+"</table>"+
-   (C.t==="onibus"?"<h2>Ônibus entre os municípios (por pessoa)</h2><table>"+bs+"</table><p class='nt'>* táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha direta.</p>"
-    :"<h2>Cotação do carro (diária por carro)</h2><table>"+cr+"</table><p class='nt'>Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12; mais gasolina a R$ "+(st.comb||0).toLocaleString("pt-BR",{minimumFractionDigits:2})+"/L (ANP).</p>");
+     t+="<tr><td>"+E(x[0])+"</td><td class='dt'>"+(x[7]?D2X(x[7]):"")+"</td><td class='v'>"+(x[8]==="sem"?"<span class='sem'>sem preço</span>":V(x[1])+(x[6]==="t"?"*":""))+"</td><td>"+lk+"</td></tr>"});
+    if(t)t=sub("Ônibus e táxi (por pessoa)")+t}
+   else{var vis={};rotW(r.k,C.m,null).forEach(function(x){var a=x[2];if(vis[a])return;vis[a]=1;
+     t+="<tr><td>Carro em "+E(a)+"</td><td class='dt'></td><td class='v'>"+V(carP(a,st))+"/dia</td><td>"+A("https://www.localiza.com/brasil/pt-br","Localiza")+"</td></tr>"});
+    if(t)t=sub("Carro (diária por carro)")+t}
+   out+="<div class='rgb'><h2>"+r.nome+" <span>("+r.uf+")</span><b>"+BRL(o.total)+"</b></h2><table>"+(h?sub("Avião (por pessoa, tarifa básica)")+h:"")+t+"</table></div>"});
+  document.getElementById("sPr").innerHTML=out+(C.t==="onibus"?"<p class='nt'>* táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha direta. Sem preço = sem venda online na data (ClickBus e Buser), fora do total.</p>"
+    :"<p class='nt'>Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12; mais gasolina a R$ "+(st.comb||0).toLocaleString("pt-BR",{minimumFractionDigits:2})+"/L (ANP).</p>");
  }
  document.querySelectorAll("#simp .seg button").forEach(function(b){b.onclick=function(){C[b.parentNode.dataset.c]=b.dataset.v;draw()}});
  try{draw()}catch(e){document.getElementById("sTot").textContent="erro";throw e}
