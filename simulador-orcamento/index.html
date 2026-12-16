@@ -338,7 +338,7 @@ function DXA(l,txt){var x=VX[l.id]||{},ex=!!x.u,lab=x.e?"Ver a busca no Google V
  return '<a class="exl" href="'+DXU(l)+'"'+(ex?' data-exato="1"':'')+' target="_blank" rel="noopener">'+lab+' ↗</a>'+
   (x.t?'<span class="vx" style="display:block;font-size:12px;color:#5b6770;margin-top:2px">'+x.t+(x.a?' · <b style="color:#a15c00">⚠ '+x.a+'</b>':'')+'</span>':'')}
 function D2X(dt){return dt?dt.slice(8)+"/"+dt.slice(5,7):""}
-function FXT(x){var f=x[5],dt=x[4],k=x[6]+"/"+x[7]+"/"+dt,q=BQ[k],c=CBQ[k]||{};
+function FXT(x){var f=x[5],dt=x[4],k=x[6]+"/"+x[7]+"/"+dt,q=BQ[k],c=(typeof CBQ!=="undefined"&&CBQ[k])||{};
  if(x[1]==="t")return "táxi ou Uber, R$ 3,50/km (estimativa)";
  if(f==="bs"&&q)return "Buser, "+D2X(dt)+", consultado em "+q.em+(q.a?" ("+q.a+")":"");
  if(f==="cb")return "ClickBus, "+D2X(dt)+", consultado em "+(c.em||"15/12");
@@ -1053,8 +1053,9 @@ var CBQ={"augustinopolis-to/imperatriz-ma/2027-01-22":{"em":"15/12","st":""},"im
   var lo=comp[0],C=v.voltacarro,incL=Object.keys(inc).filter(function(k){return inc[k]}).map(function(k){return LT[k]});
   var nota=incL.length?" "+incL.join(" e ")+(incL.length>1?" ainda têm":" ainda tem")+" trechos de ônibus sem preço online, então não entra"+(incL.length>1?"m":"")+" na comparação.":"";
   var h;
-  if(lo==="voltacarro"){var sg=comp[1];h="<b>Recomendação: C, voltar toda semana de carro.</b> É a opção mais barata com todos os preços cotados"+(sg?" ("+brl(v[sg]-C)+" abaixo de "+LT[sg]+")":"")+"."+nota+" Mantém o carro para chegar a todos os municípios e remarcar visitas, e o descanso semanal reduz o risco para as duplas. Ônibus fica como contingência numa região (por exemplo, se a dupla do Sul continuar sem CNH), sem baldeação e com táxi ou Uber nos trechos sem linha direta."}
-  else{var d=C-v[lo];h="<b>Atenção:</b> com os preços de hoje, "+LT[lo]+" ("+brl(v[lo])+") ficou "+brl(d)+" ("+(d/v[lo]*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%) abaixo de C ("+brl(C)+"), a opção recomendada. Vale rever a recomendação se a diferença persistir."+nota}
+  var cust;if(lo==="voltacarro"){var sg=comp[1];cust=" É a opção mais barata com todos os preços cotados"+(sg?" ("+brl(v[sg]-C)+" abaixo de "+LT[sg]+")":"")+"."}
+  else{var d=C-v[lo];cust=' <span style="color:#5b6770">Com os preços de hoje, '+LT[lo]+" sai "+brl(d)+" ("+(d/v[lo]*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%) mais barata; a diferença é pequena e não muda a escolha.</span>"}
+  h="<b>Recomendação: C, voltar toda semana de carro.</b>"+cust+nota+" Mantém o carro para chegar a todos os municípios e remarcar visitas, e o descanso semanal reduz o risco para as duplas. Ônibus fica como contingência numa região (por exemplo, se a dupla do Sul continuar sem CNH), sem baldeação e com táxi ou Uber nos trechos sem linha direta.";
   if(rec.dataset.ux!==h){rec.innerHTML=h;rec.dataset.ux=h}
  }
  /* item 5: clicar no cartão escolhe o cenário */
