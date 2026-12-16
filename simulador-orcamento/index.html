@@ -1001,6 +1001,7 @@ body{background:#dde5ec}
 #simp .mais{display:block;margin-top:18px;text-align:center;font-size:15px;font-weight:600;color:#0b66c2}
 @media(max-width:1100px){#simp .bx2{grid-template-columns:1fr}}
 @media(max-width:600px){#simp .rg td.mun{background:#fff3c4;font-weight:700;color:#0A2E3D;border-left:3px solid #f2c230}#simp .rg table.ro td{padding:5px 6px}#simp .two{grid-template-columns:1fr}#simp .mx b{font-size:17px}}
+#simp .tt{margin-top:4px;background:#fff;border:1px solid #c3d0da;border-radius:9px;overflow:hidden}#simp .tt td{padding:5px 6px}#simp .tt tr.hd td{font-size:11.5px;color:#44586a;font-weight:600;border-top:0}#simp .tt{table-layout:fixed}#simp .tt td{overflow-wrap:anywhere}#simp .tt td .q{display:block}#simp .tt tr.wk td .q,#simp .tt tr.st2 td .sem{display:inline}#simp .tt tr.wk td{background:#e8eef3;font-weight:700;color:#0A2E3D;padding:7px 6px;border-top:2px solid #0A2E3D}#simp .tt span.mun{background:#fff3c4;border-left:3px solid #f2c230;padding:1px 6px;margin-left:4px}#simp .md{display:inline-block;min-width:44px;font-size:10.5px;font-weight:700;text-transform:uppercase;color:#0b4f6c}#simp .tt tr.st td{border-top:2px solid #0A2E3D;background:#eef3f7;font-weight:700;font-size:14px}#simp .tt tr.st2 td{background:#eef3f7;color:#44586a;font-size:12px}#simp .tt tr.st2 .v{font-weight:600;color:#44586a}
 </style>
 <div id="simp">
  <p class="k">Viagens de campo · 5 regiões · 11 a 29/01/2027</p>
@@ -1021,7 +1022,7 @@ body{background:#dde5ec}
  function NI(k,m){return (typeof INC!=="undefined"&&INC[k]&&INC[k][m])?INC[k][m].length:0}
  function used(r,m,t){var b=t==="onibus"&&BUS[r.k]&&BUS[r.k][m],lg=legsOf(r,m,b),rm=(b&&b.rm)||[],o={};Object.keys(lg).forEach(function(id){if(lg[id]&&rm.indexOf(id)<0)o[id]=lg[id]});return o}
  function leg(id){return LEGS.find(function(x){return x.id===id})}
- var T={},N={},O={};
+ var T={},N={},O={},CHK=window.SCHK=[];
  MS.forEach(function(m){TS.forEach(function(t){var s=stt(m,t);REG.forEach(function(r){var k=r.k+m+t;var o=calc(r,2,m,s);O[k]=o;T[k]=o.total;N[k]=t==="onibus"?NI(r.k,m):0})})});
  /* matriz de resumo (sem clique) */
  var mx="<tr><th></th><th>Carro</th><th>Ônibus</th></tr>";
@@ -1038,25 +1039,31 @@ body{background:#dde5ec}
   REG.forEach(function(r){
    var uc=used(r,m,"carro"),uo=used(r,m,"onibus"),ids=Object.keys(uc);Object.keys(uo).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});
    ids=ids.filter(leg).sort(function(a,b){return leg(a).dt.localeCompare(leg(b).dt)});
-   var av="";ids.forEach(function(id){var l=leg(id),c=uc[id],o=uo[id],q=Math.max(c||0,o||0);
-    av+="<tr><td>"+E(l.n.replace(/\s*\(\d\d\/\d\d\)$/,""))+(q>1?" (×"+q+")":"")+(c&&!o?" <span class='q'>· só de carro</span>":!c&&o?" <span class='q'>· só de ônibus</span>":"")+"</td><td class='dt'>"+D2X(l.dt)+"</td><td class='v'>"+V(LP[id][S.tarifa])+"</td><td>"+A(DXU(l),"Google Voos")+"</td></tr>"});
-   var vis={},car="";rotW(r.k,m,null).forEach(function(x){var a=x[2];if(vis[a])return;vis[a]=1;
-    car+="<tr><td>Diária em "+E(a)+"</td><td class='v'>"+V(carP(a,S))+"</td><td>"+A("https://www.localiza.com/brasil/pt-br","Localiza")+"</td></tr>"});
-   car+="<tr><td>Gasolina, litro</td><td class='v'>R$ "+(S.comb||0).toLocaleString("pt-BR",{minimumFractionDigits:2})+"</td><td>"+(typeof ANP!=="undefined"?A(ANP,"ANP"):"")+"</td></tr>";
-   var bs="";((BCOMP[r.k]||{})[m]||[]).forEach(function(x){var tx=x[6]==="t",lk=tx?A("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(x[4])+"&destination="+encodeURIComponent(x[5]),"Mapa")
-      :A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+(x[7]?"?departureDate="+x[7]:""),"ClickBus");
-    bs+="<tr><td>"+E(x[0])+(x[7]?" <span class='dt'>"+D2X(x[7])+"</span>":"")+"</td><td class='v'>"+(x[8]==="sem"?"<span class='sem'>sem preço</span>":V(x[1])+(tx?"*":""))+"</td><td>"+lk+"</td></tr>"});
-   var tot=function(t){var k=r.k+m+t,o=O[k],sv=o.pas+(t==="carro"?o.carro+o.drop:o.onib+o.local);return "<div class='tot'><span>Avião + "+(t==="carro"?"carro":"ônibus")+"</span><b>"+V(sv)+"</b><i>com hotel, alimentação e reserva: "+V(T[k])+"</i>"+(N[k]?"<small>parcial: "+N[k]+" trecho"+(N[k]>1?"s":"")+" sem preço fora da soma</small>":"")+"</div>"};
-   var SEM=((r[m]||{}).wk||{}).sem||(m==="fica"?["11 a 17/01","18 a 24/01","25 a 29/01"]:["11 a 15/01","18 a 22/01","25 a 29/01"]),ro="<tr><td class='q'>Semana</td><td class='q'>Base (aeroporto)</td><td class='q'>Município selecionado</td><td class='q v'>Ida de carro</td></tr>";
-   rotW(r.k,m,null).forEach(function(x,i){ro+="<tr><td class='dt'>"+(SEM[i]||"")+"</td><td>"+E(x[2])+"</td><td class='mun'>"+E(x[0])+" ("+x[1]+")</td><td class='dt v'>"+x[3]+" km · "+x[4]+"</td></tr>"});
-   h+="<div class='rg'><h3>"+r.nome+" <span>("+r.uf+")</span></h3>"+
-    "<h4>Roteiro</h4><table class='ro'>"+ro+"</table>"+
-    "<h4>Avião (por pessoa, tarifa básica)</h4><table>"+av+"</table>"+
-    "<div class='two'><div class='col'><h4>De carro</h4><table>"+car+"</table>"+tot("carro")+"</div>"+
-    "<div class='col'><h4>De ônibus</h4><table>"+bs+"</table>"+tot("onibus")+"</div></div></div>"});
+   var SEM=((r[m]||{}).wk||{}).sem||(m==="fica"?["11 a 17/01","18 a 24/01","25 a 29/01"]:["11 a 15/01","18 a 22/01","25 a 29/01"]);
+   var W=rotW(r.k,m,null),ini=SEM.map(function(x){return parseInt(x,10)}),wi=function(dt){var d=+String(dt).slice(8,10),i=0;ini.forEach(function(s,j){if(d>=s)i=j});return i};
+   var rows=[[],[],[]],sc=0,so=0,sw=semW(r,m,null,S.D[m]);
+   ids.forEach(function(id){var l=leg(id),c=uc[id]||0,o=uo[id]||0,p=LP[id][S.tarifa];sc+=2*p*c;so+=2*p*o;
+    rows[wi(l.dt)].push([l.dt,"<span class='md'>Avião</span> "+E(l.n.replace(/\s*\(\d\d\/\d\d\)$/,""))+" <span class='q'>"+V(p)+" por pessoa"+((c||o)>1?", ×"+Math.max(c,o):"")+"</span>",c?2*p*c:null,o?2*p*o:null,A(DXU(l),"Google Voos")])});
+   W.forEach(function(x,i){var d=sw.c[i],km=kmW(KMC(r.k,m,null,i,x[3]),d),v=d*(carP(x[2],S)+(S.seg||0))+fuelW(KMC(r.k,m,null,i,x[3]),d,S);sc+=v;
+    rows[i].push(["9","<span class='md'>Carro</span> alugado em "+E(x[2])+" <span class='q'>"+d+" diária"+(d>1?"s":"")+" × "+V(carP(x[2],S))+" + gasolina, ~"+km+" km</span>",v,null,A("https://www.localiza.com/brasil/pt-br","Localiza")])});
+   ((BCOMP[r.k]||{})[m]||[]).forEach(function(x){var tx=x[6]==="t",sem=x[8]==="sem",v=sem?null:(tx?x[1]:2*x[1]),lk=tx?A("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(x[4])+"&destination="+encodeURIComponent(x[5]),"Mapa")
+      :A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+(x[7]?"?departureDate="+x[7]:""),"ClickBus");if(v)so+=v;
+    rows[x[7]?wi(x[7]):0].push([x[7]||"","<span class='md'>"+(tx?"Táxi":"Ônibus")+"</span> "+E(x[0].replace(/^Táxi ou Uber /,""))+" <span class='q'>"+(tx?"por dupla, estimativa":sem?"sem venda online na data":V(x[1])+" por pessoa")+"</span>",null,sem?"sem":v,lk])});
+   var loc=O[r.k+m+"onibus"].local,ld=S.local?Math.round(loc/S.local):0;so+=loc;
+   var tb="<colgroup><col style='width:44px'><col><col style='width:84px'><col style='width:84px'><col style='width:96px'></colgroup><tr class='hd'><td>Data</td><td>Trecho</td><td class='v'>Carro</td><td class='v'>Ônibus</td><td></td></tr>";
+   W.forEach(function(x,i){tb+="<tr class='wk'><td colspan='5'>Semana "+(i+1)+" · "+(SEM[i]||"")+" <span class='mun'>"+E(x[0])+" ("+x[1]+")</span> <span class='q'>base "+E(x[2])+", "+x[3]+" km · "+x[4]+"</span></td></tr>";
+    rows[i].sort(function(a,b){return String(a[0]).localeCompare(String(b[0]))}).forEach(function(z){
+     var cel=function(v){return v==="sem"?"<span class='sem'>sem preço</span>":v==null?"<span class='q'>—</span>":V(v)};
+     tb+="<tr><td class='dt'>"+(z[0]&&z[0]!=="9"?D2X(z[0]):"")+"</td><td>"+z[1]+"</td><td class='v'>"+cel(z[2])+"</td><td class='v'>"+cel(z[3])+"</td><td>"+z[4]+"</td></tr>"})});
+   tb+="<tr><td></td><td><span class='md'>Local</span> transporte na cidade, ônibus <span class='q'>"+ld+" dias × "+V(S.local||0)+"</span></td><td class='v'><span class='q'>—</span></td><td class='v'>"+V(loc)+"</td><td></td></tr>";
+   var kc=r.k+m+"carro",ko=r.k+m+"onibus";
+   tb+="<tr class='st'><td></td><td>Subtotal da dupla</td><td class='v'>"+V(sc)+"</td><td class='v'>"+V(so)+"</td><td></td></tr>";
+   tb+="<tr class='st2'><td></td><td>Com hotel, alimentação e reserva"+(N[ko]?" <span class='sem'>· ônibus parcial: "+N[ko]+" trecho"+(N[ko]>1?"s":"")+" sem preço</span>":"")+"</td><td class='v'>"+V(T[kc])+"</td><td class='v'>"+V(T[ko])+"</td><td></td></tr>";
+   CHK.push([r.k,m,Math.round(sc),Math.round(O[kc].pas+O[kc].carro+O[kc].drop),Math.round(so),Math.round(O[ko].pas+O[ko].onib+O[ko].local)]);
+   h+="<div class='rg'><h3>"+r.nome+" <span>("+r.uf+")</span></h3><table class='tt'>"+tb+"</table></div>"});
   bx+=h+"</div>"});
  document.getElementById("sBx").innerHTML=bx;
- document.getElementById("sFt").textContent="Subtotal = passagens de avião da dupla + carro (diárias e gasolina) ou ônibus e táxi. Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12. Ônibus: preço por pessoa na data (ClickBus). * táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha de ônibus. Sem preço = sem venda online na data, fora do total.";
+ document.getElementById("sFt").textContent="Valores para a dupla: avião = 2 passagens; carro = diárias + gasolina da semana; ônibus = 2 passagens; táxi por carro. Subtotal = avião + carro ou avião + ônibus, táxi e transporte local. Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12. Ônibus: preço por pessoa na data (ClickBus). * táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha de ônibus. Sem preço = sem venda online na data, fora do total.";
 })();
 </script>
 <!--/SIM-SIMPLES-1612-->
