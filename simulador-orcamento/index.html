@@ -1060,7 +1060,7 @@ body{background:#dde5ec}
      t+="<tr><td class='dt'>"+(z[0]&&z[0]!=="9"?D2X(z[0]):"")+"</td><td>"+HL(z[1])+"<span class='q'>"+z[3]+"</span></td><td class='v'>"+cel(z[2])+"</td></tr>"});return t+"</table>"};
    var kc=r.k+m+"carro",ko=r.k+m+"onibus";
    var tb="";
-   W.forEach(function(x,i){tb+="<div class='wkh'>Semana "+(i+1)+" · "+(SEM[i]||"")+" <span class='mun'>"+E(x[0])+" ("+x[1]+")</span> <span class='q'>base "+E(x[2])+", "+x[3]+" km · "+x[4]+"</span></div>";
+   W.forEach(function(x,i){tb+="<div class='wkh'>Semana "+(i+1)+" · "+(SEM[i]||"")+"</div>";
     if(i===W.length-1)RO[i].push(["99","<span class='md'>Local</span> transporte na cidade",loc,ld+" dias × "+V(S.local||0)]);
     if(RA[i].length)tb+="<div class='avs'><h5>Avião · vale para carro e para ônibus</h5>"+tbl(RA[i])+"</div>";tb+="<div class='two'><div class='col'><h5 class='cc'>Carro</h5>"+(RC[i].length?tbl(RC[i]):"")+"</div><div class='col'><h5 class='cc'>Ônibus / táxi</h5>"+(RO[i].length?tbl(RO[i]):"")+"</div></div>"});
    var ft=function(t,sv){return "<div class='tot'><span>Avião + "+(t==="carro"?"carro":"ônibus e táxi")+"</span><b>"+V(sv)+"</b><i>com hotel, alimentação e reserva: "+V(T[r.k+m+t])+"</i>"+(t==="onibus"&&N[ko]?"<small>parcial: "+N[ko]+" trecho"+(N[ko]>1?"s":"")+" sem preço fora da soma</small>":"")+"</div>"};
