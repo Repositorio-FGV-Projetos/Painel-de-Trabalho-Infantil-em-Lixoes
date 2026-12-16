@@ -997,7 +997,7 @@ body{background:#dde5ec}
 #simp .col .tot{margin-top:auto}
 #simp .tot{border-top:2px solid #0A2E3D;padding:7px 8px;font-size:13px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#eef3f7;border-radius:0 0 9px 9px}
 #simp .tot b{font-size:15px;font-variant-numeric:tabular-nums}
-#simp .tot small{width:100%;color:#a15c00;font-weight:600;font-size:11.5px}
+#simp .tot i{width:100%;font-style:normal;color:#44586a;font-size:11.5px}#simp .tot small{width:100%;color:#a15c00;font-weight:600;font-size:11.5px}
 #simp .mais{display:block;margin-top:18px;text-align:center;font-size:15px;font-weight:600;color:#0b66c2}
 @media(max-width:1100px){#simp .bx2{grid-template-columns:1fr}}
 @media(max-width:600px){#simp .two{grid-template-columns:1fr}#simp .mx b{font-size:17px}}
@@ -1021,8 +1021,8 @@ body{background:#dde5ec}
  function NI(k,m){return (typeof INC!=="undefined"&&INC[k]&&INC[k][m])?INC[k][m].length:0}
  function used(r,m,t){var b=t==="onibus"&&BUS[r.k]&&BUS[r.k][m],lg=legsOf(r,m,b),rm=(b&&b.rm)||[],o={};Object.keys(lg).forEach(function(id){if(lg[id]&&rm.indexOf(id)<0)o[id]=lg[id]});return o}
  function leg(id){return LEGS.find(function(x){return x.id===id})}
- var T={},N={};
- MS.forEach(function(m){TS.forEach(function(t){var s=stt(m,t);REG.forEach(function(r){var k=r.k+m+t;T[k]=calc(r,2,m,s).total;N[k]=t==="onibus"?NI(r.k,m):0})})});
+ var T={},N={},O={};
+ MS.forEach(function(m){TS.forEach(function(t){var s=stt(m,t);REG.forEach(function(r){var k=r.k+m+t;var o=calc(r,2,m,s);O[k]=o;T[k]=o.total;N[k]=t==="onibus"?NI(r.k,m):0})})});
  /* matriz de resumo (sem clique) */
  var mx="<tr><th></th><th>Carro</th><th>Ônibus</th></tr>";
  MS.forEach(function(m){mx+="<tr><th class='r'>"+(m==="fica"?"Ficar 3 semanas direto":"Voltar toda semana")+"</th>";
@@ -1045,14 +1045,14 @@ body{background:#dde5ec}
    var bs="";((BCOMP[r.k]||{})[m]||[]).forEach(function(x){var tx=x[6]==="t",lk=tx?A("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(x[4])+"&destination="+encodeURIComponent(x[5]),"Mapa")
       :A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+(x[7]?"?departureDate="+x[7]:""),"ClickBus");
     bs+="<tr><td>"+E(x[0])+(x[7]?" <span class='dt'>"+D2X(x[7])+"</span>":"")+"</td><td class='v'>"+(x[8]==="sem"?"<span class='sem'>sem preço</span>":V(x[1])+(tx?"*":""))+"</td><td>"+lk+"</td></tr>"});
-   var tot=function(t){var k=r.k+m+t;return "<div class='tot'><span>Total da região</span><b>"+V(T[k])+"</b>"+(N[k]?"<small>parcial: "+N[k]+" trecho"+(N[k]>1?"s":"")+" sem preço fora da soma</small>":"")+"</div>"};
+   var tot=function(t){var k=r.k+m+t,o=O[k],sv=o.pas+(t==="carro"?o.carro+o.drop:o.onib+o.local);return "<div class='tot'><span>Avião + "+(t==="carro"?"carro":"ônibus")+"</span><b>"+V(sv)+"</b><i>com hotel, alimentação e reserva: "+V(T[k])+"</i>"+(N[k]?"<small>parcial: "+N[k]+" trecho"+(N[k]>1?"s":"")+" sem preço fora da soma</small>":"")+"</div>"};
    h+="<div class='rg'><h3>"+r.nome+" <span>("+r.uf+")</span></h3>"+
     "<h4>Avião (por pessoa, tarifa básica)</h4><table>"+av+"</table>"+
     "<div class='two'><div class='col'><h4>De carro</h4><table>"+car+"</table>"+tot("carro")+"</div>"+
     "<div class='col'><h4>De ônibus</h4><table>"+bs+"</table>"+tot("onibus")+"</div></div></div>"});
   bx+=h+"</div>"});
  document.getElementById("sBx").innerHTML=bx;
- document.getElementById("sFt").textContent="Total da região = passagens, hotel, alimentação, transporte e reserva, para a dupla. Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12. Ônibus: preço por pessoa na data (ClickBus). * táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha de ônibus. Sem preço = sem venda online na data, fora do total.";
+ document.getElementById("sFt").textContent="Subtotal = passagens de avião da dupla + carro (diárias e gasolina) ou ônibus e táxi. Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12. Ônibus: preço por pessoa na data (ClickBus). * táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha de ônibus. Sem preço = sem venda online na data, fora do total.";
 })();
 </script>
 <!--/SIM-SIMPLES-1612-->
