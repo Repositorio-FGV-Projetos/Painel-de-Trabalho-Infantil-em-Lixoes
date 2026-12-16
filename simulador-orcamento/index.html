@@ -959,130 +959,100 @@ var CBQ={"augustinopolis-to/imperatriz-ma/2027-01-22":{"em":"15/12","st":""},"im
 </script>
 <!--SIM-SIMPLES-1612-->
 <style>
-/* 16/12: versão resumida pedida pela chefia. Só 2 chaves (ônibus/carro e fica/volta); nenhum campo de preço. A versão completa fica em detalhado/ */
+/* 16/12: versão resumida pedida pela chefia. Sem cliques nem campos de preço. Matriz 2x2 de resumo; abaixo, duas caixas lado a lado
+   (Ficar 3 semanas direto | Voltar toda semana); em cada uma, por região: avião e, abaixo, Carro | Ônibus com o total. Completa em detalhado/ */
 body>*:not(#simp){display:none!important}
 body{background:#dde5ec}
-#simp{max-width:760px;margin:0 auto;padding:28px 20px 48px;font-family:inherit;color:#0f2233}
+#simp{max-width:1560px;margin:0 auto;padding:24px 18px 48px;font-family:inherit;color:#0f2233}
 #simp .k{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#44586a;font-weight:700;margin:0}
-#simp h1{font-size:26px;margin:4px 0 18px;color:#0A2E3D;line-height:1.2}
-#simp .sw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-#simp .sw p{margin:0 0 5px;font-size:13px;color:#44586a;font-weight:600}
-#simp .seg{display:flex;background:#fff;border:1px solid #c3d0da;border-radius:10px;padding:3px}
-#simp .seg button{flex:1;border:0;background:none;padding:10px 6px;border-radius:8px;font:inherit;font-size:15px;font-weight:600;color:#0A2E3D;cursor:pointer}
-#simp .seg button.on{background:#0A2E3D;color:#fff}
-#simp .cd{background:#f6f9fb;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(10,46,61,.08)}
-#simp .tl{font-size:14px;color:#44586a;margin:0}
-#simp .tv{font-size:44px;font-weight:800;color:#0A2E3D;letter-spacing:-.02em;margin:2px 0 0;font-variant-numeric:tabular-nums}
-#simp .rec{display:inline-block;vertical-align:middle;margin-left:8px;background:#f2c230;color:#0A2E3D;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:0}
-#simp .inc{font-size:13px;color:#a15c00;margin:4px 0 0}
-#simp .cp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 18px}
-#simp .cp div{background:#fff;border:1px solid #c3d0da;border-radius:10px;padding:9px 10px}
-#simp .cp span{display:block;font-size:12.5px;color:#44586a}
-#simp .cp b{font-size:17px;font-variant-numeric:tabular-nums}
-#simp table{width:100%;border-collapse:collapse;font-size:15px}
-#simp td{padding:7px 2px;border-top:1px solid #d6dee5}
-#simp td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-#simp td small{color:#a15c00;font-weight:600}
-#simp table.mx{border-collapse:separate;border-spacing:8px;margin:0 -8px;width:calc(100% + 16px)}
-#simp .mx th{border:0;background:none;text-transform:none;letter-spacing:0;font-size:14px;color:#44586a;font-weight:700;padding:0 4px;text-align:center}
-#simp .mx th.r{text-align:left;width:26%}
-#simp .mx td{border:0;padding:0;text-align:center}
-#simp .mx button{width:100%;background:#fff;border:1px solid #c3d0da;border-radius:12px;padding:12px 8px;font:inherit;cursor:pointer;color:#0A2E3D}
-#simp .mx button:hover{box-shadow:0 0 0 3px #cfe0f2}
-#simp .mx button.on{border:2px solid #0A2E3D;box-shadow:0 0 0 3px #f2c230}
-#simp .mx b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-#simp .mx small{display:block;font-size:12px;color:#44586a;margin-top:2px;min-height:1.2em}
-#simp .mx small.w{color:#a15c00;font-weight:600}
-#simp .mx .rec{margin:0 0 4px;font-size:11px;padding:2px 8px}
-#simp .mxn{font-size:12.5px;color:#44586a;margin:2px 0 14px}
-#simp .pr{margin-top:16px}#sReg{display:none}
-#simp .rgb{margin-top:14px}#simp .rgb:first-child{margin-top:0}
-#simp .pr .rgb h2{display:flex;align-items:baseline;gap:6px;background:#0A2E3D;color:#fff;font-size:20px;padding:10px 14px;border-radius:10px;border-left:6px solid #f2c230;margin:0 0 4px}
-#simp .pr .rgb h2 b{color:#fff}#simp .pr .rgb h2 span{color:#c9d6e0;font-weight:500;font-size:14px}#simp .rgb{margin-top:22px}#simp .rgb h2 b{margin-left:auto;font-variant-numeric:tabular-nums}
-#simp .pr tr.sb td{border-top:0;padding-top:8px;font-weight:700;color:#44586a;font-size:12px;text-align:left}
-#simp .pr h2{font-size:17px;margin:14px 0 4px;color:#0A2E3D}#simp .pr h2:first-child{margin-top:0}
-#simp .pr table{font-size:13.5px}#simp .pr td{padding:5px 4px}
-#simp .pr td:last-child{font-weight:400;white-space:nowrap}
-#simp .pr td.v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-#simp .pr td.dt{color:#44586a;white-space:nowrap}
-#simp .pr tr.rg td{border-top:0;padding-top:10px;font-weight:700;color:#44586a;font-size:12px;text-transform:uppercase;letter-spacing:.04em;text-align:left}
-#simp .pr a{color:#0b66c2;text-decoration:none}#simp .pr .sem{color:#a15c00;font-weight:600}
-#simp .pr .nt{font-size:12.5px;color:#44586a;margin:6px 0 0}
-#simp .mais{display:block;margin-top:16px;text-align:center;font-size:15px;font-weight:600;color:#0b66c2}
-@media(max-width:600px){#simp .sw{grid-template-columns:1fr}#simp .cp{grid-template-columns:1fr 1fr}#simp .tv{font-size:36px}}
+#simp h1{font-size:26px;margin:4px 0 12px;color:#0A2E3D;line-height:1.2}
+#simp table{width:100%;border-collapse:collapse}
+#simp .mx{border-collapse:separate;border-spacing:8px;margin:0 -8px;width:calc(100% + 16px);max-width:760px}
+#simp .mx th{font-size:14px;color:#44586a;font-weight:700;padding:0 4px;text-align:center;border:0;background:none;text-transform:none;letter-spacing:0}
+#simp .mx th.r{text-align:left;width:30%}
+#simp .mx td{background:#fff;border:1px solid #c3d0da;border-radius:12px;padding:10px 8px;text-align:center;color:#0A2E3D}
+#simp .mx td.rc{border:2px solid #0A2E3D;box-shadow:0 0 0 3px #f2c230}
+#simp .mx b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+#simp .mx small{display:block;font-size:12px;color:#a15c00;font-weight:600;margin-top:2px}
+#simp .rec{display:inline-block;background:#f2c230;color:#0A2E3D;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:700}
+#simp .nt{font-size:12.5px;color:#44586a;margin:4px 0 0}
+#simp .bx2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}
+#simp .bx{background:#f6f9fb;border-radius:14px;padding:0 12px 14px;box-shadow:0 2px 8px rgba(10,46,61,.08)}
+#simp .bx>h2{margin:0 -12px 4px;padding:14px 16px;font-size:22px;color:#0A2E3D;background:#fff;border-radius:14px 14px 0 0;border-bottom:3px solid #0A2E3D}
+#simp .bx>h2 small{display:block;font-size:13px;color:#44586a;font-weight:500}
+#simp .rg{margin-top:16px}
+#simp .rg>h3{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;background:#0A2E3D;color:#fff;font-size:19px;padding:9px 14px;border-radius:9px;border-left:6px solid #f2c230}
+#simp .rg>h3 span{color:#c9d6e0;font-weight:500;font-size:13px}
+#simp .rg h4{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#44586a;margin:8px 2px 2px}
+#simp .rg table{font-size:13px}
+#simp .rg td{padding:4px 5px;border-top:1px solid #d6dee5;text-align:left;vertical-align:top}
+#simp .rg .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#simp .rg .dt{color:#44586a;white-space:nowrap}
+#simp .rg .q{color:#44586a;font-size:11.5px}
+#simp .rg a{color:#0b66c2;text-decoration:none;white-space:nowrap}
+#simp .rg .sem{color:#a15c00;font-weight:600}
+#simp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#simp .col{background:#fff;border:1px solid #c3d0da;border-radius:9px;display:flex;flex-direction:column}
+#simp .col h4{margin:8px 8px 2px;color:#0A2E3D;font-size:13px}
+#simp .col .tot{margin-top:auto}
+#simp .tot{border-top:2px solid #0A2E3D;padding:7px 8px;font-size:13px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#eef3f7;border-radius:0 0 9px 9px}
+#simp .tot b{font-size:15px;font-variant-numeric:tabular-nums}
+#simp .tot small{width:100%;color:#a15c00;font-weight:600;font-size:11.5px}
+#simp .mais{display:block;margin-top:18px;text-align:center;font-size:15px;font-weight:600;color:#0b66c2}
+@media(max-width:1100px){#simp .bx2{grid-template-columns:1fr}}
+@media(max-width:600px){#simp .two{grid-template-columns:1fr}#simp .mx b{font-size:17px}}
 </style>
 <div id="simp">
  <p class="k">Viagens de campo · 5 regiões · 11 a 29/01/2027</p>
  <h1>Orçamento das viagens de janeiro</h1>
  <table class="mx" id="sMx"></table>
- <p class="mxn">Toque numa opção para ver a conta e os preços dela. Total das 5 regiões, sempre em duplas.</p>
- <div class="cd">
-  <p class="tl"><b id="sNom"></b> · total com reserva de <span id="sRes"></span></p>
-  <p class="tv"><span id="sTot">–</span><span class="rec" id="sRec">Recomendado</span></p>
-  <p class="inc" id="sInc"></p>
-  <div class="cp" id="sCp"></div>
-  <table id="sReg"></table>
- </div>
- <div class="cd pr" id="sPr"></div>
- <a class="mais" href="detalhado/">Ver detalhes, roteiros e links das passagens →</a>
+ <p class="nt" id="sNt"></p>
+ <div class="bx2" id="sBx"></div>
+ <p class="nt" id="sFt"></p>
+ <a class="mais" href="detalhado/">Ver a versão detalhada →</a>
 </div>
 <script>
 (function(){
- var esc=new URLSearchParams(location.search),C={m:esc.get("m")==="fica"?"fica":"volta",t:esc.get("t")==="onibus"?"onibus":"carro"};
- var NI=function(k,m){return (typeof INC!=="undefined"&&INC[k]&&INC[k][m])?INC[k][m].length:0};
- function draw(){
-  var st=Object.assign({},S,{R:{}}),c={pas:0,hotel:0,tr:0,alim:0,res:0,total:0},rows="",nInc=0;
-  REG.forEach(function(r){st.R[r.k]={p:2,m:C.m,t:C.t}});
-  REG.forEach(function(r){var o=calc(r,2,C.m,st),n=C.t==="onibus"?NI(r.k,C.m):0;nInc+=n;
-   c.pas+=o.pas;c.hotel+=o.hotel;c.tr+=o.carro+o.drop+o.onib+o.local;c.alim+=o.alim;c.res+=o.total-o.base;c.total+=o.total;
-   rows+="<tr><td>"+r.nome+" <span style='color:#44586a'>("+r.uf+")</span>"+(n?" <small>· "+n+" trecho"+(n>1?"s":"")+" sem preço</small>":"")+"</td><td>"+BRL(o.total)+"</td></tr>"});
-  document.getElementById("sTot").textContent=BRL(c.total);
-  document.getElementById("sRec").style.display=(C.m==="volta"&&C.t==="carro")?"":"none";
-  document.getElementById("sRes").textContent=(S.res||0)+"%";
-  document.getElementById("sInc").textContent=nInc?("Total parcial: "+nInc+" trecho"+(nInc>1?"s":"")+" de ônibus sem preço online na data ficam fora da soma."):"";
-  var it=[["Passagens aéreas",c.pas],["Hotel",c.hotel],[C.t==="onibus"?"Ônibus e táxi":"Carro e gasolina",c.tr],["Alimentação e reserva",c.alim+c.res]];
-  document.getElementById("sCp").innerHTML=it.map(function(x){return "<div><span>"+x[0]+"</span><b>"+BRL(x[1])+"</b></div>"}).join("");
-  document.getElementById("sReg").innerHTML=rows;
-  precos(st);
-  var NM={fica:"Ficam 3 semanas direto",volta:"Voltam toda semana"},TN={carro:"de carro",onibus:"de ônibus"};
-  document.getElementById("sNom").textContent=NM[C.m]+", "+TN[C.t];
-  function tt(m,t){var s2=Object.assign({},S,{R:{}}),v=0,n=0;REG.forEach(function(r){s2.R[r.k]={p:2,m:m,t:t}});REG.forEach(function(r){v+=calc(r,2,m,s2).total;if(t==="onibus")n+=NI(r.k,m)});return [v,n]}
-  var mx="<tr><th></th><th>Carro</th><th>Ônibus</th></tr>";
-  ["fica","volta"].forEach(function(m){mx+="<tr><th class='r'>"+(m==="fica"?"Ficar 3 semanas direto":"Ir e voltar toda semana")+"</th>";
-   ["carro","onibus"].forEach(function(t){var x=tt(m,t),rc=m==="volta"&&t==="carro";
-    mx+="<td><button data-m='"+m+"' data-t='"+t+"' class='"+(m===C.m&&t===C.t?"on":"")+"'>"+(rc?"<span class='rec'>Recomendado</span>":"")+"<b>"+BRL(x[0])+"</b><small class='"+(x[1]?"w":"")+"'>"+(x[1]?"parcial: "+x[1]+" trechos sem preço":"")+"</small></button></td>"});
-   mx+="</tr>"});
-  var me=document.getElementById("sMx");me.innerHTML=mx;
-  me.querySelectorAll("button").forEach(function(b){b.onclick=function(){C.m=b.dataset.m;C.t=b.dataset.t;draw()}});
-  history.replaceState(null,"","?m="+C.m+"&t="+C.t);
- }
- /* 16/12: preços usados na conta (só leitura), com o mesmo link do site detalhado */
  function A(h,t){return '<a href="'+h+'" target="_blank" rel="noopener">'+t+' ↗</a>'}
  function V(x){return "R$ "+Math.round(x).toLocaleString("pt-BR")}
  function E(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
- function precos(st){
-  /* 16/12: tudo agrupado por região: total da região, passagens de avião e ônibus ou carro */
-  var out="",sub=function(t){return "<tr class='sb'><td colspan='4'>"+t+"</td></tr>"};
+ var MS=["fica","volta"],TS=["carro","onibus"];
+ function stt(m,t){var s=Object.assign({},S,{R:{}});REG.forEach(function(r){s.R[r.k]={p:2,m:m,t:t}});return s}
+ function NI(k,m){return (typeof INC!=="undefined"&&INC[k]&&INC[k][m])?INC[k][m].length:0}
+ function used(r,m,t){var b=t==="onibus"&&BUS[r.k]&&BUS[r.k][m],lg=legsOf(r,m,b),rm=(b&&b.rm)||[],o={};Object.keys(lg).forEach(function(id){if(lg[id]&&rm.indexOf(id)<0)o[id]=lg[id]});return o}
+ function leg(id){return LEGS.find(function(x){return x.id===id})}
+ var T={},N={};
+ MS.forEach(function(m){TS.forEach(function(t){var s=stt(m,t);REG.forEach(function(r){var k=r.k+m+t;T[k]=calc(r,2,m,s).total;N[k]=t==="onibus"?NI(r.k,m):0})})});
+ /* matriz de resumo (sem clique) */
+ var mx="<tr><th></th><th>Carro</th><th>Ônibus</th></tr>";
+ MS.forEach(function(m){mx+="<tr><th class='r'>"+(m==="fica"?"Ficar 3 semanas direto":"Voltar toda semana")+"</th>";
+  TS.forEach(function(t){var v=0,n=0,rc=m==="volta"&&t==="carro";REG.forEach(function(r){v+=T[r.k+m+t];n+=N[r.k+m+t]});
+   mx+="<td class='"+(rc?"rc":"")+"'>"+(rc?"<span class='rec'>Recomendado</span>":"")+"<b>"+V(v)+"</b>"+(n?"<small>parcial: "+n+" trechos sem preço</small>":"")+"</td>"});mx+="</tr>"});
+ document.getElementById("sMx").innerHTML=mx;
+ document.getElementById("sNt").textContent="Total das 5 regiões, sempre em duplas, com reserva de "+(S.res||0)+"%.";
+ /* duas caixas: ficar | voltar; em cada uma, uma tabela por região */
+ var bx="";
+ MS.forEach(function(m){
+  var h="<div class='bx'><h2>"+(m==="fica"?"Ficar 3 semanas direto":"Voltar toda semana")+"<small>"+(m==="fica"?"a dupla passa as 3 semanas na região":"a dupla volta para casa todo fim de semana")+"</small></h2>";
   REG.forEach(function(r){
-   var bu=C.t==="onibus"&&BUS[r.k]&&BUS[r.k][C.m],lg=legsOf(r,C.m,bu),rm=(bu&&bu.rm)||[],h="",o=calc(r,2,C.m,st);
-   Object.keys(lg).forEach(function(id){if(rm.indexOf(id)>=0||!lg[id])return;var l=LEGS.find(function(x){return x.id===id});if(!l)return;
-    h+="<tr><td>"+E(l.n.replace(/\s*\(\d\d\/\d\d\)$/,""))+(lg[id]>1?" (×"+lg[id]+")":"")+"</td><td class='dt'>"+D2X(l.dt)+"</td><td class='v'>"+V(LP[id][st.tarifa])+"</td><td>"+A(DXU(l),"Google Voos")+"</td></tr>"});
-   var t="";
-   if(C.t==="onibus"){((BCOMP[r.k]||{})[C.m]||[]).forEach(function(x){
-     var lk=x[6]==="t"?A("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(x[4])+"&destination="+encodeURIComponent(x[5]),"Mapa")
-      :x[8]==="cb"?A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+"?departureDate="+x[7],"ClickBus")
-      :x[8]==="bs"?A("https://www.buser.com.br/onibus/"+x[4]+"/"+x[5]+"?ida="+x[7],"Buser"):A("https://www.buser.com.br/onibus/"+x[4]+"/"+x[5],"Buser");
-     t+="<tr><td>"+E(x[0])+"</td><td class='dt'>"+(x[7]?D2X(x[7]):"")+"</td><td class='v'>"+(x[8]==="sem"?"<span class='sem'>sem preço</span>":V(x[1])+(x[6]==="t"?"*":""))+"</td><td>"+lk+"</td></tr>"});
-    if(t)t=sub("Ônibus e táxi (por pessoa)")+t}
-   else{var vis={};rotW(r.k,C.m,null).forEach(function(x){var a=x[2];if(vis[a])return;vis[a]=1;
-     t+="<tr><td>Carro em "+E(a)+"</td><td class='dt'></td><td class='v'>"+V(carP(a,st))+"/dia</td><td>"+A("https://www.localiza.com/brasil/pt-br","Localiza")+"</td></tr>"});
-    if(t)t=sub("Carro (diária por carro)")+t}
-   out+="<div class='rgb'><h2>"+r.nome+" <span>("+r.uf+")</span><b>"+BRL(o.total)+"</b></h2><table>"+(h?sub("Avião (por pessoa, tarifa básica)")+h:"")+t+"</table></div>"});
-  document.getElementById("sPr").innerHTML=out+(C.t==="onibus"?"<p class='nt'>* táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha direta. Sem preço = sem venda online na data (ClickBus e Buser), fora do total.</p>"
-    :"<p class='nt'>Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12; mais gasolina a R$ "+(st.comb||0).toLocaleString("pt-BR",{minimumFractionDigits:2})+"/L (ANP).</p>");
- }
- document.querySelectorAll("#simp .seg button").forEach(function(b){b.onclick=function(){C[b.parentNode.dataset.c]=b.dataset.v;draw()}});
- try{draw()}catch(e){document.getElementById("sTot").textContent="erro";throw e}
+   var uc=used(r,m,"carro"),uo=used(r,m,"onibus"),ids=Object.keys(uc);Object.keys(uo).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});
+   ids=ids.filter(leg).sort(function(a,b){return leg(a).dt.localeCompare(leg(b).dt)});
+   var av="";ids.forEach(function(id){var l=leg(id),c=uc[id],o=uo[id],q=Math.max(c||0,o||0);
+    av+="<tr><td>"+E(l.n.replace(/\s*\(\d\d\/\d\d\)$/,""))+(q>1?" (×"+q+")":"")+(c&&!o?" <span class='q'>· só de carro</span>":!c&&o?" <span class='q'>· só de ônibus</span>":"")+"</td><td class='dt'>"+D2X(l.dt)+"</td><td class='v'>"+V(LP[id][S.tarifa])+"</td><td>"+A(DXU(l),"Google Voos")+"</td></tr>"});
+   var vis={},car="";rotW(r.k,m,null).forEach(function(x){var a=x[2];if(vis[a])return;vis[a]=1;
+    car+="<tr><td>Diária em "+E(a)+"</td><td class='v'>"+V(carP(a,S))+"</td><td>"+A("https://www.localiza.com/brasil/pt-br","Localiza")+"</td></tr>"});
+   car+="<tr><td>Gasolina, litro</td><td class='v'>R$ "+(S.comb||0).toLocaleString("pt-BR",{minimumFractionDigits:2})+"</td><td>"+(typeof ANP!=="undefined"?A(ANP,"ANP"):"")+"</td></tr>";
+   var bs="";((BCOMP[r.k]||{})[m]||[]).forEach(function(x){var tx=x[6]==="t",lk=tx?A("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(x[4])+"&destination="+encodeURIComponent(x[5]),"Mapa")
+      :A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+(x[7]?"?departureDate="+x[7]:""),"ClickBus");
+    bs+="<tr><td>"+E(x[0])+(x[7]?" <span class='dt'>"+D2X(x[7])+"</span>":"")+"</td><td class='v'>"+(x[8]==="sem"?"<span class='sem'>sem preço</span>":V(x[1])+(tx?"*":""))+"</td><td>"+lk+"</td></tr>"});
+   var tot=function(t){var k=r.k+m+t;return "<div class='tot'><span>Total da região</span><b>"+V(T[k])+"</b>"+(N[k]?"<small>parcial: "+N[k]+" trecho"+(N[k]>1?"s":"")+" sem preço fora da soma</small>":"")+"</div>"};
+   h+="<div class='rg'><h3>"+r.nome+" <span>("+r.uf+")</span></h3>"+
+    "<h4>Avião (por pessoa, tarifa básica)</h4><table>"+av+"</table>"+
+    "<div class='two'><div class='col'><h4>De carro</h4><table>"+car+"</table>"+tot("carro")+"</div>"+
+    "<div class='col'><h4>De ônibus</h4><table>"+bs+"</table>"+tot("onibus")+"</div></div></div>"});
+  bx+=h+"</div>"});
+ document.getElementById("sBx").innerHTML=bx;
+ document.getElementById("sFt").textContent="Total da região = passagens, hotel, alimentação, transporte e reserva, para a dupla. Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12. Ônibus: preço por pessoa na data (ClickBus). * táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha de ônibus. Sem preço = sem venda online na data, fora do total.";
 })();
 </script>
 <!--/SIM-SIMPLES-1612-->
