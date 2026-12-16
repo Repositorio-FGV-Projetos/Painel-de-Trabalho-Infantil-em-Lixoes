@@ -1059,6 +1059,10 @@ body{background:#dde5ec}
       :A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+(x[7]?"?departureDate="+x[7]:""),"ClickBus");if(!sem)so+=v;
     var i=x[7]?wi(x[7]):0,pt=String(x[0]).split("→"),dst=pt.length>1?lc(pt[1]):"",ida=W[i]&&dst.indexOf(lc(W[i][0]))>=0;if(!ida&&W[i+1]&&dst.indexOf(lc(W[i+1][0]))>=0){i++;ida=true}
     B[i][ida?"oi":"ov"].push([x[7]||"","<span class='md'>"+(tx?"Táxi":"Ônibus")+"</span> "+E(x[0].replace(/^Táxi ou Uber /,"")),v,(tx?"por dupla, estimativa":sem?"sem venda online na data":V(x[1])+" por pessoa")+" · "+lk])});
+   var buO=BUS[r.k]&&BUS[r.k][m],HA={c:[],o:[]};[["c",null,"carro"],["o",buO,"onibus"]].forEach(function(z){var sw2=semW(r,m,z[1],S.D[m]),W2=rotW(r.k,m,z[1]),hs=0,as=0;
+    W2.forEach(function(x,i){var hp=hotelP(x[0],S),hv=2*sw2.n[i]*hp,av=2*sw2.a[i]*(S.alim||0);hs+=hv;as+=av;HA[z[0]].push([["","<span class='md'>Hotel</span> em "+E(x[0]),hv,sw2.n[i]+" noite"+(sw2.n[i]>1?"s":"")+" × "+V(hp)+" por pessoa"],["","<span class='md'>Comida</span> alimentação em "+E(x[0]),av,sw2.a[i]+" dia"+(sw2.a[i]>1?"s":"")+" × "+V(S.alim||0)+" por pessoa"]])});
+    var ok=O[r.k+m+z[2]];if(Math.abs(hs-ok.hotel)>2||Math.abs(as-ok.alim)>2){var f=hs+as?(ok.hotel+ok.alim)/(hs+as):1;HA[z[0]].forEach(function(w){w.forEach(function(q){q[2]*=f})});hs=ok.hotel;as=ok.alim}
+    if(z[0]==="c")sc+=hs+as;else so+=hs+as});
    var loc=O[r.k+m+"onibus"].local,ld=S.local?Math.round(loc/S.local):0;so+=loc;
    var HL=function(t){W.forEach(function(x){t=t.split(E(x[0])).join("<span class='mun'>"+E(x[0])+"</span>")});return t};
    var cel=function(v){return v==="sem"?"<span class='sem'>sem preço</span>":v==="inc"?"<span class='q'>incluído</span>":V(v)};
@@ -1069,14 +1073,14 @@ body{background:#dde5ec}
    var one=function(L,lab){return L.length?"<div class='avs'><h5>"+lab+" · vale para carro e para ônibus</h5>"+tbl(L)+"</div>":""};
    var kc=r.k+m+"carro",ko=r.k+m+"onibus",tb="";
    W.forEach(function(x,i){var b=B[i];tb+="<div class='wkh'>Semana "+(i+1)+" · "+(SEM[i]||"")+"</div>"+one(b.ai,"Avião de ida")+two(b.ci,b.oi,"ida")+
-    "<div class='mrow'>Entrevistas em <span class='mun'>"+E(x[0])+" ("+x[1]+")</span></div>"+two(b.cv,b.ov,"volta")+one(b.av,"Avião de volta")});
-   var ft=function(t,sv){return "<div class='tot'><span>Avião + "+(t==="carro"?"carro":"ônibus e táxi")+"</span><b>"+V(sv)+"</b><i>com hotel, alimentação e reserva: "+V(T[r.k+m+t])+"</i>"+(t==="onibus"&&N[ko]?"<small>parcial: "+N[ko]+" trecho"+(N[ko]>1?"s":"")+" sem preço fora da soma</small>":"")+"</div>"};
+    "<div class='mrow'>Entrevistas em <span class='mun'>"+E(x[0])+" ("+x[1]+")</span></div>"+(JSON.stringify(HA.c[i])===JSON.stringify(HA.o[i])?one(HA.c[i],"Hospedagem e alimentação"):two(HA.c[i]||[],HA.o[i]||[],"hospedagem e alimentação"))+two(b.cv,b.ov,"volta")+one(b.av,"Avião de volta")});
+   var ft=function(t,sv){return "<div class='tot'><span>Subtotal com "+(t==="carro"?"carro":"ônibus e táxi")+"</span><b>"+V(sv)+"</b><i>com reserva de "+(S.res||0)+"%: "+V(T[r.k+m+t])+"</i>"+(t==="onibus"&&N[ko]?"<small>parcial: "+N[ko]+" trecho"+(N[ko]>1?"s":"")+" sem preço fora da soma</small>":"")+"</div>"};
    tb+="<div class='two'><div class='col'><p class='vz'>&nbsp;</p>"+ft("carro",sc)+"</div><div class='col'><table class='tt'><colgroup><col style='width:40px'><col><col style='width:74px'></colgroup><tr><td></td><td><span class='md'>Local</span> transporte na cidade<span class='q'>"+ld+" dias × "+V(S.local||0)+"</span></td><td class='v'>"+V(loc)+"</td></tr></table>"+ft("onibus",so)+"</div></div>";
-   CHK.push([r.k,m,Math.round(sc),Math.round(O[kc].pas+O[kc].carro+O[kc].drop),Math.round(so),Math.round(O[ko].pas+O[ko].onib+O[ko].local)]);
+   CHK.push([r.k,m,Math.round(sc),Math.round(O[kc].base),Math.round(so),Math.round(O[ko].base)]);
    h+="<div class='rg'><h3>"+r.nome+" <span>("+r.uf+")</span></h3>"+tb+"</div>"});
   bx+=h+"</div>"});
  document.getElementById("sBx").innerHTML=bx;
- document.getElementById("sFt").textContent="Valores para a dupla: avião = 2 passagens; carro = diárias + gasolina da semana; ônibus = 2 passagens; táxi por carro. Subtotal = avião + carro ou avião + ônibus, táxi e transporte local. Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12. Ônibus: preço por pessoa na data (ClickBus). * táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha de ônibus. Sem preço = sem venda online na data, fora do total.";
+ document.getElementById("sFt").textContent="Valores para a dupla: avião = 2 passagens; carro = diárias + gasolina da semana; ônibus = 2 passagens; táxi por carro; hotel e alimentação = 2 pessoas. Subtotal = soma das linhas; o total inclui a reserva. Carro: Localiza, km livre, proteção básica e taxa de 15%, cotado em 14/12. Ônibus: preço por pessoa na data (ClickBus). * táxi ou Uber por dupla, R$ 3,50/km (estimativa), onde não há linha de ônibus. Sem preço = sem venda online na data, fora do total.";
 })();
 </script>
 <!--/SIM-SIMPLES-1612-->
