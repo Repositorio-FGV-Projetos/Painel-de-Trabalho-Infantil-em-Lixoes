@@ -1001,7 +1001,7 @@ body{background:#dde5ec}
 #simp .mais{display:block;margin-top:18px;text-align:center;font-size:15px;font-weight:600;color:#0b66c2}
 @media(max-width:1100px){#simp .bx2{grid-template-columns:1fr}}
 @media(max-width:600px){#simp .rg td.mun{background:#fff3c4;font-weight:700;color:#0A2E3D;border-left:3px solid #f2c230}#simp .rg table.ro td{padding:5px 6px}#simp .two{grid-template-columns:1fr}#simp .mx b{font-size:17px}}
-#simp .tt{margin-top:4px;background:#fff;border:1px solid #c3d0da;border-radius:9px;overflow:hidden}#simp .tt td{padding:5px 6px}#simp .tt tr.hd td{font-size:11.5px;color:#44586a;font-weight:600;border-top:0}#simp .tt{table-layout:fixed}#simp .tt td{overflow-wrap:anywhere}#simp .tt td .q{display:block}#simp .tt tr.wk td .q,#simp .tt tr.st2 td .sem{display:inline}#simp .tt tr.wk td{background:#e8eef3;font-weight:700;color:#0A2E3D;padding:7px 6px;border-top:2px solid #0A2E3D}#simp .tt span.mun{background:#fff3c4;border-left:3px solid #f2c230;padding:1px 6px;margin-left:4px}#simp .md{display:inline-block;min-width:44px;font-size:10.5px;font-weight:700;text-transform:uppercase;color:#0b4f6c}#simp .tt tr.st td{border-top:2px solid #0A2E3D;background:#eef3f7;font-weight:700;font-size:14px}#simp .tt tr.st2 td{background:#eef3f7;color:#44586a;font-size:12px}#simp .tt tr.st2 .v{font-weight:600;color:#44586a}
+#simp .tt{margin-top:4px;background:#fff;border:1px solid #c3d0da;border-radius:9px;overflow:hidden}#simp .tt td{padding:5px 6px}#simp .tt tr.hd td{font-size:11.5px;color:#44586a;font-weight:600;border-top:0}#simp .tt{table-layout:fixed}#simp .tt td{overflow-wrap:anywhere}#simp .tt td .q{display:block}#simp .tt tr.wk td .q,#simp .tt tr.st2 td .sem{display:inline}#simp .tt tr.wk td{background:#e8eef3;font-weight:700;color:#0A2E3D;padding:7px 6px;border-top:2px solid #0A2E3D}#simp .tt span.mun{background:#fff3c4;border-left:3px solid #f2c230;padding:1px 5px;font-weight:700;color:#0A2E3D}#simp .md{display:inline-block;min-width:44px;font-size:10.5px;font-weight:700;text-transform:uppercase;color:#0b4f6c}#simp .tt tr.st td{border-top:2px solid #0A2E3D;background:#eef3f7;font-weight:700;font-size:14px}#simp .tt tr.st2 td{background:#eef3f7;color:#44586a;font-size:12px}#simp .tt tr.st2 .v{font-weight:600;color:#44586a}
 </style>
 <div id="simp">
  <p class="k">Viagens de campo · 5 regiões · 11 a 29/01/2027</p>
@@ -1045,16 +1045,17 @@ body{background:#dde5ec}
    ids.forEach(function(id){var l=leg(id),c=uc[id]||0,o=uo[id]||0,p=LP[id][S.tarifa];sc+=2*p*c;so+=2*p*o;
     rows[wi(l.dt)].push([l.dt,"<span class='md'>Avião</span> "+E(l.n.replace(/\s*\(\d\d\/\d\d\)$/,""))+" <span class='q'>"+V(p)+" por pessoa"+((c||o)>1?", ×"+Math.max(c,o):"")+"</span>",c?2*p*c:null,o?2*p*o:null,A(DXU(l),"Google Voos")])});
    W.forEach(function(x,i){var d=sw.c[i],km=kmW(KMC(r.k,m,null,i,x[3]),d),v=d*(carP(x[2],S)+(S.seg||0))+fuelW(KMC(r.k,m,null,i,x[3]),d,S);sc+=v;
-    rows[i].push(["9","<span class='md'>Carro</span> alugado em "+E(x[2])+" <span class='q'>"+d+" diária"+(d>1?"s":"")+" × "+V(carP(x[2],S))+" + gasolina, ~"+km+" km</span>",v,null,A("https://www.localiza.com/brasil/pt-br","Localiza")])});
+    rows[i].push(["9","<span class='md'>Carro</span> alugado em "+E(x[2])+" para ir a "+E(x[0])+" <span class='q'>"+d+" diária"+(d>1?"s":"")+" × "+V(carP(x[2],S))+" + gasolina, ~"+km+" km</span>",v,null,A("https://www.localiza.com/brasil/pt-br","Localiza")])});
    ((BCOMP[r.k]||{})[m]||[]).forEach(function(x){var tx=x[6]==="t",sem=x[8]==="sem",v=sem?null:(tx?x[1]:2*x[1]),lk=tx?A("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(x[4])+"&destination="+encodeURIComponent(x[5]),"Mapa")
       :A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+(x[7]?"?departureDate="+x[7]:""),"ClickBus");if(v)so+=v;
     rows[x[7]?wi(x[7]):0].push([x[7]||"","<span class='md'>"+(tx?"Táxi":"Ônibus")+"</span> "+E(x[0].replace(/^Táxi ou Uber /,""))+" <span class='q'>"+(tx?"por dupla, estimativa":sem?"sem venda online na data":V(x[1])+" por pessoa")+"</span>",null,sem?"sem":v,lk])});
    var loc=O[r.k+m+"onibus"].local,ld=S.local?Math.round(loc/S.local):0;so+=loc;
+   var HL=function(t){W.forEach(function(x){t=t.split(E(x[0])).join("<span class='mun'>"+E(x[0])+"</span>")});return t};
    var tb="<colgroup><col style='width:44px'><col><col style='width:84px'><col style='width:84px'><col style='width:96px'></colgroup><tr class='hd'><td>Data</td><td>Trecho</td><td class='v'>Carro</td><td class='v'>Ônibus</td><td></td></tr>";
    W.forEach(function(x,i){tb+="<tr class='wk'><td colspan='5'>Semana "+(i+1)+" · "+(SEM[i]||"")+" <span class='mun'>"+E(x[0])+" ("+x[1]+")</span> <span class='q'>base "+E(x[2])+", "+x[3]+" km · "+x[4]+"</span></td></tr>";
     rows[i].sort(function(a,b){return String(a[0]).localeCompare(String(b[0]))}).forEach(function(z){
      var cel=function(v){return v==="sem"?"<span class='sem'>sem preço</span>":v==null?"<span class='q'>—</span>":V(v)};
-     tb+="<tr><td class='dt'>"+(z[0]&&z[0]!=="9"?D2X(z[0]):"")+"</td><td>"+z[1]+"</td><td class='v'>"+cel(z[2])+"</td><td class='v'>"+cel(z[3])+"</td><td>"+z[4]+"</td></tr>"})});
+     tb+="<tr><td class='dt'>"+(z[0]&&z[0]!=="9"?D2X(z[0]):"")+"</td><td>"+HL(z[1])+"</td><td class='v'>"+cel(z[2])+"</td><td class='v'>"+cel(z[3])+"</td><td>"+z[4]+"</td></tr>"})});
    tb+="<tr><td></td><td><span class='md'>Local</span> transporte na cidade, ônibus <span class='q'>"+ld+" dias × "+V(S.local||0)+"</span></td><td class='v'><span class='q'>—</span></td><td class='v'>"+V(loc)+"</td><td></td></tr>";
    var kc=r.k+m+"carro",ko=r.k+m+"onibus";
    tb+="<tr class='st'><td></td><td>Subtotal da dupla</td><td class='v'>"+V(sc)+"</td><td class='v'>"+V(so)+"</td><td></td></tr>";
