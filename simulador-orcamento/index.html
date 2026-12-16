@@ -991,7 +991,7 @@ body{background:#dde5ec}
 #simp .rg .q{color:#44586a;font-size:11.5px}
 #simp .rg a{color:#0b66c2;text-decoration:none;white-space:nowrap}
 #simp .rg .sem{color:#a15c00;font-weight:600}
-#simp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#simp .rg td.mun{background:#fff3c4;font-weight:700;color:#0A2E3D;border-left:3px solid #f2c230}#simp .rg table.ro td{padding:5px 6px}#simp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 #simp .col{background:#fff;border:1px solid #c3d0da;border-radius:9px;display:flex;flex-direction:column}
 #simp .col h4{margin:8px 8px 2px;color:#0A2E3D;font-size:13px}
 #simp .col .tot{margin-top:auto}
@@ -1000,7 +1000,7 @@ body{background:#dde5ec}
 #simp .tot i{width:100%;font-style:normal;color:#44586a;font-size:11.5px}#simp .tot small{width:100%;color:#a15c00;font-weight:600;font-size:11.5px}
 #simp .mais{display:block;margin-top:18px;text-align:center;font-size:15px;font-weight:600;color:#0b66c2}
 @media(max-width:1100px){#simp .bx2{grid-template-columns:1fr}}
-@media(max-width:600px){#simp .two{grid-template-columns:1fr}#simp .mx b{font-size:17px}}
+@media(max-width:600px){#simp .rg td.mun{background:#fff3c4;font-weight:700;color:#0A2E3D;border-left:3px solid #f2c230}#simp .rg table.ro td{padding:5px 6px}#simp .two{grid-template-columns:1fr}#simp .mx b{font-size:17px}}
 </style>
 <div id="simp">
  <p class="k">Viagens de campo · 5 regiões · 11 a 29/01/2027</p>
@@ -1046,7 +1046,10 @@ body{background:#dde5ec}
       :A("https://www.clickbus.com.br/onibus/"+x[4]+"/"+x[5]+(x[7]?"?departureDate="+x[7]:""),"ClickBus");
     bs+="<tr><td>"+E(x[0])+(x[7]?" <span class='dt'>"+D2X(x[7])+"</span>":"")+"</td><td class='v'>"+(x[8]==="sem"?"<span class='sem'>sem preço</span>":V(x[1])+(tx?"*":""))+"</td><td>"+lk+"</td></tr>"});
    var tot=function(t){var k=r.k+m+t,o=O[k],sv=o.pas+(t==="carro"?o.carro+o.drop:o.onib+o.local);return "<div class='tot'><span>Avião + "+(t==="carro"?"carro":"ônibus")+"</span><b>"+V(sv)+"</b><i>com hotel, alimentação e reserva: "+V(T[k])+"</i>"+(N[k]?"<small>parcial: "+N[k]+" trecho"+(N[k]>1?"s":"")+" sem preço fora da soma</small>":"")+"</div>"};
+   var SEM=((r[m]||{}).wk||{}).sem||(m==="fica"?["11 a 17/01","18 a 24/01","25 a 29/01"]:["11 a 15/01","18 a 22/01","25 a 29/01"]),ro="<tr><td class='q'>Semana</td><td class='q'>Base (aeroporto)</td><td class='q'>Município selecionado</td><td class='q v'>Ida de carro</td></tr>";
+   rotW(r.k,m,null).forEach(function(x,i){ro+="<tr><td class='dt'>"+(SEM[i]||"")+"</td><td>"+E(x[2])+"</td><td class='mun'>"+E(x[0])+" ("+x[1]+")</td><td class='dt v'>"+x[3]+" km · "+x[4]+"</td></tr>"});
    h+="<div class='rg'><h3>"+r.nome+" <span>("+r.uf+")</span></h3>"+
+    "<h4>Roteiro</h4><table class='ro'>"+ro+"</table>"+
     "<h4>Avião (por pessoa, tarifa básica)</h4><table>"+av+"</table>"+
     "<div class='two'><div class='col'><h4>De carro</h4><table>"+car+"</table>"+tot("carro")+"</div>"+
     "<div class='col'><h4>De ônibus</h4><table>"+bs+"</table>"+tot("onibus")+"</div></div></div>"});
