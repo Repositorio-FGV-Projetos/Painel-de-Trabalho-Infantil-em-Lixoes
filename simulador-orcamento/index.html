@@ -980,7 +980,7 @@ body{background:#dde5ec}
 #simp .bx{background:#f6f9fb;border-radius:14px;padding:0 12px 14px;box-shadow:0 2px 8px rgba(10,46,61,.08)}
 #simp .bx>h2{margin:0 -12px 4px;padding:14px 16px;font-size:22px;color:#0A2E3D;background:#fff;border-radius:14px 14px 0 0;border-bottom:3px solid #0A2E3D}
 #simp .bx>h2 small{display:block;font-size:13px;color:#44586a;font-weight:500}
-#simp .rg{margin-top:16px}
+#simp .bx>h2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#simp .gts{display:flex;gap:8px}#simp .gt{border:1px solid #c3d0da;border-radius:10px;padding:6px 12px;text-align:right;background:#f6f9fb;min-width:150px}#simp .gt span{display:block;font-size:12px;color:#44586a;font-weight:600}#simp .gt b{font-size:19px;font-variant-numeric:tabular-nums}#simp .gt small{display:block;font-size:11px;color:#a15c00;font-weight:600}#simp .gt small.rc{color:#0E6B3A}#simp .rg{margin-top:16px}
 #simp .rg>h3{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;background:#0A2E3D;color:#fff;font-size:19px;padding:9px 14px;border-radius:9px;border-left:6px solid #f2c230}
 #simp .rg>h3 span{color:#c9d6e0;font-weight:500;font-size:13px}
 #simp .rg h4{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#44586a;margin:8px 2px 2px}
@@ -1033,7 +1033,8 @@ body{background:#dde5ec}
  /* duas caixas: ficar | voltar; em cada uma, uma tabela por região */
  var bx="";
  MS.forEach(function(m){
-  var h="<div class='bx'><h2>"+(m==="fica"?"Ficar 3 semanas direto":"Voltar toda semana")+"<small>"+(m==="fica"?"a dupla passa as 3 semanas na região":"a dupla volta para casa todo fim de semana")+"</small></h2>";
+  var gt=function(t){var v=0,n=0;REG.forEach(function(r){v+=T[r.k+m+t];n+=N[r.k+m+t]});return "<div class='gt'><span>Total com "+(t==="carro"?"carro":"ônibus")+"</span><b>"+V(v)+"</b>"+(n?"<small>parcial: "+n+" trechos sem preço</small>":(m==="volta"&&t==="carro"?"<small class='rc'>recomendado</small>":""))+"</div>"};
+  var h="<div class='bx'><h2><div>"+(m==="fica"?"Ficar 3 semanas direto":"Voltar toda semana")+"<small>"+(m==="fica"?"a dupla passa as 3 semanas na região":"a dupla volta para casa todo fim de semana")+"</small></div><div class='gts'>"+gt("carro")+gt("onibus")+"</div></h2>";
   REG.forEach(function(r){
    var uc=used(r,m,"carro"),uo=used(r,m,"onibus"),ids=Object.keys(uc);Object.keys(uo).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});
    ids=ids.filter(leg).sort(function(a,b){return leg(a).dt.localeCompare(leg(b).dt)});
