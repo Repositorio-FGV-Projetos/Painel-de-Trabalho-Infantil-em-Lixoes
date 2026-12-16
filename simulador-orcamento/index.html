@@ -1048,7 +1048,7 @@ body{background:#dde5ec}
    var W=rotW(r.k,m,null),ini=SEM.map(function(x){return parseInt(x,10)}),wi=function(dt){var d=+String(dt).slice(8,10),i=0;ini.forEach(function(s,j){if(d>=s)i=j});return i};
    var nw=function(){return {ai:[],av:[],ci:[],cv:[],oi:[],ov:[]}},B=[nw(),nw(),nw()],sc=0,so=0,sw=semW(r,m,null,S.D[m]);
    var lc=function(t){return String(t).toLowerCase()};
-   ids.forEach(function(id){var l=leg(id),c=uc[id]||0,o=uo[id]||0,p=LP[id][S.tarifa],nm=E(l.n.replace(/\s*\(\d\d\/\d\d\)$/,"")),w=B[wi(l.dt)],vt=/→\s*SP/.test(l.n);
+   ids.forEach(function(id){var l=leg(id),c=uc[id]||0,o=uo[id]||0,p=LP[id][S.tarifa],nm=E(l.n.replace(/\s*\(\d\d\/\d\d\)$/,"")),wk0=wi(l.dt),vt=/→\s*SP/.test(l.n),mv=!vt&&!/^SP\s*→/.test(l.n)&&B[wk0+1];if(mv)wk0++;var w=B[wk0];
     var it=function(q){return [l.dt,"<span class='md'>Avião</span> "+nm,2*p*q,V(p)+" por pessoa"+(q>1?", ×"+q:"")+" · "+A(DXU(l),"Google Voos")]};
     if(c)sc+=2*p*c;if(o)so+=2*p*o;
     if(c&&c===o)w[vt?"av":"ai"].push(it(c));else{if(c)w[vt?"cv":"ci"].push(it(c));if(o)w[vt?"ov":"oi"].push(it(o))}});
